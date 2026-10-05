@@ -1,0 +1,14 @@
+[
+  {
+    "id": "station",
+    "x": 10,
+    "y": 3,
+    "kind": "station"
+  },
+  {
+    "id": "station_exit",
+    "x": 10,
+    "y": 4,
+    "kind": "spawn"
+  }
+]

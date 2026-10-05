@@ -1,0 +1,17 @@
+{
+  "id": "chinatown",
+  "name": "Chinatown",
+  "subtitle": "Shophouse streets",
+  "station": "chinatown",
+  "size": {
+    "w": 30,
+    "h": 48
+  },
+  "spawn": "station_exit",
+  "stationSpot": "station",
+  "explorable": true,
+  "features": {
+    "lanterns": true
+  },
+  "places": {}
+}

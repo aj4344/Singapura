@@ -1,0 +1,18 @@
+{
+  "id": "changi_airport",
+  "name": "Changi Airport",
+  "subtitle": "Arrival hall",
+  "station": "changi_airport",
+  "size": {
+    "w": 20,
+    "h": 30
+  },
+  "spawn": "station_exit",
+  "stationSpot": "station",
+  "explorable": true,
+  "features": {
+    "indoor": true
+  },
+  "places": {},
+  "intro": true
+}

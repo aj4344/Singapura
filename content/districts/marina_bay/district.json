@@ -1,0 +1,17 @@
+{
+  "id": "marina_bay",
+  "name": "Marina Bay",
+  "subtitle": "Waterfront",
+  "station": "marina_bay",
+  "size": {
+    "w": 30,
+    "h": 48
+  },
+  "spawn": "station_exit",
+  "stationSpot": "station",
+  "explorable": true,
+  "features": {
+    "parallaxSky": true
+  },
+  "places": {}
+}

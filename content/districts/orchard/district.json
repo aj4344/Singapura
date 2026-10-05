@@ -1,0 +1,17 @@
+{
+  "id": "orchard",
+  "name": "Orchard",
+  "subtitle": "The shopping street",
+  "station": "orchard",
+  "size": {
+    "w": 30,
+    "h": 48
+  },
+  "spawn": "station_exit",
+  "stationSpot": "station",
+  "explorable": true,
+  "features": {
+    "lightUp": true
+  },
+  "places": {}
+}
