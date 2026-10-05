@@ -19,6 +19,17 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - Weather uses a per-day forked RNG so it does not depend on history (stable across save/load).
 - Save stores tick + seed (not a full sim snapshot); on load the sim is rebuilt at that tick from schedules. This is robust to sim-state shape changes; the behaviour RNG stream restarts, which counts as a new input.
 - Every `decide()` situation carries a `defaultChoice` computed by the sim from schedule data; the placeholder returns it unchanged.
+- The sim state is plain data (no class instances besides the static World), so it can be logged, inspected or serialised; the rng is the only stateful service and its state is a 4-number array.
+- Per-tick order is fixed: clock → weather → schedule checks → resident steps → hawker stalls → (each minute) shelter and chatter. Residents always iterate sorted by id.
+- Tile-level movement uses smoothed A* paths; abstract movement uses straight lines × 1.2 detour factor. Promotion snaps to the nearest walkable tile; demotion converts the remaining path length into a travel time.
+- Meals are atomic: a schedule change waits until the tray is returned. Sheltering is also atomic until the rain stops; then the resident's plan is rebuilt for whatever entry is active.
+- The hawker centre is treated as covered: diners do not leave their meal to shelter. Stalls are open only while their hawker resident is at the stall selling.
+- If no seat is free after 3 tries the diner takes the food away ("da bao") instead of waiting forever.
+- Choped seats are offered to `decide(respectChope)` once per diner per seat per meal, so "respected" counts distinct (diner, seat) encounters.
+- Chatter fires per minute for idle pairs within 3 tiles, 15% default chance, 45-minute cooldown per resident; the sim picks line indices, the game shows the text.
+- Commands are recorded with their tick in `sim.inputs` so a run can be replayed exactly.
+- MRT travel time = wait 2 min + 3 min per stop + 4 min per transfer; residents are hidden while riding.
+- Elderly residents (65+) walk 20% slower; children 10% faster. Age is a role-like attribute, never ethnicity.
 
 ## Art
 - Large art (buildings, landmarks, portraits) is drawn with a small grid DSL (`src/art/grid.ts`) whose output is still a palette-keyed character grid, as the PRD asks.
