@@ -1,0 +1,16 @@
+{
+  "title": {
+    "name": "Chope",
+    "tagline": "A cosy explorer in a miniature Singapore"
+  },
+  "gallery": {
+    "title": "Art gallery (debug)",
+    "palette": "Palette",
+    "font": "Font",
+    "tiles": "Tiles",
+    "icons": "Icons",
+    "characters": "Characters",
+    "portraits": "Portraits",
+    "decor": "Decor"
+  }
+}

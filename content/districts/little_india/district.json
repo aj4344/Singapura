@@ -1,0 +1,17 @@
+{
+  "id": "little_india",
+  "name": "Little India",
+  "subtitle": "Garlands and colour",
+  "station": "little_india",
+  "size": {
+    "w": 30,
+    "h": 48
+  },
+  "spawn": "station_exit",
+  "stationSpot": "station",
+  "explorable": true,
+  "features": {
+    "festivalLights": true
+  },
+  "places": {}
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+out
+coverage
+playwright-report
+test-results
+package-lock.json
+**/*.md
+content/districts/*/map.json
+docs/screenshots
