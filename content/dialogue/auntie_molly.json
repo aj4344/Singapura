@@ -1,0 +1,86 @@
+{
+  "id": "auntie_molly",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Eh, careful! You nearly sat on my tissue packet.",
+        "Aiyo, that face. You're new here, right? I'm Molly."
+      ],
+      "choices": [
+        { "text": "Why is there tissue on a seat?", "next": "teach" },
+        { "text": "Sorry! I'm new, yes.", "next": "new_here" }
+      ]
+    },
+    "new_here": {
+      "lines": [
+        "No need to say sorry lah. Everybody is new one time.",
+        "But you must learn about the tissue. Very important."
+      ],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "That is how we chope. You put a tissue packet on the seat, then you go and queue for food.",
+        "When people see it, they know somebody is coming back. So they find another table."
+      ],
+      "next": "after",
+      "unlock": "chope"
+    },
+    "after": {
+      "lines": [
+        "Forty years I did accounts. Nothing balances better than one tissue packet, one seat."
+      ],
+      "choices": [
+        { "text": "Does everyone respect it?", "next": "respect" },
+        { "text": "What if I have no tissue?", "next": "notissue" },
+        { "text": "Thank you, Auntie!", "next": "bye" }
+      ]
+    },
+    "respect": {
+      "lines": [
+        "Mostly, yes. Nobody will fine you, but people will look at you.",
+        "If you're not sure, ask \"Is this seat taken?\" Nobody minds."
+      ],
+      "next": "bye"
+    },
+    "notissue": {
+      "lines": [
+        "Umbrella also can. Name card also can. But not your phone, please.",
+        "Trust is good. Your phone is expensive."
+      ],
+      "next": "bye"
+    },
+    "bye": { "lines": ["Go and eat something. You look hungry."] },
+    "again": {
+      "lines": [
+        "Ah, it's you again. Still remember what the tissue is for?",
+        {
+          "text": "Look at this rain. I told my knees this morning, they didn't listen.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "Morning is best here. The kopi is hot and the gossip is fresh.",
+          "if": { "time": ["morning"] }
+        }
+      ],
+      "choices": [
+        { "text": "Remind me about chope?", "next": "teach" },
+        { "text": "What are you reading?", "next": "book" },
+        { "text": "Just saying hello.", "next": "bye" }
+      ]
+    },
+    "book": {
+      "lines": [
+        "A murder mystery. I always know who did it by page fifty.",
+        "It's never the retired bookkeeper. Very unrealistic."
+      ]
+    }
+  },
+  "chatter": [
+    "Got tissue? I got three packets.",
+    "Page fifty already. I know who did it.",
+    "This table I chope since 11:30.",
+    "You eat already or not?"
+  ]
+}

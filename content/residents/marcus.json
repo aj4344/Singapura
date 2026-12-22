@@ -1,0 +1,89 @@
+{
+  "id": "marcus",
+  "name": "Marcus",
+  "pronouns": "he/him",
+  "age": 34,
+  "role": "office_worker",
+  "title": "Works in Marina Bay",
+  "bio": "He plans bridges and drainage for an engineering office and cannot walk past a drain without inspecting it. He is training for his first half marathon.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "a_door_2",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "spiky",
+    "hairColor": "ink",
+    "top": "bone",
+    "accent": "teal",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "lanyard",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": { "background": "sky", "expression": "calm" },
+  "voice": { "pitch": 0.95 },
+  "dialogueId": "marcus",
+  "psychologyId": "marcus",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "07:15",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "kopi" }
+      },
+      { "time": "08:10", "district": "marina_bay", "spot": "station_exit", "activity": "inside" },
+      {
+        "time": "18:15",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "noodle" }
+      },
+      {
+        "time": "19:45",
+        "district": "teck_lim",
+        "spot": "loop_nw",
+        "activity": "jog",
+        "options": { "route": ["loop_nw", "loop_ne", "loop_se", "loop_sw"] }
+      },
+      { "time": "21:00", "district": "teck_lim", "spot": "a_door_2", "activity": "home" }
+    ],
+    "weekend": [
+      {
+        "time": "07:15",
+        "district": "teck_lim",
+        "spot": "loop_nw",
+        "activity": "jog",
+        "options": { "route": ["loop_nw", "loop_ne", "loop_se", "loop_sw"] }
+      },
+      {
+        "time": "09:00",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "kopi" }
+      },
+      { "time": "10:30", "district": "teck_lim", "spot": "bench_park_3", "activity": "read" },
+      {
+        "time": "12:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "coconut" }
+      },
+      { "time": "14:00", "district": "teck_lim", "spot": "a_door_2", "activity": "home" },
+      {
+        "time": "18:15",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "prata" }
+      },
+      { "time": "19:45", "district": "teck_lim", "spot": "bench_park_3", "activity": "phone" },
+      { "time": "21:00", "district": "teck_lim", "spot": "a_door_2", "activity": "home" }
+    ]
+  }
+}

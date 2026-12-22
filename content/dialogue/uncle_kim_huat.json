@@ -1,0 +1,72 @@
+{
+  "id": "uncle_kim_huat",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hello. Mind the wet floor there.",
+        "I'm Kim Huat. I look after this place. Tables, floor, trays, everything."
+      ],
+      "choices": [
+        { "text": "It looks very clean!", "next": "thanks" },
+        { "text": "Where do I put my tray?", "next": "teach" }
+      ]
+    },
+    "thanks": {
+      "lines": [
+        "Thank you. Not many people say it. I used to repair ships, you know.",
+        "A ship or a table, same thing. Do it properly."
+      ],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "When you finish eating, bring your tray to that green rack. Bowls, chopsticks, tissue, all together.",
+        "Since 2021 it's a rule at hawker centres. Before that, a lot of people just walked away.",
+        "Now the birds don't come so much, and the next person gets a clean seat."
+      ],
+      "next": "after",
+      "unlock": "tray_return"
+    },
+    "after": {
+      "lines": [
+        "It's one small thing. But if everybody does one small thing, my back says thank you."
+      ],
+      "choices": [
+        { "text": "I'll always return mine.", "next": "good" },
+        { "text": "Tell me about the ships.", "next": "ships" }
+      ]
+    },
+    "good": { "lines": ["Good. Then you and I are colleagues already."] },
+    "ships": {
+      "lines": [
+        "Big ones. Tankers. I fixed the pumps, down inside where nobody sees.",
+        "People only notice when something is not working. Here also the same."
+      ]
+    },
+    "again": {
+      "lines": [
+        "Hello again. Eaten already?",
+        {
+          "text": "Rain is coming in from the side. I'll mop three times today.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "Evening chess later. Tan is slow, but he is sneaky.",
+          "if": { "time": ["afternoon", "evening"] }
+        }
+      ],
+      "choices": [
+        { "text": "About the tray return...", "next": "teach" },
+        { "text": "Were you really on ships?", "next": "ships" },
+        { "text": "Take care, Uncle.", "next": "good" }
+      ]
+    }
+  },
+  "chatter": [
+    "Table six, clean already.",
+    "That boy returned three trays. Good boy.",
+    "Mind the floor, still wet.",
+    "Tan, you take one hour to move one horse."
+  ]
+}

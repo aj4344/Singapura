@@ -1,0 +1,64 @@
+{
+  "id": "uncle_raju",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": ["Watch this! Flip... and flip... and there. Plain or egg?"],
+      "choices": [
+        { "text": "Wow, how do you do that?", "next": "flip" },
+        { "text": "What do I do after eating?", "next": "teach" }
+      ]
+    },
+    "flip": {
+      "lines": [
+        "Thirty years, and one very patient ceiling.",
+        "The secret is the wrist. Same as badminton. I was champion here in 1989. Almost."
+      ],
+      "next": "after"
+    },
+    "after": {
+      "lines": ["You're new, so I'll tell you one more secret of this place."],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "When you're done, take your tray to the green rack yourself. Don't leave it for Kim Huat.",
+        "He'll never complain, he's too nice. So I complain for him.",
+        "It's the rule now, and it's also just good manners."
+      ],
+      "next": "bye",
+      "unlock": "tray_return"
+    },
+    "bye": { "lines": ["Come hungry next time. One prata is never one prata."] },
+    "again": {
+      "lines": [
+        "My friend! Egg or plain?",
+        {
+          "text": "Rain, hot curry, hot prata. What more do you need?",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "Afternoons I play chess. Tan takes one hour per move. I've grown a beard waiting.",
+          "if": { "time": ["afternoon"] }
+        }
+      ],
+      "choices": [
+        { "text": "Remind me about the trays.", "next": "teach" },
+        { "text": "Almost champion?", "next": "final" },
+        { "text": "Just passing by!", "next": "bye" }
+      ]
+    },
+    "final": {
+      "lines": [
+        "Final set, twenty all. Then the wind came. Indoors, yes. I know what I felt.",
+        "The other fellow still buys prata from me. I give him the small ones."
+      ]
+    }
+  },
+  "chatter": [
+    "Egg or plain? Trick question. Both.",
+    "1989. The wind robbed me.",
+    "Tan, move! My curry is getting cold.",
+    "One prata is never one prata."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "nadia",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": ["Don't look now, but your backpack is a really good yellow. Can I sketch it?"],
+      "choices": [
+        { "text": "Sure! Are you an artist?", "next": "artist" },
+        { "text": "Only if I can sit here.", "next": "teach" }
+      ]
+    },
+    "artist": {
+      "lines": ["I paint murals in Kampong Glam. Big walls, tall ladder, very sunburnt neck."],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "You can sit anywhere without a tissue packet on it. The packet means it's choped, so it's taken.",
+        "I love that. One tiny paper square, and a hundred strangers agree on what it says.",
+        "I painted one on a wall once, two metres tall. People took photos. Nobody leaned on it."
+      ],
+      "next": "bye",
+      "unlock": "chope"
+    },
+    "bye": { "lines": ["Okay, hold still. No, stiller. ...Never mind, I'll do it from memory."] },
+    "again": {
+      "lines": [
+        "Yellow backpack! I finished your sketch. You came out as mostly backpack.",
+        {
+          "text": "Rain does something to the colours here. Everything turns pink and blue.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "Come and see the lanes in Kampong Glam at night. Take the green line to Bugis.",
+          "if": { "time": ["evening", "night"] }
+        }
+      ],
+      "choices": [
+        { "text": "Tell me the tissue thing again.", "next": "teach" },
+        { "text": "What are you painting now?", "next": "now" },
+        { "text": "Can I see the sketch?", "next": "sketch" }
+      ]
+    },
+    "now": {
+      "lines": [
+        "A cat, asleep on a roof. It's based on the one at the provision shop.",
+        "She's four metres long. She'd be very pleased."
+      ]
+    },
+    "sketch": { "lines": ["When it's done. Artists always say that. It means no."] }
+  },
+  "chatter": [
+    "Your shirt is such a good red.",
+    "Four metres of cat. Nearly done.",
+    "Never lean on wet paint. Trust me.",
+    "That light! Look at that light."
+  ]
+}

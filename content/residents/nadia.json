@@ -1,0 +1,77 @@
+{
+  "id": "nadia",
+  "name": "Nadia",
+  "pronouns": "she/her",
+  "age": 26,
+  "role": "artist",
+  "title": "Mural artist",
+  "bio": "She paints walls in Kampong Glam and sketches strangers at dinner, with permission. She is saving a blank wall in her flat for the day she feels ready.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "b_door_2",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "bun",
+    "hairColor": "night",
+    "top": "red",
+    "accent": "cyan",
+    "bottom": "sky",
+    "bottomStyle": "pants",
+    "shoes": "bone",
+    "prop": "tote",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "orchid", "expression": "grin" },
+  "voice": { "pitch": 1.1 },
+  "dialogueId": "nadia",
+  "psychologyId": "nadia",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "08:45",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "prata" }
+      },
+      { "time": "09:50", "district": "kampong_glam", "spot": "station_exit", "activity": "inside" },
+      { "time": "17:00", "district": "teck_lim", "spot": "bench_nw_1", "activity": "read" },
+      {
+        "time": "18:25",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "coconut" }
+      },
+      { "time": "19:50", "district": "teck_lim", "spot": "bench_nw_1", "activity": "read" },
+      { "time": "22:00", "district": "teck_lim", "spot": "b_door_2", "activity": "home" }
+    ],
+    "weekend": [
+      {
+        "time": "09:30",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "dessert" }
+      },
+      { "time": "11:00", "district": "teck_lim", "spot": "bench_ne_1", "activity": "read" },
+      {
+        "time": "12:50",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "14:10", "district": "kampong_glam", "spot": "station_exit", "activity": "inside" },
+      {
+        "time": "18:50",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "prata" }
+      },
+      { "time": "20:15", "district": "teck_lim", "spot": "bench_nw_1", "activity": "read" },
+      { "time": "22:00", "district": "teck_lim", "spot": "b_door_2", "activity": "home" }
+    ]
+  }
+}

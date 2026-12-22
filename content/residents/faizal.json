@@ -1,0 +1,70 @@
+{
+  "id": "faizal",
+  "name": "Faizal",
+  "pronouns": "he/him",
+  "age": 33,
+  "role": "mrt_staff",
+  "title": "Station staff",
+  "bio": "He likes giving directions more than anything else in the job. He plans his holidays around other cities' train systems and has strong views on signage.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "c_door_2",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "short",
+    "hairColor": "ink",
+    "top": "teal",
+    "accent": "kaya",
+    "bottom": "ink",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "lanyard",
+    "build": "tall",
+    "glasses": false
+  },
+  "portrait": { "background": "sky", "expression": "smile" },
+  "voice": { "pitch": 0.95 },
+  "dialogueId": "faizal",
+  "psychologyId": "faizal",
+  "schedule": {
+    "weekday": [
+      { "time": "05:45", "district": "teck_lim", "spot": "station_staff", "activity": "work" },
+      {
+        "time": "11:50",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "rice" }
+      },
+      { "time": "12:50", "district": "teck_lim", "spot": "station_staff", "activity": "work" },
+      {
+        "time": "17:55",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "kopi" }
+      },
+      { "time": "19:00", "district": "teck_lim", "spot": "station_staff", "activity": "work" },
+      { "time": "22:30", "district": "teck_lim", "spot": "c_door_2", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "05:45", "district": "teck_lim", "spot": "station_staff", "activity": "work" },
+      {
+        "time": "11:45",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "12:50", "district": "teck_lim", "spot": "station_staff", "activity": "work" },
+      {
+        "time": "17:55",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "rice" }
+      },
+      { "time": "19:00", "district": "teck_lim", "spot": "station_staff", "activity": "work" },
+      { "time": "22:30", "district": "teck_lim", "spot": "c_door_2", "activity": "home" }
+    ]
+  }
+}

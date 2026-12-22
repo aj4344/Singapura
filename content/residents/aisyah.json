@@ -1,0 +1,73 @@
+{
+  "id": "aisyah",
+  "name": "Aisyah",
+  "pronouns": "she/her",
+  "age": 16,
+  "role": "student",
+  "title": "Secondary school student",
+  "bio": "She is in the school debate team and argues with vending machines for practice. She keeps a list of every uncle and auntie who has ever given her extra food.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "b_door_2",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "headscarf",
+    "hairColor": "ink",
+    "top": "bone",
+    "accent": "cyan",
+    "bottom": "teal",
+    "bottomStyle": "skirt",
+    "shoes": "bone",
+    "prop": "school_bag",
+    "build": "small",
+    "glasses": false
+  },
+  "portrait": { "background": "cyan", "expression": "grin" },
+  "voice": { "pitch": 1.35 },
+  "dialogueId": "aisyah",
+  "psychologyId": "aisyah",
+  "schedule": {
+    "weekday": [
+      { "time": "06:20", "district": "teck_lim", "spot": "deck_b_e", "activity": "read" },
+      { "time": "06:50", "district": "kampong_glam", "spot": "station_exit", "activity": "inside" },
+      { "time": "14:15", "district": "teck_lim", "spot": "deck_b_w", "activity": "read" },
+      { "time": "16:30", "district": "teck_lim", "spot": "play_1", "activity": "chat" },
+      {
+        "time": "18:25",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "dessert" }
+      },
+      { "time": "19:40", "district": "teck_lim", "spot": "deck_b_w", "activity": "read" },
+      { "time": "21:00", "district": "teck_lim", "spot": "b_door_2", "activity": "home" }
+    ],
+    "weekend": [
+      {
+        "time": "09:00",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "coconut" }
+      },
+      { "time": "10:30", "district": "teck_lim", "spot": "deck_b_w", "activity": "read" },
+      {
+        "time": "11:58",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "14:00", "district": "teck_lim", "spot": "park_3", "activity": "phone" },
+      { "time": "16:00", "district": "teck_lim", "spot": "play_1", "activity": "chat" },
+      {
+        "time": "18:25",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "dessert" }
+      },
+      { "time": "20:00", "district": "teck_lim", "spot": "deck_b_w", "activity": "read" },
+      { "time": "21:30", "district": "teck_lim", "spot": "b_door_2", "activity": "home" }
+    ]
+  }
+}

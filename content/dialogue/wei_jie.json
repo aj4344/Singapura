@@ -1,0 +1,63 @@
+{
+  "id": "wei_jie",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hold on, don't move. I'm recording.",
+        "...Okay, got it. That was the lift bell and somebody frying garlic. Perfect take."
+      ],
+      "choices": [
+        { "text": "You record the neighbourhood?", "next": "rec" },
+        { "text": "Who should I talk to here?", "next": "teach" }
+      ]
+    },
+    "rec": {
+      "lines": [
+        "Yeah, for my sound engineering project. Every block has its own noise. It's like a fingerprint."
+      ],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "If you want good stories, talk to the uncles and aunties. And call them that, it helps.",
+        "It's not only for family. Say \"Uncle, can I ask you something?\" and you'll be there for an hour.",
+        "I came for ten seconds of kopi sounds. Uncle Seng gave me his life story. Best file I have."
+      ],
+      "next": "bye",
+      "unlock": "uncle_auntie"
+    },
+    "bye": { "lines": ["Walk softly on your way out? I'm still rolling."] },
+    "again": {
+      "lines": [
+        "Hey! Say something. Anything. I need voices.",
+        {
+          "text": "Rain on the walkway roof! Nobody talk for one minute, please.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "At night you can hear the chess pieces from here. Tok. Tok.",
+          "if": { "time": ["night"] }
+        }
+      ],
+      "choices": [
+        { "text": "How do I greet people here?", "next": "teach" },
+        { "text": "What's your best recording?", "next": "best" },
+        { "text": "Um... hello, microphone?", "next": "hello" }
+      ]
+    },
+    "best": {
+      "lines": [
+        "Uncle Tan and Uncle Kim Huat arguing about whether a move counts if you sneeze.",
+        "Eleven minutes. No conclusion. It's art."
+      ]
+    },
+    "hello": { "lines": ["Great. Natural. A bit nervous. I'll use it."] }
+  },
+  "chatter": [
+    "Shh. The lift bell is in tune today.",
+    "Rain on the roof is in B flat.",
+    "Can you say that again, but slower?",
+    "My assignment is due at midnight."
+  ]
+}

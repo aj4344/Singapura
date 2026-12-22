@@ -325,6 +325,16 @@ export const TILE_DEFS: ReadonlyArray<[string, PixelGrid]> = [
         for (let x = 0; x < 16; x += 4) g.rect(x + 1, y + 1, 2, 2, (x + y) % 8 === 0 ? 'y' : 't');
     }),
   ],
+  [
+    // the hedge seen from above, for rows that run north to south
+    'hedge_side',
+    t((g) => {
+      g.rect(0, 0, 16, 16, 'l');
+      specks(g, 'm', 0.25, 25);
+      g.vline(0, 0, 15, 'n').vline(15, 0, 15, 'n');
+      g.vline(1, 0, 15, 'm');
+    }),
+  ],
 ];
 
 export const TILE_NAMES: readonly string[] = TILE_DEFS.map(([name]) => name);

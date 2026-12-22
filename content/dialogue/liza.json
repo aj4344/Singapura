@@ -1,0 +1,73 @@
+{
+  "id": "liza",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hello! Sorry, one eye on the slide. The twins think they can fly.",
+        {
+          "text": "It's all right, they're with their grandmother now. I can talk.",
+          "if": { "time": ["evening", "night"] }
+        }
+      ],
+      "choices": [
+        { "text": "Have you lived here long?", "next": "long" },
+        { "text": "What's it like living here?", "next": "teach" }
+      ]
+    },
+    "long": {
+      "lines": [
+        "Nine years with the same family. I taught the twins to walk. Now I can't make them stop."
+      ],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "I like how everything is downstairs. Market food, the playground, the shop, all in five minutes.",
+        "The flats look the same from outside, but every corridor has its own plants and its own smells.",
+        "When the grandmother was unwell, the neighbours in the next flat cooked for us for a week."
+      ],
+      "next": "after",
+      "unlock": "hdb_living"
+    },
+    "after": {
+      "lines": ["I'm studying too, at night. Caregiving diploma. Two modules left."],
+      "choices": [
+        { "text": "That's impressive!", "next": "proud" },
+        { "text": "What do you do on rest days?", "next": "rest" }
+      ]
+    },
+    "proud": {
+      "lines": [
+        "Thank you. When I finish, I'm going to frame it and hang it where the twins can't reach."
+      ]
+    },
+    "rest": {
+      "lines": [
+        "I meet my friends in Little India. We eat, we talk, and we have a choir. I sing alto.",
+        "All week I listen to other people. That day, people listen to me."
+      ]
+    },
+    "again": {
+      "lines": [
+        "Hello again! How are you?",
+        {
+          "text": "No playground in the rain. So today the living room is the playground. Pray for the sofa.",
+          "if": { "weather": ["rain"] }
+        },
+        { "text": "It's my rest day. I'm not carrying anything, look!", "if": { "weekend": true } }
+      ],
+      "choices": [
+        { "text": "Tell me about living here.", "next": "teach" },
+        { "text": "How are your studies?", "next": "proud" },
+        { "text": "How is the choir?", "next": "rest" }
+      ]
+    }
+  },
+  "chatter": [
+    "Two modules left. Almost there.",
+    "The twins hid my slippers again.",
+    "Choir practice on my rest day.",
+    "No running near the swings!"
+  ]
+}

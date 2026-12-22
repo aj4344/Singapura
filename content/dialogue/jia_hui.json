@@ -1,0 +1,72 @@
+{
+  "id": "jia_hui",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hi! Dry or soup? Chilli or no chilli?",
+        "Oh, you're just looking. That's fine, the noodles don't mind."
+      ],
+      "choices": [
+        { "text": "Is this your family's stall?", "next": "teach" },
+        { "text": "You look young for a hawker!", "next": "young" }
+      ]
+    },
+    "young": {
+      "lines": ["I get that every day! I used to design apps. Now I design breakfast."],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "My grandmother sold noodles from a pushcart by the road. Then hawkers were moved into centres like this one.",
+        "Clean water, a roof, and everyone eating together. Any language, any background, same table.",
+        "In 2020, UNESCO put our hawker culture on its heritage list. Grandma said, \"Heritage? I was just cooking.\""
+      ],
+      "next": "after",
+      "unlock": "hawker_culture"
+    },
+    "after": {
+      "lines": ["Not many young people want this job. The hours are long and the wok is hot."],
+      "choices": [
+        { "text": "So why did you take over?", "next": "why" },
+        { "text": "What should I try?", "next": "try" }
+      ]
+    },
+    "why": {
+      "lines": [
+        "Because I tasted someone else's version and I got angry.",
+        "Someone has to remember how it's supposed to taste. Might as well be me."
+      ]
+    },
+    "try": {
+      "lines": [
+        "Here? The dry noodles. Then go next door for kopi, and across for nasi lemak.",
+        "That's the best part. One table, six stalls. Share everything."
+      ]
+    },
+    "again": {
+      "lines": [
+        "Hey, welcome back! Same as last time?",
+        {
+          "text": "Soup weather today. I can't make it fast enough.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "If you like old shops, take the train to Chinatown. My supplier is there.",
+          "if": { "time": ["afternoon"] }
+        }
+      ],
+      "choices": [
+        { "text": "Tell me about hawkers again.", "next": "teach" },
+        { "text": "Why did you leave design?", "next": "why" },
+        { "text": "What's good today?", "next": "try" }
+      ]
+    }
+  },
+  "chatter": [
+    "Grandma's chilli. Not changing it.",
+    "Dry or soup? Chilli or no?",
+    "My arms are stronger than my wifi.",
+    "Someday I'll add one new dish. One."
+  ]
+}

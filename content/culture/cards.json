@@ -1,1 +1,92 @@
-{ "cards": [] }
+{
+  "cards": [
+    {
+      "id": "chope",
+      "title": "Chope",
+      "district": "teck_lim",
+      "icon": "icon_tissue",
+      "taughtBy": "auntie_molly",
+      "body": "To \"chope\" is to reserve a seat. At a hawker centre, people leave a small thing on the table, most famously a packet of tissues, before they go to order. Others see it and look for another seat. It is a habit built on trust, not a rule.",
+      "tryIt": "Leave a tissue packet on your seat before you queue. Never leave your wallet or phone.",
+      "hint": "A retiree with a packet of tissues might know.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "ordering_kopi",
+      "title": "Ordering kopi",
+      "district": "teck_lim",
+      "icon": "icon_kopi",
+      "taughtBy": "uncle_seng",
+      "body": "Kopi is strong local coffee with condensed milk and sugar. Kopi-O has sugar but no milk, and kopi-C uses evaporated milk instead. Add \"siew dai\" for less sweet, \"kosong\" for no sugar, and \"peng\" for iced.",
+      "tryIt": "Build your order in pieces: kopi-O kosong peng is iced black coffee with no sugar.",
+      "hint": "Follow the smell of coffee at the hawker centre.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "tray_return",
+      "title": "Returning your tray",
+      "district": "teck_lim",
+      "icon": "icon_tray",
+      "taughtBy": "uncle_kim_huat",
+      "body": "After eating, you carry your tray and dishes to a tray return station. Since 2021, clearing your own table at a hawker centre has been required, not only polite. It keeps birds away and gives the next person a clean seat.",
+      "tryIt": "Look for the tray return racks before you sit, so you know where to go afterwards.",
+      "hint": "Ask the person who keeps the tables clean.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "hawker_culture",
+      "title": "Hawker culture",
+      "district": "teck_lim",
+      "icon": "icon_hawker",
+      "taughtBy": "jia_hui",
+      "body": "Hawker centres grew from street food sellers who were moved into shared, covered spaces with clean water. People of every background eat there side by side. In December 2020, UNESCO added Singapore's hawker culture to its list of intangible cultural heritage.",
+      "tryIt": "Try one dish from a different stall each visit, and share so everyone can taste more.",
+      "hint": "A young hawker carries on a family stall.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "hdb_living",
+      "title": "HDB living",
+      "district": "teck_lim",
+      "icon": "icon_hdb",
+      "taughtBy": "priya",
+      "body": "HDB flats are public housing built by the Housing and Development Board, which was set up in 1960. Nearly four in five residents live in one. Each estate has shops, food, playgrounds and greenery close by, so daily life happens downstairs.",
+      "tryIt": "Look up: laundry poles, plants and painted block numbers all tell you about a block.",
+      "hint": "A nurse who visits every block might know.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "void_deck",
+      "title": "The void deck",
+      "district": "teck_lim",
+      "icon": "icon_chess",
+      "taughtBy": "uncle_tan",
+      "body": "The open ground floor of an HDB block is called the void deck. It is left empty so that neighbours can use it: weddings, wakes, chess games, and a dry place to sit when it rains. You may see very different events in the same space in one week.",
+      "tryIt": "If there is a wake or a wedding, walk around the tent and keep your voice low.",
+      "hint": "Someone at the void deck chess tables might know.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "uncle_auntie",
+      "title": "\"Uncle\" and \"Auntie\"",
+      "district": "teck_lim",
+      "icon": "icon_family",
+      "taughtBy": "aisyah",
+      "body": "Younger people often call older adults \"Uncle\" or \"Auntie\", even when they are not related. It is a friendly sign of respect for hawkers, drivers and neighbours. For someone close to your own age, a simple \"hello\" or \"excuse me\" is safer.",
+      "tryIt": "Try \"Thank you, Uncle\" or \"Thank you, Auntie\" when you collect your food.",
+      "hint": "A student under Block B has a theory about names.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "queue_culture",
+      "title": "Queue culture",
+      "district": "teck_lim",
+      "icon": "icon_queue",
+      "taughtBy": "auntie_lan",
+      "body": "People in Singapore queue for almost everything, and a long line is often read as a sign of good food. Join at the back, keep the line neat, and have your order ready. If you are unsure where the line ends, just ask.",
+      "tryIt": "Ask \"Is this the queue?\" before joining. Nobody minds the question.",
+      "hint": "The busiest lunch stall has the longest line.",
+      "reviewStatus": "needs Singaporean review"
+    }
+  ]
+}

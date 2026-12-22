@@ -1,0 +1,58 @@
+{
+  "id": "arif",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hey! Hot day, right? You need ice. Medically speaking.",
+        "I'm Arif. I shave it by hand. Listen: krrsh, krrsh. Best sound in the world."
+      ],
+      "choices": [
+        { "text": "Where can I sit to eat it?", "next": "teach" },
+        { "text": "What flavours do you have?", "next": "flav" }
+      ]
+    },
+    "flav": {
+      "lines": [
+        "Red bean, sweetcorn, palm sugar, and one experiment every Friday.",
+        "Last week was pickled ginger. We don't need to discuss it."
+      ],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "Get a seat first, because ice doesn't wait. Put a tissue packet down to chope it, then come and order.",
+        "And if you see someone else's packet, find another seat. That's the deal, everyone plays along.",
+        "I once saw a man chope with one slipper. He hopped to my stall. Respect."
+      ],
+      "next": "bye",
+      "unlock": "chope"
+    },
+    "bye": { "lines": ["Eat fast, or drink it. Both are valid."] },
+    "again": {
+      "lines": [
+        "You're back! Brain freeze all gone?",
+        {
+          "text": "Nobody buys ice in the rain except heroes. Are you a hero?",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "Orchard is full of fancy desserts. Go and see, then come back and tell me mine's better.",
+          "if": { "time": ["afternoon"] }
+        }
+      ],
+      "choices": [
+        { "text": "Tell me about choping seats.", "next": "teach" },
+        { "text": "What's this week's experiment?", "next": "exp" },
+        { "text": "I'm still full!", "next": "bye" }
+      ]
+    },
+    "exp": { "lines": ["Kaya and lime. Two people loved it. One of them was me."] }
+  },
+  "chatter": [
+    "Krrsh, krrsh. Hear that?",
+    "Ice is melting. Emotionally, me too.",
+    "Kaya and lime. Trust me.",
+    "Seat first, dessert second. Physics."
+  ]
+}

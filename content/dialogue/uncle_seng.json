@@ -1,0 +1,77 @@
+{
+  "id": "uncle_seng",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Yes, next! What kopi you want?",
+        "...First time ordering, ah? No problem. I teach you."
+      ],
+      "choices": [
+        { "text": "One coffee, please?", "next": "teach" },
+        { "text": "What's the difference?", "next": "teach" },
+        { "text": "Maybe later, Uncle.", "next": "later" }
+      ]
+    },
+    "later": { "lines": ["Okay, no rush. The kopi is not going anywhere."] },
+    "teach": {
+      "lines": [
+        "Kopi is with condensed milk and sugar. Kopi-O: no milk. Kopi-C: evaporated milk.",
+        "Want less sweet? Say \"siew dai\". No sugar at all, \"kosong\". With ice, \"peng\".",
+        "Then you just join the words. Easy, right?"
+      ],
+      "next": "quiz",
+      "unlock": "ordering_kopi"
+    },
+    "quiz": {
+      "lines": ["Now I test you. Iced, black, no sugar. How do you say?"],
+      "choices": [
+        { "text": "Kopi-O kosong peng!", "next": "right" },
+        { "text": "Kopi-C siew dai?", "next": "close" },
+        { "text": "Um... coffee?", "next": "funny" }
+      ]
+    },
+    "right": {
+      "lines": [
+        "Wah! Power sia. You order like you grew up here.",
+        "Come back tomorrow, I give you a harder one."
+      ]
+    },
+    "close": {
+      "lines": [
+        "That one is evaporated milk, less sweet. Also nice, but not black.",
+        "It's kopi-O kosong peng. Say it three times, it will stick."
+      ]
+    },
+    "funny": {
+      "lines": [
+        "Ha! Coffee also can. I will understand you.",
+        "But learn the words. When you order properly, the whole queue smiles."
+      ]
+    },
+    "again": {
+      "lines": [
+        "Ah, my student! What is it today?",
+        { "text": "Rain like this, everybody wants it hot.", "if": { "weather": ["rain"] } },
+        { "text": "Dinner crowd coming soon. Quick quick.", "if": { "time": ["evening"] } }
+      ],
+      "choices": [
+        { "text": "Teach me the names again.", "next": "teach" },
+        { "text": "How long have you done this?", "next": "years" },
+        { "text": "Nothing, thank you!", "next": "later" }
+      ]
+    },
+    "years": {
+      "lines": [
+        "Thirty-one years. Same stall, same kettle handle. The kettle I changed twice.",
+        "My customers' children now bring their children. That one, no money can buy."
+      ]
+    }
+  },
+  "chatter": [
+    "Kopi-O kosong, one!",
+    "Water hot already. Mind your hand.",
+    "Thirty-one years, still same spot.",
+    "Tomorrow I try to bake. Pray for me."
+  ]
+}

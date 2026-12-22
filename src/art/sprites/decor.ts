@@ -107,10 +107,8 @@ function stallBack(c: ColorName): DecorDef {
     w: 48,
     h: 32,
     baseY: 18,
-    footprint: [
-      [0, 0, 3, 1],
-      [2, 1, 1, 1],
-    ],
+    // The row behind the counters stays open so hawkers can walk to their stalls.
+    footprint: [[0, 0, 3, 1]],
     paint: () =>
       draw(48, 32, (g) => {
         g.rect(0, 10, 48, 20, 'n');
@@ -163,6 +161,49 @@ function stallCounter(c: ColorName): DecorDef {
       }),
   };
 }
+
+/** Food pictogram on a stall's signboard: tells stalls apart without any text or brand. */
+function stallSign(paint: (g: PixelGrid) => void): DecorDef {
+  const board = () =>
+    draw(48, 16, (g) => {
+      paint(g);
+      // the same picture on both ends of the board
+      g.stamp(g.crop(6, 0, 12, 10), 30, 0);
+    });
+  // Drawn again among the lights, so the picture stays readable on the lit board at night.
+  return { w: 48, h: 16, baseY: 19, footprint: [], paint: board, lights: board };
+}
+
+const STALL_SIGNS: Record<string, DecorDef> = {
+  // a cup of kopi with a saucer
+  sign_kopi: stallSign((g) => {
+    g.rect(9, 3, 5, 4, '3').hline(9, 13, 3, 'k').set(14, 4, '3').set(15, 5, '3').set(14, 6, '3');
+    g.hline(7, 15, 7, 'k');
+  }),
+  // a plate of rice and dishes
+  sign_rice: stallSign((g) => {
+    g.ellipse(7, 3, 10, 5, 'y').rect(9, 3, 3, 2, 'l').rect(12, 4, 3, 2, 'r');
+    g.hline(8, 15, 7, 'k');
+  }),
+  // a noodle bowl with chopsticks
+  sign_noodle: stallSign((g) => {
+    g.hline(7, 15, 4, 'y').rect(8, 5, 7, 2, 'r').hline(9, 13, 7, 'r');
+    g.line(12, 3, 16, 2, '3');
+  }),
+  // coconut rice in a leaf
+  sign_coconut: stallSign((g) => {
+    g.rect(7, 5, 9, 3, 'l').ellipse(9, 2, 5, 4, 'f').set(14, 4, 'r').set(13, 5, 'r');
+  }),
+  // folded flatbread and curry
+  sign_prata: stallSign((g) => {
+    g.rect(7, 3, 5, 5, 'y').line(7, 7, 11, 3, '2').rect(13, 5, 4, 3, 'r');
+  }),
+  // shaved ice
+  sign_dessert: stallSign((g) => {
+    g.rect(10, 2, 3, 1, 'r').rect(9, 3, 5, 1, 'p').rect(8, 4, 7, 1, 't').rect(8, 5, 7, 1, 's');
+    g.hline(9, 13, 6, 'n').hline(10, 12, 7, 'n');
+  }),
+};
 
 // ---------------------------------------------------------------- nature
 
@@ -632,6 +673,7 @@ export const DECOR: Record<string, DecorDef> = {
   bin,
   hdb_pillar: hdbPillar,
   walkway_post: walkwayPost,
+  ...STALL_SIGNS,
   ...Object.fromEntries(HDB_COLOURS.map(([c, seed]) => [`hdb_block_${c}`, hdbBlock(c, seed)])),
   ...Object.fromEntries(STALL_COLOURS.map((c) => [`stall_back_${c}`, stallBack(c)])),
   ...Object.fromEntries(STALL_COLOURS.map((c) => [`stall_counter_${c}`, stallCounter(c)])),

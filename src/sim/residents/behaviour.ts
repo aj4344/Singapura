@@ -255,6 +255,20 @@ function exposed(ctx: SimContext, r: ResidentState): boolean {
   return !ctx.world.isShelter(r.district, r.spot);
 }
 
+/** Spots someone is standing at or walking to in a district (excluding `except`). */
+export function takenSpots(ctx: SimContext, district: string, except: string): Set<string> {
+  const taken = new Set<string>();
+  for (const id of ctx.world.residentIds) {
+    const r = ctx.state.residents[id];
+    if (!r || id === except || r.district !== district || r.hidden) continue;
+    const next = r.plan[0];
+    const heading = next?.kind === 'walk' ? next.spot : r.spot;
+    const spot = r.shelter?.spot ?? r.goal ?? heading;
+    if (spot) taken.add(spot);
+  }
+  return taken;
+}
+
 /** Rain: send exposed residents to the nearest shelter. Rain over: everyone resumes. */
 export function updateShelter(ctx: SimContext): void {
   const { state, world } = ctx;
@@ -264,7 +278,8 @@ export function updateShelter(ctx: SimContext): void {
       if (!exposed(ctx, r)) continue;
       if (!ctx.decide(r.id, { kind: 'seekShelter', weather: state.weather, defaultChoice: true }))
         continue;
-      const s = world.nearestShelter(r.district!, r.x, r.y);
+      const taken = takenSpots(ctx, r.district!, r.id);
+      const s = world.nearestShelter(r.district!, r.x, r.y, taken);
       if (!s) continue;
       const activity = SHELTER_ACTIVITIES[hashString(r.id) % SHELTER_ACTIVITIES.length]!;
       r.shelter = { spot: s.id };

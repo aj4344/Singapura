@@ -1,6 +1,7 @@
 // The static world built from content: districts with their spots and shelters, the MRT,
 // residents' profiles and parsed schedules. Collision grids attach lazily (only the visible
 // district needs one).
+import type { SpotKind } from '../shared/ids';
 import type { District, PsychologyEntry, Resident, SimContent, Spot } from '../shared/types';
 import type { NavGrid } from './nav/grid';
 import { parseSchedule, type ParsedSchedule } from './residents/schedule';
@@ -17,6 +18,9 @@ export interface DistrictModel {
   indoor: boolean;
   grid: NavGrid | null;
 }
+
+/** Spots people may linger or shelter at. Seats, queues and stalls are covered too, but in use. */
+const REFUGE_KINDS: ReadonlySet<SpotKind> = new Set<SpotKind>(['shelter', 'bench', 'poi']);
 
 export class World {
   readonly districts = new Map<string, DistrictModel>();
@@ -39,7 +43,7 @@ export class World {
         id,
         meta: d.meta,
         spots,
-        shelters: d.spots.filter((s) => s.shelter),
+        shelters: d.spots.filter((s) => s.shelter && REFUGE_KINDS.has(s.kind)),
         station: d.meta.station,
         stationSpot,
         indoor: d.meta.features.indoor === true,
@@ -74,11 +78,21 @@ export class World {
     return d.indoor || d.spots.get(spotId)?.shelter === true;
   }
 
-  /** Nearest shelter spot by straight-line distance; ties broken by id. */
-  nearestShelter(district: string, x: number, y: number): Spot | null {
+  /**
+   * Nearest free shelter spot by straight-line distance; ties broken by id. When every spot is
+   * taken, people squeeze in together at the nearest one.
+   */
+  nearestShelter(
+    district: string,
+    x: number,
+    y: number,
+    taken: ReadonlySet<string> = new Set(),
+  ): Spot | null {
+    const all = this.district(district).shelters;
+    const free = all.filter((s) => !taken.has(s.id));
     let best: Spot | null = null;
     let bestD = Infinity;
-    for (const s of this.district(district).shelters) {
+    for (const s of free.length > 0 ? free : all) {
       const d = Math.hypot(s.x - x, s.y - y);
       if (d < bestD - 1e-9 || (Math.abs(d - bestD) < 1e-9 && best !== null && s.id < best.id)) {
         best = s;

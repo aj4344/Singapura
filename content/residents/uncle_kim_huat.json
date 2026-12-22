@@ -1,0 +1,77 @@
+{
+  "id": "uncle_kim_huat",
+  "name": "Uncle Kim Huat",
+  "pronouns": "he/him",
+  "age": 66,
+  "role": "cleaner",
+  "title": "Hawker centre cleaner",
+  "bio": "He used to repair ships and takes the same pride in a clean table. He knows which regulars return trays without being asked, and he tells them so.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "c_door_1",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "cap",
+    "hairColor": "bone",
+    "top": "mint",
+    "accent": "leaf",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "broom",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "leaf", "expression": "calm" },
+  "voice": { "pitch": 0.8 },
+  "dialogueId": "uncle_kim_huat",
+  "psychologyId": "uncle_kim_huat",
+  "schedule": {
+    "weekday": [
+      { "time": "06:00", "district": "teck_lim", "spot": "clean_1", "activity": "sweep" },
+      { "time": "09:30", "district": "teck_lim", "spot": "clean_2", "activity": "sweep" },
+      { "time": "10:30", "district": "teck_lim", "spot": "chess_1_w", "activity": "chess" },
+      { "time": "11:30", "district": "teck_lim", "spot": "clean_3", "activity": "sweep" },
+      {
+        "time": "13:40",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "rice" }
+      },
+      { "time": "15:00", "district": "teck_lim", "spot": "clean_2", "activity": "sweep" },
+      { "time": "17:15", "district": "teck_lim", "spot": "clean_1", "activity": "sweep" },
+      {
+        "time": "19:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "20:20", "district": "teck_lim", "spot": "chess_1_w", "activity": "chess" },
+      { "time": "22:00", "district": "teck_lim", "spot": "c_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "06:30", "district": "teck_lim", "spot": "clean_1", "activity": "sweep" },
+      { "time": "10:30", "district": "teck_lim", "spot": "clean_2", "activity": "sweep" },
+      { "time": "11:30", "district": "teck_lim", "spot": "clean_3", "activity": "sweep" },
+      {
+        "time": "13:40",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "coconut" }
+      },
+      { "time": "15:00", "district": "teck_lim", "spot": "clean_2", "activity": "sweep" },
+      { "time": "17:15", "district": "teck_lim", "spot": "clean_1", "activity": "sweep" },
+      {
+        "time": "19:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "kopi" }
+      },
+      { "time": "20:20", "district": "teck_lim", "spot": "chess_1_w", "activity": "chess" },
+      { "time": "22:00", "district": "teck_lim", "spot": "c_door_1", "activity": "home" }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "uncle_tan",
+  "name": "Uncle Tan",
+  "pronouns": "he/him",
+  "age": 71,
+  "role": "retiree",
+  "title": "Void deck chess regular",
+  "bio": "A retired bus driver who knows every road in Singapore and half the shortcuts. He plays chess slowly and says the talking is the real game.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "a_door_2",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bald",
+    "hairColor": "bone",
+    "top": "sky",
+    "accent": "red",
+    "bottom": "night",
+    "bottomStyle": "shorts",
+    "shoes": "ink",
+    "prop": "none",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": { "background": "sky", "expression": "calm" },
+  "voice": { "pitch": 0.75 },
+  "dialogueId": "uncle_tan",
+  "psychologyId": "uncle_tan",
+  "schedule": {
+    "weekday": [
+      { "time": "06:20", "district": "teck_lim", "spot": "park_2", "activity": "taichi" },
+      {
+        "time": "07:15",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "kopi" }
+      },
+      { "time": "08:50", "district": "teck_lim", "spot": "chess_1_e", "activity": "chess" },
+      {
+        "time": "11:58",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "rice" }
+      },
+      { "time": "13:20", "district": "teck_lim", "spot": "chess_1_e", "activity": "chess" },
+      {
+        "time": "17:30",
+        "district": "teck_lim",
+        "spot": "park_2",
+        "activity": "stroll",
+        "options": { "route": ["deck_a_1", "walk_2", "park_2", "bus_stop"] }
+      },
+      {
+        "time": "18:18",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "19:50", "district": "teck_lim", "spot": "chess_1_e", "activity": "chess" },
+      { "time": "22:00", "district": "teck_lim", "spot": "a_door_2", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "06:30", "district": "teck_lim", "spot": "park_2", "activity": "taichi" },
+      {
+        "time": "07:45",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "kopi" }
+      },
+      { "time": "09:00", "district": "teck_lim", "spot": "chess_1_e", "activity": "chess" },
+      {
+        "time": "11:58",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "13:20", "district": "teck_lim", "spot": "chess_1_e", "activity": "chess" },
+      {
+        "time": "18:15",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "coconut" }
+      },
+      { "time": "19:50", "district": "teck_lim", "spot": "chess_1_e", "activity": "chess" },
+      { "time": "22:00", "district": "teck_lim", "spot": "a_door_2", "activity": "home" }
+    ]
+  }
+}

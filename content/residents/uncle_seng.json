@@ -1,0 +1,42 @@
+{
+  "id": "uncle_seng",
+  "name": "Uncle Seng",
+  "pronouns": "he/him",
+  "age": 63,
+  "role": "hawker",
+  "title": "Kopi stall hawker",
+  "bio": "He has pulled kopi in Teck Lim for thirty-one years and remembers orders better than names. He is quietly learning to bake so the stall can sell his own kaya toast.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "a_door_1",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "short",
+    "hairColor": "bone",
+    "top": "bone",
+    "accent": "red",
+    "bottom": "night",
+    "bottomStyle": "shorts",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "kaya", "expression": "grin" },
+  "voice": { "pitch": 0.8 },
+  "dialogueId": "uncle_seng",
+  "psychologyId": "uncle_seng",
+  "schedule": {
+    "weekday": [
+      { "time": "05:30", "district": "teck_lim", "spot": "stall_kopi", "activity": "sell" },
+      { "time": "14:30", "district": "teck_lim", "spot": "chess_2_w", "activity": "chess" },
+      { "time": "16:00", "district": "teck_lim", "spot": "stall_kopi", "activity": "sell" },
+      { "time": "20:30", "district": "teck_lim", "spot": "a_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "05:30", "district": "teck_lim", "spot": "stall_kopi", "activity": "sell" },
+      { "time": "15:00", "district": "teck_lim", "spot": "bench_ne_1", "activity": "sit" },
+      { "time": "16:30", "district": "teck_lim", "spot": "stall_kopi", "activity": "sell" },
+      { "time": "20:00", "district": "teck_lim", "spot": "a_door_1", "activity": "home" }
+    ]
+  }
+}

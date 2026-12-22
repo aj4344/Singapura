@@ -203,7 +203,7 @@ export const DialogueNodeSchema = z.strictObject({
   choices: z.array(DialogueChoiceSchema).min(1).max(3).optional(),
   /** Node to continue to when there are no choices; omitted or "end" closes the dialogue. */
   next: z.string().min(1).optional(),
-  /** Card unlocked when this node is shown. */
+  /** Card unlocked when the last line of this node is shown. */
   unlock: Id.optional(),
 });
 

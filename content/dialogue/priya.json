@@ -1,0 +1,74 @@
+{
+  "id": "priya",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hello! Are you lost? The blocks do all look similar at first.",
+        "I'm Priya. I'm a nurse, I visit patients at home. So I know every lift here."
+      ],
+      "choices": [
+        { "text": "What are these buildings?", "next": "teach" },
+        { "text": "You must walk a lot!", "next": "walk" }
+      ]
+    },
+    "walk": {
+      "lines": [
+        "Twelve thousand steps before lunch. The lifts help. When they're not full of durians."
+      ],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "These are HDB flats. Public housing, started in 1960. Nearly four in five people here live in one.",
+        "It's not just the flat. Food, shops, playground, clinic: everything is planned to be a short walk away.",
+        "I grew up in Block B. Now I live two floors above my parents. They call it \"independent\"."
+      ],
+      "next": "after",
+      "unlock": "hdb_living"
+    },
+    "after": {
+      "lines": ["Every door is different inside. Orchids, fish tanks, one man with nine clocks."],
+      "choices": [
+        { "text": "Do neighbours know each other?", "next": "neigh" },
+        { "text": "Thanks, Nurse Priya!", "next": "bye" }
+      ]
+    },
+    "neigh": {
+      "lines": [
+        "Some do, some just nod in the lift. But when someone is sick, soup appears at the door.",
+        "No name on it. You just return the pot."
+      ]
+    },
+    "bye": { "lines": ["Drink water! It's hotter than you think here."] },
+    "again": {
+      "lines": [
+        "Oh, hello! Settling in?",
+        {
+          "text": "Wait for the rain under the block. Everyone does. It's half our social life.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "I'm off duty now, so no, I will not look at your elbow.",
+          "if": { "time": ["evening", "night"] }
+        }
+      ],
+      "choices": [
+        { "text": "Tell me about HDB flats.", "next": "teach" },
+        { "text": "Is the man with clocks okay?", "next": "clocks" },
+        { "text": "Just passing by!", "next": "bye" }
+      ]
+    },
+    "clocks": {
+      "lines": [
+        "He's wonderful. They all show different times. He says it's always teatime somewhere."
+      ]
+    }
+  },
+  "chatter": [
+    "Did you drink enough water today?",
+    "Two more visits, then dinner.",
+    "Mum left soup outside my door again.",
+    "Lift B smells like durian. Again."
+  ]
+}

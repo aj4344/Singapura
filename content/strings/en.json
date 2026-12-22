@@ -1,7 +1,10 @@
 {
   "title": {
     "name": "Chope",
-    "tagline": "A cosy explorer in a miniature Singapore"
+    "tagline": "A cosy explorer in a miniature Singapore",
+    "start": "Start",
+    "startHintKeys": "Press Enter or click",
+    "startHintTouch": "Tap to start"
   },
   "gallery": {
     "title": "Art gallery (debug)",
@@ -12,5 +15,29 @@
     "characters": "Characters",
     "portraits": "Portraits",
     "decor": "Decor"
+  },
+  "day": {
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun"
+  },
+  "hud": {
+    "cards": "{n}/{total}",
+    "rainStart": "It's raining! Everyone is heading for shelter.",
+    "helpKeys": "Walk: arrows or WASD. Talk: E. Culture Book: B.",
+    "helpTouch": "Tap to walk. Tap a person to talk to them.",
+    "newCard": "New card!",
+    "allCards": "You're starting to feel at home."
+  },
+  "book": {
+    "title": "Culture Book",
+    "count": "{n} of {total} cards",
+    "locked": "Not found yet",
+    "tryIt": "Try it",
+    "hint": "Hint"
   }
 }

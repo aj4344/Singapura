@@ -1,0 +1,58 @@
+{
+  "id": "liza",
+  "name": "Liza",
+  "pronouns": "she/her",
+  "age": 38,
+  "role": "domestic_helper",
+  "title": "Helps a family in Block B",
+  "bio": "She looks after twins and their grandmother, and is two modules away from finishing a caregiving diploma. On her rest day she sings in a choir with friends.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "b_door_1",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "ponytail",
+    "hairColor": "ink",
+    "top": "leaf",
+    "accent": "pink",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "bone",
+    "prop": "tote",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "mint", "expression": "smile" },
+  "voice": { "pitch": 1.2 },
+  "dialogueId": "liza",
+  "psychologyId": "liza",
+  "schedule": {
+    "weekday": [
+      { "time": "06:45", "district": "teck_lim", "spot": "shop_front", "activity": "stand" },
+      { "time": "08:00", "district": "teck_lim", "spot": "b_door_1", "activity": "home" },
+      { "time": "10:15", "district": "teck_lim", "spot": "play_2", "activity": "stand" },
+      {
+        "time": "11:52",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "rice" }
+      },
+      { "time": "13:00", "district": "teck_lim", "spot": "deck_b_e", "activity": "sit" },
+      { "time": "14:10", "district": "teck_lim", "spot": "b_door_1", "activity": "home" },
+      { "time": "16:00", "district": "teck_lim", "spot": "play_2", "activity": "stand" },
+      { "time": "17:15", "district": "teck_lim", "spot": "b_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      {
+        "time": "08:15",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "kopi" }
+      },
+      { "time": "09:30", "district": "little_india", "spot": "station_exit", "activity": "inside" },
+      { "time": "18:30", "district": "teck_lim", "spot": "deck_b_e", "activity": "chat" },
+      { "time": "20:30", "district": "teck_lim", "spot": "b_door_1", "activity": "home" }
+    ]
+  }
+}

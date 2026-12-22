@@ -1,0 +1,73 @@
+{
+  "id": "auntie_lan",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Yes dear, rice or porridge? Two veg one meat?",
+        { "text": "Wait ah, the line is that way.", "if": { "time": ["afternoon"] } }
+      ],
+      "choices": [
+        { "text": "Is this the queue?", "next": "ask" },
+        { "text": "Why is there always a line?", "next": "teach" }
+      ]
+    },
+    "ask": {
+      "lines": ["Wah, you asked! Very good. That's the best question in Singapore."],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "Here we queue for everything. Food, bubble tea, even for a free umbrella.",
+        "If the line is long, people think: must be good! So the line gets longer.",
+        "You join at the back, keep it neat, and know your order. When you reach me, just point, point, point."
+      ],
+      "next": "after",
+      "unlock": "queue_culture"
+    },
+    "after": {
+      "lines": ["I can serve forty people in twenty minutes. If they know what they want."],
+      "choices": [
+        { "text": "And if they don't know?", "next": "slow" },
+        { "text": "I'll be ready, Auntie!", "next": "ready" }
+      ]
+    },
+    "slow": {
+      "lines": [
+        "Then the whole queue breathes out together. You'll feel it on your neck.",
+        "Don't worry. Say \"you choose for me\". I always choose nicely."
+      ]
+    },
+    "ready": { "lines": ["Good! Extra gravy for you."] },
+    "again": {
+      "lines": [
+        "Hello dear. Hungry already?",
+        {
+          "text": "Rain also they queue. See? Umbrellas in a straight line.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "Night time I'm just cleaning up. Come early tomorrow lah.",
+          "if": { "time": ["night"] }
+        }
+      ],
+      "choices": [
+        { "text": "Teach me about queues again.", "next": "teach" },
+        { "text": "How many dishes do you make?", "next": "dishes" },
+        { "text": "Not yet, thank you!", "next": "ready" }
+      ]
+    },
+    "dishes": {
+      "lines": [
+        "Twenty every day. Twenty-two if my niece is visiting.",
+        "She lives overseas now. I'm writing the recipes down so she stops guessing."
+      ]
+    }
+  },
+  "chatter": [
+    "Two veg one meat, next!",
+    "Long queue means good food lah.",
+    "Sambal is finished. Come earlier.",
+    "My niece burnt the eggs. On video call."
+  ]
+}

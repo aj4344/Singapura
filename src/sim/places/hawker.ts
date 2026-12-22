@@ -5,7 +5,7 @@ import type { HawkerConfig } from '../../shared/types';
 import { ticksFor } from '../clock';
 import type { SimContext } from '../context';
 import type { MealState, ResidentState, Step } from '../residents/resident';
-import { goTo } from '../residents/behaviour';
+import { goTo, takenSpots } from '../residents/behaviour';
 
 export interface SeatState {
   spot: string;
@@ -155,7 +155,7 @@ function findSeat(
 }
 
 /** End the meal (finished, skipped or takeaway) and release anything held. */
-export function finishMeal(_ctx: SimContext, r: ResidentState, h: HawkerState | undefined): void {
+export function finishMeal(ctx: SimContext, r: ResidentState, h: HawkerState | undefined): void {
   if (h) {
     for (const s of h.seats) {
       if (s.reservedBy === r.id) s.reservedBy = null;
@@ -173,14 +173,16 @@ export function finishMeal(_ctx: SimContext, r: ResidentState, h: HawkerState | 
   r.doneKey = r.entryKey;
   if (r.plan[0]?.kind === 'meal') r.plan.shift();
   if (r.plan.length === 0 && r.spot) {
-    r.plan.push({
-      kind: 'act',
-      activity: 'chat',
-      spot: r.spot,
-      route: null,
-      routeIdx: 0,
-      pauseUntil: 0,
-    });
+    // Digest nearby until the next schedule entry, out of the way of the tray return.
+    const district = r.district;
+    const free = district
+      ? ctx.world.nearestShelter(district, r.x, r.y, takenSpots(ctx, district, r.id))
+      : null;
+    const spot = free?.id ?? r.spot;
+    r.plan.push(
+      { kind: 'walk', spot },
+      { kind: 'act', activity: 'chat', spot, route: null, routeIdx: 0, pauseUntil: 0 },
+    );
   }
 }
 

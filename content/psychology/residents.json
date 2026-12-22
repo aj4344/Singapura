@@ -1,1 +1,19 @@
-[]
+[
+  { "id": "aisyah", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "arif", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "auntie_lan", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "auntie_molly", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "faizal", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "jia_hui", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "liza", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "marcus", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "mdm_chua", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "mdm_noraini", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "nadia", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "priya", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "uncle_kim_huat", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "uncle_raju", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "uncle_seng", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "uncle_tan", "traits": {}, "notes": "TODO: defined by psychology team" },
+  { "id": "wei_jie", "traits": {}, "notes": "TODO: defined by psychology team" }
+]

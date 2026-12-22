@@ -11,5 +11,87 @@
   "stationSpot": "station",
   "explorable": true,
   "features": {},
-  "places": {}
+  "places": {
+    "hawker": {
+      "entry": "hawker_entry",
+      "trayReturn": "tray_return",
+      "waitSpot": "hawker_wait",
+      "stalls": [
+        {
+          "id": "kopi",
+          "name": "Morning Cup Kopi",
+          "operator": "uncle_seng",
+          "cookSpot": "stall_kopi",
+          "queueSpots": ["queue_kopi_0", "queue_kopi_1", "queue_kopi_2", "queue_kopi_3"]
+        },
+        {
+          "id": "rice",
+          "name": "Lan's Mixed Rice",
+          "operator": "auntie_lan",
+          "cookSpot": "stall_rice",
+          "queueSpots": ["queue_rice_0", "queue_rice_1", "queue_rice_2", "queue_rice_3"]
+        },
+        {
+          "id": "noodle",
+          "name": "Three Bowls Noodles",
+          "operator": "jia_hui",
+          "cookSpot": "stall_noodle",
+          "queueSpots": ["queue_noodle_0", "queue_noodle_1", "queue_noodle_2", "queue_noodle_3"]
+        },
+        {
+          "id": "coconut",
+          "name": "Pandan Leaf Nasi Lemak",
+          "operator": "mdm_noraini",
+          "cookSpot": "stall_coconut",
+          "queueSpots": ["queue_coconut_0", "queue_coconut_1", "queue_coconut_2", "queue_coconut_3"]
+        },
+        {
+          "id": "prata",
+          "name": "Golden Flip Prata",
+          "operator": "uncle_raju",
+          "cookSpot": "stall_prata",
+          "queueSpots": ["queue_prata_0", "queue_prata_1", "queue_prata_2", "queue_prata_3"]
+        },
+        {
+          "id": "dessert",
+          "name": "Ice Hill Desserts",
+          "operator": "arif",
+          "cookSpot": "stall_dessert",
+          "queueSpots": ["queue_dessert_0", "queue_dessert_1", "queue_dessert_2", "queue_dessert_3"]
+        }
+      ],
+      "seats": [
+        "seat_1_n",
+        "seat_1_e",
+        "seat_1_s",
+        "seat_1_w",
+        "seat_2_n",
+        "seat_2_e",
+        "seat_2_s",
+        "seat_2_w",
+        "seat_3_n",
+        "seat_3_e",
+        "seat_3_s",
+        "seat_3_w",
+        "seat_4_n",
+        "seat_4_e",
+        "seat_4_s",
+        "seat_4_w",
+        "seat_5_n",
+        "seat_5_e",
+        "seat_5_s",
+        "seat_5_w",
+        "seat_6_n",
+        "seat_6_e",
+        "seat_6_s",
+        "seat_6_w",
+        "seat_7_n",
+        "seat_7_e",
+        "seat_7_s",
+        "seat_7_w"
+      ],
+      "servingMinutes": [2, 4],
+      "eatingMinutes": [12, 20]
+    }
+  }
 }

@@ -1,0 +1,79 @@
+{
+  "id": "wei_jie",
+  "name": "Wei Jie",
+  "pronouns": "he/him",
+  "age": 20,
+  "role": "student",
+  "title": "Polytechnic student",
+  "bio": "He studies sound engineering and records the neighbourhood: lift bells, rain on zinc, woks at noon. His best recording is of two uncles arguing about chess.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "c_door_1",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "bob",
+    "hairColor": "night",
+    "top": "ink",
+    "accent": "cyan",
+    "bottom": "leaf",
+    "bottomStyle": "shorts",
+    "shoes": "bone",
+    "prop": "school_bag",
+    "build": "tall",
+    "glasses": false
+  },
+  "portrait": { "background": "cyan", "expression": "smile" },
+  "voice": { "pitch": 1.05 },
+  "dialogueId": "wei_jie",
+  "psychologyId": "wei_jie",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "07:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "kopi" }
+      },
+      { "time": "08:30", "district": "kampong_glam", "spot": "station_exit", "activity": "inside" },
+      { "time": "16:15", "district": "teck_lim", "spot": "bus_stop", "activity": "phone" },
+      { "time": "17:20", "district": "teck_lim", "spot": "park_3", "activity": "play" },
+      {
+        "time": "18:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "20:00", "district": "teck_lim", "spot": "chess_2_e", "activity": "chess" },
+      { "time": "22:45", "district": "teck_lim", "spot": "c_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      {
+        "time": "09:30",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "prata" }
+      },
+      { "time": "11:00", "district": "teck_lim", "spot": "park_3", "activity": "play" },
+      {
+        "time": "12:00",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "14:15", "district": "teck_lim", "spot": "bus_stop", "activity": "phone" },
+      { "time": "16:30", "district": "teck_lim", "spot": "bench_park_1", "activity": "sit" },
+      {
+        "time": "18:45",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "20:00", "district": "teck_lim", "spot": "chess_2_e", "activity": "chess" },
+      { "time": "22:45", "district": "teck_lim", "spot": "c_door_1", "activity": "home" }
+    ]
+  }
+}

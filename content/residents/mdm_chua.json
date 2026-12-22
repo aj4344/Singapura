@@ -1,0 +1,76 @@
+{
+  "id": "mdm_chua",
+  "name": "Mdm Chua",
+  "pronouns": "she/her",
+  "age": 60,
+  "role": "shopkeeper",
+  "title": "Shopkeeper",
+  "bio": "On weekdays she helps at a cousin's dried goods shop in Chinatown. On weekends she runs the Teck Lim provision shop counter and lends out umbrellas.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "a_door_1",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bob",
+    "hairColor": "ink",
+    "top": "red",
+    "accent": "kaya",
+    "bottom": "ink",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "none",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": { "background": "red", "expression": "calm" },
+  "voice": { "pitch": 1.05 },
+  "dialogueId": "mdm_chua",
+  "psychologyId": "mdm_chua",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "07:45",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "coconut" }
+      },
+      { "time": "08:45", "district": "chinatown", "spot": "station_exit", "activity": "inside" },
+      {
+        "time": "17:45",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "rice" }
+      },
+      { "time": "19:15", "district": "teck_lim", "spot": "shop_counter", "activity": "sell" },
+      { "time": "21:15", "district": "teck_lim", "spot": "a_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      {
+        "time": "07:00",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "08:30", "district": "teck_lim", "spot": "shop_counter", "activity": "sell" },
+      {
+        "time": "12:45",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "rice" }
+      },
+      { "time": "14:00", "district": "teck_lim", "spot": "shop_counter", "activity": "sell" },
+      {
+        "time": "18:00",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "coconut" }
+      },
+      { "time": "19:15", "district": "teck_lim", "spot": "shop_counter", "activity": "sell" },
+      { "time": "21:15", "district": "teck_lim", "spot": "a_door_1", "activity": "home" }
+    ]
+  }
+}

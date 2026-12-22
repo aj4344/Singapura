@@ -1,0 +1,70 @@
+{
+  "id": "marcus",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Morning. Sorry, I'm not very good before kopi. Marcus.",
+        {
+          "text": "Actually it isn't even morning. That's how today went.",
+          "if": { "time": ["afternoon", "evening", "night"] }
+        }
+      ],
+      "choices": [
+        { "text": "Rough day at work?", "next": "work" },
+        { "text": "What kopi do you order?", "next": "teach" }
+      ]
+    },
+    "work": {
+      "lines": [
+        "I design drains. Nobody thanks a drain. Then it rains, nothing floods, and I'm secretly thrilled."
+      ],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "My order's kopi-C kosong. Evaporated milk, no sugar. It took me years to get there.",
+        "Start with plain kopi, then try siew dai, which is less sweet. Work your way down.",
+        "If you say it confidently, Uncle Seng nods. I live for that nod."
+      ],
+      "next": "bye",
+      "unlock": "ordering_kopi"
+    },
+    "bye": {
+      "lines": [
+        "If you take the train to Marina Bay, look at the waterfront. The drainage is excellent."
+      ]
+    },
+    "again": {
+      "lines": [
+        "Oh, hi. Off to somewhere interesting?",
+        {
+          "text": "Listen to that. Water going exactly where it should. Beautiful.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "I'm running a half marathon in two months. My knees have not been told.",
+          "if": { "time": ["evening"] }
+        }
+      ],
+      "choices": [
+        { "text": "What was your kopi order?", "next": "teach" },
+        { "text": "Tell me about drains.", "next": "drains" },
+        { "text": "See you, Marcus!", "next": "bye" }
+      ]
+    },
+    "drains": {
+      "lines": [
+        "You really want to know? Most people walk away at this point.",
+        "Okay. So. It's all about the slope.",
+        "...I'll send you a diagram."
+      ]
+    }
+  },
+  "chatter": [
+    "Kopi-C kosong. I got the nod today.",
+    "That drain is perfectly graded.",
+    "Half marathon. Half a person.",
+    "Three meetings. One was useful."
+  ]
+}

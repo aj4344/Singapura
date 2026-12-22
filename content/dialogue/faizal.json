@@ -1,0 +1,73 @@
+{
+  "id": "faizal",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": ["Good day, and welcome to Teck Lim station. Is this your first visit?"],
+      "choices": [
+        { "text": "Yes, I just arrived.", "next": "welcome" },
+        { "text": "Where should I go first?", "next": "where" }
+      ]
+    },
+    "welcome": {
+      "lines": [
+        "Then welcome to the neighbourhood. I'm Faizal. Directions are my favourite part of this job."
+      ],
+      "next": "where"
+    },
+    "where": {
+      "lines": [
+        "Walk straight down this path and you'll reach the hawker centre. I'd recommend breakfast there.",
+        {
+          "text": "It's lunchtime, so expect queues. That is a good sign.",
+          "if": { "time": ["afternoon"] }
+        },
+        "Look out for tissue packets on the seats. Someone there will explain them better than I can."
+      ],
+      "choices": [
+        { "text": "How do people queue here?", "next": "queue" },
+        { "text": "Thank you!", "next": "bye" }
+      ]
+    },
+    "queue": {
+      "lines": [
+        "We queue for the train as well. Please stand to the sides of the doors and let passengers alight first.",
+        "It's the same at the food stalls. Join at the back and keep the line moving.",
+        "It sounds small, but it's how a crowded place stays calm."
+      ],
+      "next": "bye",
+      "unlock": "queue_culture"
+    },
+    "bye": { "lines": ["Have a pleasant day. Do take the covered walkway if it rains."] },
+    "again": {
+      "lines": [
+        "Hello again. How are you finding Teck Lim?",
+        {
+          "text": "Please be careful on the steps. They're slippery in the rain.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "The evening trains are busy now. Everyone is coming home for dinner.",
+          "if": { "time": ["evening"] }
+        }
+      ],
+      "choices": [
+        { "text": "Any advice about queues?", "next": "queue" },
+        { "text": "Which station is your favourite?", "next": "fav" },
+        { "text": "All good, thank you!", "next": "bye" }
+      ]
+    },
+    "fav": {
+      "lines": [
+        "Dhoby Ghaut. Two lines, one transfer, very clear signs.",
+        "I once spent my day off there. My wife has forgiven me."
+      ]
+    }
+  },
+  "chatter": [
+    "That sign should be two centimetres left.",
+    "Next train in two minutes.",
+    "Please mind the platform gap.",
+    "I dream in line colours."
+  ]
+}

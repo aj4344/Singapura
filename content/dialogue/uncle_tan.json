@@ -1,0 +1,65 @@
+{
+  "id": "uncle_tan",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": ["Shh. I am thinking.", "...Okay, finished thinking. Sit, sit. You play chess?"],
+      "choices": [
+        { "text": "What is this place?", "next": "teach" },
+        { "text": "A little. Are you winning?", "next": "winning" }
+      ]
+    },
+    "winning": {
+      "lines": ["Winning, losing, not important. If I win too fast, nobody to talk to."],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "This is the void deck. The bottom of the block, left empty on purpose.",
+        "Weddings here, funerals here. Children play, old men lose at chess. All in the same place.",
+        "If you see a wake, just walk around and keep quiet. If you see a wedding, smile."
+      ],
+      "next": "after",
+      "unlock": "void_deck"
+    },
+    "after": {
+      "lines": ["People say \"void\" means empty. I say it means got space for everybody."],
+      "choices": [
+        { "text": "That's lovely, Uncle.", "next": "lovely" },
+        { "text": "What did you do before?", "next": "bus" }
+      ]
+    },
+    "lovely": { "lines": ["Of course. I had seventy-one years to prepare that line."] },
+    "bus": {
+      "lines": [
+        "Drove a bus. Every road I know. Ask me the way to anywhere.",
+        "Now I take the MRT for free feeling. Somebody else drives, I look out."
+      ]
+    },
+    "again": {
+      "lines": [
+        "You again! Good. This board is too quiet.",
+        {
+          "text": "See? Rain comes, whole block comes down to sit. The void deck fills up by itself.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "At night it's nice. Cool, quiet, and Kim Huat brings peanuts.",
+          "if": { "time": ["night"] }
+        }
+      ],
+      "choices": [
+        { "text": "Tell me about the void deck.", "next": "teach" },
+        { "text": "You drove a bus?", "next": "bus" },
+        { "text": "Good luck with the game!", "next": "lovely2" }
+      ]
+    },
+    "lovely2": { "lines": ["Luck is for people who move too fast."] }
+  },
+  "chatter": [
+    "Don't rush me. The horse is thinking.",
+    "I drove the 6 a.m. bus. This is relaxing.",
+    "Your move. Since yesterday.",
+    "Got wind today. Good for sitting."
+  ]
+}

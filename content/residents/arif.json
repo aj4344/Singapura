@@ -1,0 +1,44 @@
+{
+  "id": "arif",
+  "name": "Arif",
+  "pronouns": "he/him",
+  "age": 27,
+  "role": "hawker",
+  "title": "Dessert hawker",
+  "bio": "The youngest hawker here shaves ice by hand because he likes the sound. He tests a strange new topping every Friday and accepts honest reviews.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "a_door_2",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "curly",
+    "hairColor": "ink",
+    "top": "pink",
+    "accent": "cyan",
+    "bottom": "night",
+    "bottomStyle": "shorts",
+    "shoes": "bone",
+    "prop": "apron",
+    "build": "tall",
+    "glasses": false
+  },
+  "portrait": { "background": "pink", "expression": "grin" },
+  "voice": { "pitch": 1.0 },
+  "dialogueId": "arif",
+  "psychologyId": "arif",
+  "schedule": {
+    "weekday": [
+      { "time": "09:00", "district": "teck_lim", "spot": "linger_5", "activity": "phone" },
+      { "time": "10:00", "district": "teck_lim", "spot": "stall_dessert", "activity": "sell" },
+      { "time": "16:20", "district": "teck_lim", "spot": "bench_nw_1", "activity": "read" },
+      { "time": "17:20", "district": "teck_lim", "spot": "stall_dessert", "activity": "sell" },
+      { "time": "21:30", "district": "teck_lim", "spot": "a_door_2", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "09:00", "district": "teck_lim", "spot": "linger_5", "activity": "phone" },
+      { "time": "10:00", "district": "teck_lim", "spot": "stall_dessert", "activity": "sell" },
+      { "time": "16:20", "district": "teck_lim", "spot": "bench_park_4", "activity": "read" },
+      { "time": "17:20", "district": "teck_lim", "spot": "stall_dessert", "activity": "sell" },
+      { "time": "22:00", "district": "teck_lim", "spot": "a_door_2", "activity": "home" }
+    ]
+  }
+}

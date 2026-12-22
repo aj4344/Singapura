@@ -1,0 +1,70 @@
+{
+  "id": "aisyah",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": ["Hi! Quick question. If you want to thank the kopi man, what do you call him?"],
+      "choices": [
+        { "text": "Sir?", "next": "sir" },
+        { "text": "Uncle?", "next": "uncle" },
+        { "text": "By his name?", "next": "name" }
+      ]
+    },
+    "sir": { "lines": ["So formal! He'd look behind him to see who you mean."], "next": "teach" },
+    "uncle": { "lines": ["Yes! Full marks. Did someone tell you already?"], "next": "teach" },
+    "name": {
+      "lines": ["If you know it, sure. But you'd have to ask, and there's a queue behind you."],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "Here we call older people \"Uncle\" or \"Auntie\", even if we're not related. It's respectful, but warm.",
+        "The danger zone is people who aren't that old. Guess wrong and you get the Look.",
+        "My rule: if they could be my parents' age, Uncle or Auntie. If not, just smile and say \"hello\"."
+      ],
+      "next": "after",
+      "unlock": "uncle_auntie"
+    },
+    "after": {
+      "lines": [
+        "I'm preparing a debate about it. \"This house believes 'Auntie' is a promotion.\""
+      ],
+      "choices": [
+        { "text": "I'd vote for that.", "next": "vote" },
+        { "text": "Has it ever gone wrong?", "next": "wrong" }
+      ]
+    },
+    "vote": { "lines": ["Thank you! Tell my teammates. They said I was being silly."] },
+    "wrong": {
+      "lines": [
+        "I called my new teacher Auntie. In front of the class. She was twenty-six.",
+        "We don't talk about it."
+      ]
+    },
+    "again": {
+      "lines": [
+        "Hello again! Any new Uncles today?",
+        {
+          "text": "I love studying in the rain. Nobody can ask me to go anywhere.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "If you like murals, take the train to Bugis and walk to Kampong Glam. My school's near there.",
+          "if": { "time": ["afternoon", "evening"] }
+        }
+      ],
+      "choices": [
+        { "text": "Explain Uncle and Auntie again?", "next": "teach" },
+        { "text": "How is the debate going?", "next": "vote" },
+        { "text": "Study hard!", "next": "study" }
+      ]
+    },
+    "study": { "lines": ["That's exactly what an Uncle would say. Just so you know."] }
+  },
+  "chatter": [
+    "Point one: Auntie is a promotion.",
+    "I have a list of who gives extra food.",
+    "Exams are three weeks away. I'm calm.",
+    "The vending machine lost the argument."
+  ]
+}

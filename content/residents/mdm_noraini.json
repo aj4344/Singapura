@@ -1,0 +1,42 @@
+{
+  "id": "mdm_noraini",
+  "name": "Mdm Noraini",
+  "pronouns": "she/her",
+  "age": 55,
+  "role": "hawker",
+  "title": "Nasi lemak hawker",
+  "bio": "She wraps nasi lemak the way her mother taught her and hums old film songs while she works. Regulars know her good days by the song.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "b_door_2",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "headscarf",
+    "hairColor": "ink",
+    "top": "mint",
+    "accent": "teal",
+    "bottom": "night",
+    "bottomStyle": "dress",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "mint", "expression": "smile" },
+  "voice": { "pitch": 1.1 },
+  "dialogueId": "mdm_noraini",
+  "psychologyId": "mdm_noraini",
+  "schedule": {
+    "weekday": [
+      { "time": "06:00", "district": "teck_lim", "spot": "stall_coconut", "activity": "sell" },
+      { "time": "14:00", "district": "teck_lim", "spot": "b_door_2", "activity": "home" },
+      { "time": "16:30", "district": "teck_lim", "spot": "stall_coconut", "activity": "sell" },
+      { "time": "20:45", "district": "teck_lim", "spot": "b_door_2", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "06:00", "district": "teck_lim", "spot": "stall_coconut", "activity": "sell" },
+      { "time": "14:30", "district": "teck_lim", "spot": "bench_nw_1", "activity": "sit" },
+      { "time": "16:30", "district": "teck_lim", "spot": "stall_coconut", "activity": "sell" },
+      { "time": "20:45", "district": "teck_lim", "spot": "b_door_2", "activity": "home" }
+    ]
+  }
+}

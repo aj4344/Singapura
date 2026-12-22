@@ -1,0 +1,42 @@
+{
+  "id": "uncle_raju",
+  "name": "Uncle Raju",
+  "pronouns": "he/him",
+  "age": 58,
+  "role": "hawker",
+  "title": "Prata hawker",
+  "bio": "He can flip a prata without looking and was once the neighbourhood badminton champion. He still says the wind robbed him of the final.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "c_door_2",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "short",
+    "hairColor": "ink",
+    "top": "orchid",
+    "accent": "kaya",
+    "bottom": "ink",
+    "bottomStyle": "pants",
+    "shoes": "bone",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "pink", "expression": "grin" },
+  "voice": { "pitch": 0.85 },
+  "dialogueId": "uncle_raju",
+  "psychologyId": "uncle_raju",
+  "schedule": {
+    "weekday": [
+      { "time": "06:00", "district": "teck_lim", "spot": "stall_prata", "activity": "sell" },
+      { "time": "14:15", "district": "teck_lim", "spot": "chess_1_w", "activity": "chess" },
+      { "time": "16:15", "district": "teck_lim", "spot": "stall_prata", "activity": "sell" },
+      { "time": "21:15", "district": "teck_lim", "spot": "c_door_2", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "06:00", "district": "teck_lim", "spot": "stall_prata", "activity": "sell" },
+      { "time": "14:15", "district": "teck_lim", "spot": "chess_1_w", "activity": "chess" },
+      { "time": "16:15", "district": "teck_lim", "spot": "stall_prata", "activity": "sell" },
+      { "time": "21:15", "district": "teck_lim", "spot": "c_door_2", "activity": "home" }
+    ]
+  }
+}

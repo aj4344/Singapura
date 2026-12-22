@@ -1,0 +1,60 @@
+{
+  "id": "mdm_noraini",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Good day, sayang. Nasi lemak? It's still warm.",
+        "The rice is cooked in coconut milk with pandan leaf. That's what you're smelling."
+      ],
+      "choices": [
+        { "text": "It smells amazing.", "next": "smell" },
+        { "text": "How did you learn to cook it?", "next": "teach" }
+      ]
+    },
+    "smell": {
+      "lines": ["My mother used to say, if the smell doesn't stop people walking, start again."],
+      "next": "teach"
+    },
+    "teach": {
+      "lines": [
+        "My mother sold it from a basket, house to house. Then she got a stall, and now it's mine.",
+        "Many of us here started like that. Different food, same story.",
+        "They say it's on a world heritage list now. I say, good, then you'd better eat it while it's hot."
+      ],
+      "next": "bye",
+      "unlock": "hawker_culture"
+    },
+    "bye": { "lines": ["Take your time. Good food waits for polite people."] },
+    "again": {
+      "lines": [
+        "Ah, you came back. That's how I know the sambal is right.",
+        {
+          "text": "Rain makes everyone hungry. Me, it makes me sing.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "I start at four in the morning, you know. By now I'm half asleep.",
+          "if": { "time": ["evening", "night"] }
+        }
+      ],
+      "choices": [
+        { "text": "Tell me your story again.", "next": "teach" },
+        { "text": "What song is that?", "next": "song" },
+        { "text": "Just saying hello!", "next": "bye" }
+      ]
+    },
+    "song": {
+      "lines": [
+        "An old film song. A fast one means business is good.",
+        "If you hear a slow one, buy two packets."
+      ]
+    }
+  },
+  "chatter": [
+    "Fast song today. Business is good.",
+    "Sambal is not angry, only honest.",
+    "Pandan from my own corridor pot.",
+    "Up since four. Still smiling."
+  ]
+}

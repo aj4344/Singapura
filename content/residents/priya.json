@@ -1,0 +1,91 @@
+{
+  "id": "priya",
+  "name": "Priya",
+  "pronouns": "she/her",
+  "age": 36,
+  "role": "nurse",
+  "title": "Home-care nurse",
+  "bio": "She visits patients flat by flat and has seen every kind of kitchen in Teck Lim. She grew up in Block B and moved back two floors above her parents.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "b_door_1",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "long",
+    "hairColor": "ink",
+    "top": "sky",
+    "accent": "teal",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "bone",
+    "prop": "lanyard",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "teal", "expression": "smile" },
+  "voice": { "pitch": 1.15 },
+  "dialogueId": "priya",
+  "psychologyId": "priya",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "07:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "kopi" }
+      },
+      { "time": "08:20", "district": "teck_lim", "spot": "deck_b_2", "activity": "phone" },
+      { "time": "08:50", "district": "teck_lim", "spot": "a_door_1", "activity": "inside" },
+      { "time": "10:30", "district": "teck_lim", "spot": "c_door_2", "activity": "inside" },
+      {
+        "time": "11:57",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "rice" }
+      },
+      { "time": "13:15", "district": "teck_lim", "spot": "b_door_2", "activity": "inside" },
+      { "time": "15:00", "district": "teck_lim", "spot": "deck_b_2", "activity": "phone" },
+      { "time": "15:40", "district": "teck_lim", "spot": "c_door_1", "activity": "inside" },
+      { "time": "17:20", "district": "teck_lim", "spot": "play_2", "activity": "stand" },
+      {
+        "time": "18:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "noodle" }
+      },
+      { "time": "20:00", "district": "teck_lim", "spot": "bench_ne_2", "activity": "sit" },
+      { "time": "21:15", "district": "teck_lim", "spot": "b_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      {
+        "time": "08:30",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "noodle" }
+      },
+      { "time": "10:00", "district": "teck_lim", "spot": "play_2", "activity": "stand" },
+      { "time": "11:30", "district": "teck_lim", "spot": "deck_b_2", "activity": "chat" },
+      {
+        "time": "12:00",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "noodle" }
+      },
+      { "time": "14:00", "district": "teck_lim", "spot": "b_door_1", "activity": "home" },
+      { "time": "17:00", "district": "teck_lim", "spot": "bench_ne_2", "activity": "read" },
+      {
+        "time": "18:40",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "stall": "dessert" }
+      },
+      { "time": "20:00", "district": "teck_lim", "spot": "deck_b_2", "activity": "phone" },
+      { "time": "21:30", "district": "teck_lim", "spot": "b_door_1", "activity": "home" }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "mdm_chua",
+  "start": [{ "node": "intro", "if": { "met": false } }, { "node": "again" }],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hello, hello. Need anything? Batteries, biscuits, umbrella?",
+        "If I don't have it, you don't need it. I'm Mdm Chua."
+      ],
+      "choices": [
+        { "text": "Do you know everyone here?", "next": "teach" },
+        { "text": "Just looking, thank you.", "next": "look" }
+      ]
+    },
+    "look": { "lines": ["Looking is free. Talking is also free."], "next": "teach" },
+    "teach": {
+      "lines": [
+        "I know everybody, because everybody passes the void deck. That open space under the block.",
+        "Last month on Saturday there was a wedding there. On Tuesday, a wake. Same chairs, I think.",
+        "Nobody finds it strange. It belongs to all of us, so it has to do everything."
+      ],
+      "next": "bye",
+      "unlock": "void_deck"
+    },
+    "bye": { "lines": ["Bring an umbrella. This sky, you cannot trust one."] },
+    "again": {
+      "lines": [
+        "Back again! Umbrella this time?",
+        {
+          "text": "What did I tell you about the sky? Borrow one, return it tomorrow.",
+          "if": { "weather": ["rain"] }
+        },
+        {
+          "text": "On weekdays I'm in Chinatown, at my cousin's shop. Come and visit. The purple line stops there.",
+          "if": { "weekend": false }
+        }
+      ],
+      "choices": [
+        { "text": "Tell me about the void deck.", "next": "teach" },
+        { "text": "Do people return umbrellas?", "next": "umb" },
+        { "text": "I'm fine, thank you!", "next": "bye" }
+      ]
+    },
+    "umb": {
+      "lines": [
+        "Twelve lent, eleven returned. Number twelve came back after two years, with a cake."
+      ]
+    }
+  },
+  "chatter": [
+    "Eleven umbrellas back. One to go.",
+    "Chinatown was packed today, aiyo.",
+    "The cat is not for sale. Stop asking.",
+    "This sky cannot be trusted."
+  ]
+}

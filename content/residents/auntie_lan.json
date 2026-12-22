@@ -1,0 +1,44 @@
+{
+  "id": "auntie_lan",
+  "name": "Auntie Lan",
+  "pronouns": "she/her",
+  "age": 57,
+  "role": "hawker",
+  "title": "Mixed rice hawker",
+  "bio": "She cooks twenty dishes before most people finish breakfast and can price a plate at a glance. On quiet afternoons she writes down her recipes for a niece overseas.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "b_door_1",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "bun",
+    "hairColor": "ink",
+    "top": "teal",
+    "accent": "kaya",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "teal", "expression": "smile" },
+  "voice": { "pitch": 1.15 },
+  "dialogueId": "auntie_lan",
+  "psychologyId": "auntie_lan",
+  "schedule": {
+    "weekday": [
+      { "time": "07:40", "district": "teck_lim", "spot": "deck_b_1", "activity": "chat" },
+      { "time": "09:30", "district": "teck_lim", "spot": "stall_rice", "activity": "sell" },
+      { "time": "14:30", "district": "teck_lim", "spot": "bench_ne_1", "activity": "sit" },
+      { "time": "16:00", "district": "teck_lim", "spot": "stall_rice", "activity": "sell" },
+      { "time": "20:30", "district": "teck_lim", "spot": "b_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "08:00", "district": "teck_lim", "spot": "deck_b_1", "activity": "chat" },
+      { "time": "09:30", "district": "teck_lim", "spot": "stall_rice", "activity": "sell" },
+      { "time": "14:00", "district": "teck_lim", "spot": "b_door_1", "activity": "home" },
+      { "time": "16:30", "district": "teck_lim", "spot": "stall_rice", "activity": "sell" },
+      { "time": "20:30", "district": "teck_lim", "spot": "b_door_1", "activity": "home" }
+    ]
+  }
+}

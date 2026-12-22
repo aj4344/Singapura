@@ -1,0 +1,42 @@
+{
+  "id": "jia_hui",
+  "name": "Jia Hui",
+  "pronouns": "she/her",
+  "age": 31,
+  "role": "hawker",
+  "title": "Third-generation hawker",
+  "bio": "She left a design job to take over the noodle stall her grandmother started from a pushcart. She redrew the menu herself but has not dared to change the chilli.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "c_door_1",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "ponytail",
+    "hairColor": "ink",
+    "top": "kaya",
+    "accent": "red",
+    "bottom": "ink",
+    "bottomStyle": "pants",
+    "shoes": "bone",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": { "background": "floor", "expression": "smile" },
+  "voice": { "pitch": 1.2 },
+  "dialogueId": "jia_hui",
+  "psychologyId": "jia_hui",
+  "schedule": {
+    "weekday": [
+      { "time": "06:00", "district": "teck_lim", "spot": "stall_noodle", "activity": "sell" },
+      { "time": "14:30", "district": "teck_lim", "spot": "bench_park_1", "activity": "sit" },
+      { "time": "16:00", "district": "teck_lim", "spot": "stall_noodle", "activity": "sell" },
+      { "time": "20:30", "district": "teck_lim", "spot": "c_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "06:00", "district": "teck_lim", "spot": "stall_noodle", "activity": "sell" },
+      { "time": "14:00", "district": "teck_lim", "spot": "bench_park_1", "activity": "sit" },
+      { "time": "16:00", "district": "teck_lim", "spot": "stall_noodle", "activity": "sell" },
+      { "time": "20:00", "district": "teck_lim", "spot": "c_door_1", "activity": "home" }
+    ]
+  }
+}

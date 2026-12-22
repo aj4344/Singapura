@@ -1,0 +1,96 @@
+{
+  "id": "auntie_molly",
+  "name": "Auntie Molly",
+  "pronouns": "she/her",
+  "age": 67,
+  "role": "retiree",
+  "title": "Retired bookkeeper",
+  "bio": "She kept accounts for a shipping office for forty years and still counts everything. A tissue packet, a pen and a mystery novel are always in her bag.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "a_door_1",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "curly",
+    "hairColor": "bone",
+    "top": "orchid",
+    "accent": "kaya",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "bone",
+    "prop": "tote",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": { "background": "orchid", "expression": "smile" },
+  "voice": { "pitch": 1.2 },
+  "dialogueId": "auntie_molly",
+  "psychologyId": "auntie_molly",
+  "schedule": {
+    "weekday": [
+      { "time": "06:15", "district": "teck_lim", "spot": "park_1", "activity": "taichi" },
+      {
+        "time": "07:25",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "noodle" }
+      },
+      { "time": "08:45", "district": "teck_lim", "spot": "bench_nw_2", "activity": "read" },
+      { "time": "10:15", "district": "teck_lim", "spot": "shop_front", "activity": "stand" },
+      { "time": "11:00", "district": "teck_lim", "spot": "deck_a_2", "activity": "chat" },
+      {
+        "time": "11:55",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "rice" }
+      },
+      { "time": "13:15", "district": "teck_lim", "spot": "a_door_1", "activity": "home" },
+      {
+        "time": "16:30",
+        "district": "teck_lim",
+        "spot": "deck_a_2",
+        "activity": "stroll",
+        "options": { "route": ["deck_a_2", "bench_nw_2", "park_1", "shop_front"] }
+      },
+      {
+        "time": "18:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "coconut" }
+      },
+      { "time": "19:45", "district": "teck_lim", "spot": "deck_a_2", "activity": "chat" },
+      { "time": "21:30", "district": "teck_lim", "spot": "a_door_1", "activity": "home" }
+    ],
+    "weekend": [
+      { "time": "06:30", "district": "teck_lim", "spot": "park_1", "activity": "taichi" },
+      {
+        "time": "08:00",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "prata" }
+      },
+      { "time": "09:30", "district": "teck_lim", "spot": "bench_nw_2", "activity": "read" },
+      {
+        "time": "11:55",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "noodle" }
+      },
+      { "time": "13:30", "district": "teck_lim", "spot": "deck_a_2", "activity": "chat" },
+      { "time": "16:30", "district": "teck_lim", "spot": "bench_park_2", "activity": "read" },
+      {
+        "time": "18:20",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": { "chope": true, "stall": "rice" }
+      },
+      { "time": "20:00", "district": "teck_lim", "spot": "deck_a_2", "activity": "chat" },
+      { "time": "21:30", "district": "teck_lim", "spot": "a_door_1", "activity": "home" }
+    ]
+  }
+}
