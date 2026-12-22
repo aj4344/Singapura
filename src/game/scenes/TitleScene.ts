@@ -5,11 +5,9 @@ import { pixelText } from '../../ui/text';
 import { panel } from '../../ui/widgets';
 import { GAME_H, GAME_W } from '../constants';
 import { FLAGS } from '../flags';
+import { Onboarding } from '../onboarding';
 import { runtime } from '../runtime';
 import { GameSession } from '../session';
-
-/** Until the airport arrival exists (M3), a new game starts at Teck Lim station. */
-const FIRST_DISTRICT = 'teck_lim';
 
 export class TitleScene extends Phaser.Scene {
   constructor() {
@@ -49,7 +47,18 @@ export class TitleScene extends Phaser.Scene {
   private begin(): void {
     if (this.scene.isActive('District')) return;
     const seed = FLAGS.seed ?? String(Math.floor(Math.random() * 1e9));
-    runtime.session = new GameSession(runtime.content!, seed);
-    this.scene.start('District', { district: FIRST_DISTRICT });
+    const content = runtime.content!;
+    const s = new GameSession(content, seed);
+    runtime.session = s;
+    // New players land at the airport; ?fresh goes straight to the neighbourhood.
+    const [airport, d] = Object.entries(content.districts).find(([, x]) => x.meta.intro)!;
+    const intro = d.meta.intro!;
+    if (FLAGS.fresh) {
+      s.transportCard = true;
+      this.scene.start('District', { district: intro.nextDistrict });
+      return;
+    }
+    s.onboarding = new Onboarding({ district: airport, ...intro });
+    this.scene.start('District', { district: airport, spot: intro.start });
   }
 }

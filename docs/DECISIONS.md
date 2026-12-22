@@ -60,6 +60,23 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - The night tint uses multiply blending. A plain overlay turned the whole street grey.
 - Phaser replays its key queue when two key events land in one frame, which fired actions twice. `src/ui/keys.ts` handles each press once.
 - The committed map must equal the generator's output; a unit test checks it.
-- The HUD has only the Culture Book button. Map arrives with M3 and Pause with M5, instead of showing buttons that do nothing.
+- The HUD has only the Culture Book button. Map arrived with M3; Pause comes with M5, instead of showing buttons that do nothing.
 - Measured on the production build, headless Chromium, lunch hour, 17 residents, raining: 60 fps, and 60 fps with the CPU slowed 4×. The district's own update takes 0.1 ms (0.4 ms slowed). This is not a real phone; test on one before M6.
 - Bundle: 1,669 kB (445 kB gzipped), mostly Phaser. The Teck Lim map is a separate 36 kB file (4 kB gzipped).
+
+## M3: Airport and MRT
+- The clock stands still at the airport until the first train. One real minute is 1.5 game hours, so a slow reader would otherwise miss both Devi and breakfast.
+- The introduction suggests one thing at a time (walk, say hello, open the book, take the train, meet Faizal) and works in any order. Skipping it still gives the transport card.
+- The transport card is needed only once, at the airport. There are no fares or balances: they would teach little and get in the way.
+- The MRT map opens anywhere (HUD button or M) but you can only travel from the station, so the station stays a real place.
+- Districts without a map are shown with their full route and "Opens later". They open by themselves when their `map.json` exists.
+- Lines carry a two-letter code everywhere they have a colour, so nothing depends on colour alone.
+- A ride takes 2 to 4 seconds depending on the number of stops, while the sim runs through the trip's minutes. The next map loads during the ride; if the connection drops, the train keeps going and retries.
+- Commuters fade at the station doors. In the sim they leave at once; only the drawing lingers.
+- The camera may look a few rows above a map whose station is close to its top edge, so the HUD never hides the doors.
+- People waiting in the arrival hall are scenery. The PRD's resident count stays at about 30, and nobody pretends to be someone to talk to.
+- Indoors there is no rain, and the day and night tint is weaker.
+- Devi (airport staff) gives a second way to earn the `hawker_culture` card. She lives in Teck Lim and commutes.
+- The hall has no gaps one tile wide on the way to the train; a unit test checks it. The first version was awkward with arrow keys.
+- Browser tests write screenshots to `test-results/` unless `UPDATE_SCREENSHOTS=1` is set, so running them does not change the repo.
+- Measured like M2 with the CPU slowed 4×: 59 to 60 fps in both districts and on the train. Bundle 1,698 kB (454 kB gzipped); the airport map is a separate 11 kB.

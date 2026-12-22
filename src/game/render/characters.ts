@@ -9,6 +9,7 @@ import { TILE } from '../constants';
 
 /** Pixels from a tile's top edge to the feet of someone standing in the middle of it. */
 const FOOT = 12;
+const SHADOW_ALPHA = 0.28;
 const POSE_SET: ReadonlySet<string> = new Set(POSES);
 
 export interface Look {
@@ -40,7 +41,7 @@ export class CharacterView {
     const f = frameOf(`char/${id}/walk/down/0`);
     const s = frameOf('shadow');
     const t = frameOf('tray');
-    this.shadow = scene.add.image(0, 0, s.key, s.frame).setAlpha(0.28);
+    this.shadow = scene.add.image(0, 0, s.key, s.frame).setAlpha(SHADOW_ALPHA);
     this.sprite = scene.add.sprite(0, 0, f.key, f.frame).setOrigin(0.5, CHAR_FOOT_Y / CHAR_H);
     this.tray = scene.add.image(0, 0, t.key, t.frame);
     // Everyone breathes and gestures at their own moment.
@@ -51,6 +52,12 @@ export class CharacterView {
     this.sprite.setVisible(v);
     this.shadow.setVisible(v);
     if (!v) this.tray.setVisible(false);
+  }
+
+  /** Fade the whole character, e.g. walking through the station doors. */
+  setAlpha(a: number): void {
+    this.sprite.setAlpha(a);
+    this.shadow.setAlpha(SHADOW_ALPHA * a);
   }
 
   get visible(): boolean {

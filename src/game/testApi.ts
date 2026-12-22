@@ -12,6 +12,20 @@ export function installTestApi(game: Phaser.Game): void {
   const ui = () => game.scene.getScene('UI') as UIScene;
   const api = {
     ready: () => game.scene.isActive('District') && district().ready,
+    /** The district on screen, or null while travelling or at the title. */
+    district: () =>
+      game.scene.isActive('District') && district().ready ? district().districtId : null,
+    scenes: () => game.scene.getScenes(true).map((s) => s.scene.key),
+    /** How much is alive, to notice leaks over many trips. */
+    alive: () => ({
+      district: district().children.length,
+      ui: ui().children.length,
+      textures: game.textures.getTextureKeys().length,
+      tweens: district().tweens.getTweens().length,
+    }),
+    target: () => district().target(),
+    /** Is a resident drawn right now, and how solid? */
+    drawn: (id: string) => district().drawn(id),
     session,
     /** Run the sim forward to the next time the clock shows HH:MM. */
     advanceTo(hhmm: string) {

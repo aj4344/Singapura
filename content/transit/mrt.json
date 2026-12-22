@@ -27,31 +27,133 @@
       "id": "changi_airport",
       "name": "Changi Airport",
       "district": "changi_airport",
-      "map": { "x": 250, "y": 150 }
+      "map": {
+        "x": 246,
+        "y": 116,
+        "label": {
+          "dx": -12,
+          "dy": 0,
+          "align": "right"
+        }
+      }
     },
-    { "id": "teck_lim", "name": "Teck Lim", "district": "teck_lim", "map": { "x": 212, "y": 200 } },
-    { "id": "bugis", "name": "Bugis", "district": "kampong_glam", "map": { "x": 172, "y": 236 } },
-    { "id": "city_hall", "name": "City Hall", "district": null, "map": { "x": 132, "y": 272 } },
-    { "id": "orchard", "name": "Orchard", "district": "orchard", "map": { "x": 40, "y": 184 } },
-    { "id": "dhoby_ghaut", "name": "Dhoby Ghaut", "district": null, "map": { "x": 92, "y": 216 } },
+    {
+      "id": "teck_lim",
+      "name": "Teck Lim",
+      "district": "teck_lim",
+      "map": {
+        "x": 246,
+        "y": 192,
+        "label": {
+          "dx": -18,
+          "dy": 0,
+          "align": "right"
+        }
+      }
+    },
+    {
+      "id": "bugis",
+      "name": "Bugis",
+      "district": "kampong_glam",
+      "map": {
+        "x": 206,
+        "y": 232,
+        "label": {
+          "dx": 14,
+          "dy": 2,
+          "align": "left"
+        }
+      }
+    },
+    {
+      "id": "city_hall",
+      "name": "City Hall",
+      "district": null,
+      "map": {
+        "x": 158,
+        "y": 280,
+        "label": {
+          "dx": 16,
+          "dy": 0,
+          "align": "left"
+        }
+      }
+    },
+    {
+      "id": "orchard",
+      "name": "Orchard",
+      "district": "orchard",
+      "map": {
+        "x": 48,
+        "y": 170,
+        "label": {
+          "dx": -32,
+          "dy": -22,
+          "align": "left"
+        }
+      }
+    },
+    {
+      "id": "dhoby_ghaut",
+      "name": "Dhoby Ghaut",
+      "district": null,
+      "map": {
+        "x": 104,
+        "y": 226,
+        "label": {
+          "dx": -14,
+          "dy": 18,
+          "align": "right",
+          "width": 70
+        }
+      }
+    },
     {
       "id": "marina_bay",
       "name": "Marina Bay",
       "district": "marina_bay",
-      "map": { "x": 160, "y": 344 }
+      "map": {
+        "x": 158,
+        "y": 342,
+        "label": {
+          "dx": 14,
+          "dy": 0,
+          "align": "left"
+        }
+      }
     },
     {
       "id": "chinatown",
       "name": "Chinatown",
       "district": "chinatown",
-      "map": { "x": 60, "y": 316 }
+      "map": {
+        "x": 104,
+        "y": 316,
+        "label": {
+          "dx": -12,
+          "dy": 0,
+          "align": "right"
+        }
+      }
     },
     {
       "id": "little_india",
       "name": "Little India",
       "district": "little_india",
-      "map": { "x": 120, "y": 132 }
+      "map": {
+        "x": 104,
+        "y": 138,
+        "label": {
+          "dx": 14,
+          "dy": 2,
+          "align": "left"
+        }
+      }
     }
   ],
-  "timing": { "minutesPerStop": 3, "transferMinutes": 4, "waitMinutes": 2 }
+  "timing": {
+    "minutesPerStop": 3,
+    "transferMinutes": 4,
+    "waitMinutes": 2
+  }
 }

@@ -5,7 +5,7 @@
   "station": "changi_airport",
   "size": {
     "w": 20,
-    "h": 30
+    "h": 37
   },
   "spawn": "station_exit",
   "stationSpot": "station",
@@ -14,5 +14,10 @@
     "indoor": true
   },
   "places": {},
-  "intro": true
+  "intro": {
+    "greeter": "devi",
+    "start": "arrival",
+    "nextDistrict": "teck_lim",
+    "guide": "faizal"
+  }
 }

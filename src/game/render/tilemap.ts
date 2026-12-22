@@ -21,11 +21,16 @@ export class MapView {
   readonly lights: NightLight[] = [];
   readonly width: number;
   readonly height: number;
+  /** Top edge of the picture in px: negative when rows were added there. */
+  readonly top: number;
 
-  constructor(scene: Phaser.Scene, map: TiledMap) {
+  /** `headroom` adds rows above the map, so the HUD does not cover what is at its top edge. */
+  constructor(scene: Phaser.Scene, map: TiledMap, headroom = 0) {
     this.width = map.width * TILE;
     this.height = map.height * TILE;
+    this.top = headroom > 0 ? -headroom * TILE : 0;
     this.tiles(scene, map, 'ground', DEPTH.ground);
+    if (headroom > 0) this.extend(scene, map, headroom);
     this.tiles(scene, map, 'overhead', DEPTH.roof);
     for (const o of objectsOf(map, 'objects')) this.decor(scene, o);
     for (const o of objectsOf(map, 'lights')) {
@@ -39,16 +44,28 @@ export class MapView {
     }
   }
 
+  /** Repeat the first row of ground upwards. */
+  private extend(scene: Phaser.Scene, map: TiledMap, rows: number): void {
+    const ground = map.layers.find((l) => l.name === 'ground');
+    if (!ground || ground.type !== 'tilelayer') return;
+    const row = ground.data.slice(0, ground.width).map((gid) => gid - 1);
+    this.layer(scene, Array<number[]>(rows).fill(row), this.top, DEPTH.ground);
+  }
+
   private tiles(scene: Phaser.Scene, map: TiledMap, name: string, depth: number): void {
     const layer = map.layers.find((l) => l.name === name);
     if (!layer || layer.type !== 'tilelayer') return;
     const data: number[][] = [];
     for (let y = 0; y < layer.height; y++)
       data.push(layer.data.slice(y * layer.width, (y + 1) * layer.width).map((gid) => gid - 1));
+    this.layer(scene, data, 0, depth);
+  }
+
+  private layer(scene: Phaser.Scene, data: number[][], y: number, depth: number): void {
     const tilemap = scene.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
     const tileset = tilemap.addTilesetImage(TILESET_NAME, TILESET_KEY, TILE, TILE);
     if (!tileset) throw new Error('tileset texture missing');
-    tilemap.createLayer(0, tileset, 0, 0)?.setDepth(depth);
+    tilemap.createLayer(0, tileset, 0, y)?.setDepth(depth);
   }
 
   private decor(scene: Phaser.Scene, o: TiledObject): void {

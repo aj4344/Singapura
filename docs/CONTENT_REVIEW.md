@@ -24,7 +24,8 @@ These are the ones most likely to be wrong or to land badly.
 | 7 | "Power sia", said by an older kopi seller: right word, right speaker? | Uncle Seng | needs Singaporean review |
 | 8 | "Sayang", said by an older stallholder to a stranger: warm or odd? | Mdm Noraini | needs Singaporean review |
 | 9 | Chope with tissue: the game treats it as widely accepted. Some people dislike it. Is that balance fair? | card `chope`, Auntie Molly, Arif, Nadia | needs Singaporean review |
-| 10 | Each resident's job, name and hobbies together: does anyone read as a stereotype? | `content/residents/` | needs Singaporean review |
+| 10 | The airport welcome: a host hands every new arrival a free transport card. A friendly invention, or misleading for real visitors? | Devi | needs Singaporean review |
+| 11 | Each resident's job, name and hobbies together: does anyone read as a stereotype? | `content/residents/` | needs Singaporean review |
 
 ## Culture cards
 
@@ -65,6 +66,11 @@ Files: `content/dialogue/<resident>.json`. The node is the key inside `nodes`.
 | `auntie_molly` | respect | Mostly, yes. Nobody will fine you, but people will look at you. | needs Singaporean review |
 | `auntie_molly` | respect | If you're not sure, ask "Is this seat taken?" Nobody minds. | needs Singaporean review |
 | `auntie_molly` | notissue | Umbrella also can. Name card also can. But not your phone, please. | needs Singaporean review |
+| `devi` | intro | This transport card is for you. Tap it at the gate when you go in, and again when you come out. | needs Singaporean review |
+| `devi` | intro | Take the green line to Teck Lim. It's only one stop, and you'll be in time for breakfast. | needs Singaporean review |
+| `devi` | teach | Picture one big open hall with many small kitchens. Each stall has its own cook and its own dish. | needs Singaporean review |
+| `devi` | teach | Years ago the cooks sold food on the street. They were moved under one roof, with clean water. | needs Singaporean review |
+| `devi` | teach | In 2020 UNESCO put our hawker culture on its heritage list. We celebrated by eating, of course. | needs Singaporean review |
 | `faizal` | where | Look out for tissue packets on the seats. Someone there will explain them better than I can. | needs Singaporean review |
 | `faizal` | queue | We queue for the train as well. Please stand to the sides of the doors and let passengers alight first. | needs Singaporean review |
 | `faizal` | queue | It's the same at the food stalls. Join at the back and keep the line moving. | needs Singaporean review |
@@ -127,7 +133,7 @@ Files: `content/dialogue/<resident>.json`. The node is the key inside `nodes`.
 
 ## Singlish and local speech
 
-Used lightly, and only by speakers off formal duty. MRT staff (Faizal) speak standard English. *Ah*,
+Used lightly, and only by speakers off formal duty. MRT and airport staff (Faizal, Devi) speak standard English. *Ah*,
 *lah* and *sia* are the only particles used; also check the grammar ("Rain also they queue") and the
 words *aiyo*, *wah*, *eh*, *sayang* and *chope*.
 
@@ -213,6 +219,7 @@ Files: `content/residents/<resident>.json`. All are invented people. Background 
 | `arif` | Arif | Dessert hawker | needs Singaporean review |
 | `auntie_lan` | Auntie Lan | Mixed rice hawker | needs Singaporean review |
 | `auntie_molly` | Auntie Molly | Retired bookkeeper | needs Singaporean review |
+| `devi` | Devi | Arrivals host | needs Singaporean review |
 | `faizal` | Faizal | Station staff | needs Singaporean review |
 | `jia_hui` | Jia Hui | Third-generation hawker | needs Singaporean review |
 | `liza` | Liza | Helps a family in Block B | needs Singaporean review |
@@ -241,6 +248,7 @@ Teck Lim is invented.
 - Faizal says Dhoby Ghaut has "two lines, one transfer". True in the game's network; the real station
   has three lines.
 - The real Changi Airport branch needs a change at Tanah Merah; the game runs one train straight through.
+- The trip times (3 minutes a stop) are far shorter than real ones; the map says it is not to scale.
 - Nadia sends you to Bugis on the green line, Mdm Chua says the purple line stops at Chinatown.
 
 ## Places and what inspired them
@@ -254,4 +262,8 @@ Teck Lim is invented.
 | Patterned tiles at the station and the hawker centre aisle | Peranakan tile patterns; may be unusual in a real HDB town | needs Singaporean review |
 | Covered walkway, provision shop with a cat, playground, bus stop | Everyday HDB surroundings | needs Singaporean review |
 
-The other six districts have no maps or residents yet. Their landmarks will be added here in M4.
+| Airport arrival hall: baggage belt, arrivals board, big windows, indoor garden with a small waterfall | Changi's indoor greenery in general; no real terminal is copied | needs Singaporean review |
+| MRT gates with card readers, green ticket machines | MRT stations in general | needs Singaporean review |
+| Train ride on a viaduct past HDB blocks | Above-ground stretches of the MRT | needs Singaporean review |
+
+The other five districts have no maps or residents yet. Their landmarks will be added here in M4.

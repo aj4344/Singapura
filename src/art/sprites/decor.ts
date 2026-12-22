@@ -5,7 +5,9 @@
 import type { PixelGrid } from '../grid';
 import { draw } from '../grid';
 import { NAME_TO_KEY } from '../palette';
-import type { ColorName } from '../../shared/ids';
+import type { ColorName, Facing } from '../../shared/ids';
+import type { SpriteVariant } from '../../shared/types';
+import { COMPANION_PROPS, sitFrame, walkFrame } from './characters';
 
 export interface DecorDef {
   w: number;
@@ -626,6 +628,319 @@ const walkwayPost: DecorDef = {
     }),
 };
 
+// ---------------------------------------------------------------- arrival hall
+
+/** Baggage belt: a loop of dark slats with luggage riding on it. */
+const carousel: DecorDef = {
+  w: 80,
+  h: 48,
+  baseY: 46,
+  footprint: [[0, 1, 5, 2]],
+  paint: () =>
+    draw(80, 48, (g) => {
+      g.rect(3, 16, 74, 29, 'n');
+      g.rect(1, 20, 78, 21, 'n');
+      g.frame(3, 16, 74, 29, 's');
+      for (let x = 8; x < 74; x += 6) g.vline(x, 18, 23, 's').vline(x, 38, 43, 's');
+      g.rect(14, 25, 52, 12, 'b');
+      g.rect(16, 27, 48, 8, 't');
+      g.hline(18, 61, 29, 'm');
+      const bag = (x: number, y: number, w: number, h: number, c: string, band: string) => {
+        g.rect(x, y, w, h, c);
+        g.frame(x, y, w, h, 'k');
+        g.vline(x + 3, y + 1, y + h - 2, band).vline(x + w - 4, y + 1, y + h - 2, band);
+        g.hline(x + (w >> 1) - 2, x + (w >> 1) + 1, y - 1, 'k');
+      };
+      bag(10, 10, 14, 11, 'r', 'p');
+      bag(32, 11, 12, 10, 'o', 'p');
+      bag(54, 8, 13, 13, 'y', 'b');
+      bag(20, 33, 14, 9, 'l', 'm');
+      bag(50, 33, 12, 9, 'p', 'b');
+      g.outline('k');
+    }),
+};
+
+/** Arrivals board on a stand: rows of coloured blocks and a plane, no words. */
+const flightBoard: DecorDef = {
+  w: 64,
+  h: 48,
+  baseY: 46,
+  footprint: [[0, 2, 4, 1]],
+  paint: () =>
+    draw(64, 48, (g) => {
+      g.rect(6, 34, 3, 12, 's').rect(55, 34, 3, 12, 's');
+      g.rect(1, 2, 62, 33, 'n');
+      g.frame(1, 2, 62, 33, 't');
+      boardRows(g);
+      g.outline('k');
+    }),
+  lights: () => draw(64, 48, boardRows),
+};
+function boardRows(g: PixelGrid): void {
+  // a small plane, nose to the right
+  g.hline(5, 15, 7, 'y').hline(6, 14, 8, 'y');
+  g.line(10, 7, 7, 4, 'y').line(10, 8, 7, 11, 'y').vline(5, 5, 7, 'y');
+  g.hline(20, 58, 8, 't');
+  const status = ['m', 'm', 'y', 'm', 'r'];
+  for (let r = 0; r < 4; r++) {
+    const y = 14 + r * 5;
+    g.rect(5, y, 9, 2, 'b');
+    g.rect(17, y, 14 + ((r * 5) % 9), 2, 's');
+    g.rect(43, y, 6, 2, 'b');
+    g.rect(53, y, 6, 2, status[r]!);
+  }
+}
+
+const infoDesk: DecorDef = {
+  w: 48,
+  h: 32,
+  baseY: 30,
+  footprint: [[0, 1, 3, 1]],
+  paint: () =>
+    draw(48, 32, (g) => {
+      g.rect(1, 12, 46, 6, 'b');
+      g.rect(1, 18, 46, 12, 'o');
+      g.hline(1, 46, 18, 'p').hline(1, 46, 29, 'n');
+      // the "i" of an information point
+      g.rect(21, 20, 6, 8, 'b');
+      g.rect(23, 21, 2, 1, 'o').rect(23, 23, 2, 4, 'o');
+      g.rect(6, 7, 9, 6, 'n').rect(7, 8, 7, 4, 'c');
+      g.rect(34, 8, 7, 5, 'l').set(36, 7, 'p').set(38, 6, 'p');
+      g.outline('k');
+    }),
+  lights: () =>
+    draw(48, 32, (g) => {
+      g.rect(7, 8, 7, 4, 'c');
+      g.rect(21, 20, 6, 8, 'b').rect(23, 21, 2, 1, 'o').rect(23, 23, 2, 4, 'o');
+    }),
+};
+
+const hallSeats: DecorDef = {
+  w: 48,
+  h: 16,
+  baseY: 12,
+  footprint: [],
+  paint: () =>
+    draw(48, 16, (g) => {
+      for (let i = 0; i < 3; i++) {
+        g.rect(1 + i * 16, 1, 14, 6, 'o');
+        g.hline(2 + i * 16, 13 + i * 16, 2, 'p');
+        g.rect(1 + i * 16, 8, 14, 4, 'o');
+      }
+      g.hline(2, 45, 12, 's');
+      g.vline(5, 12, 14, 's').vline(42, 12, 14, 's');
+      g.outline('k');
+    }),
+};
+
+/** The indoor garden: a planted island with stepped rocks and running water. */
+const indoorGarden: DecorDef = {
+  w: 96,
+  h: 80,
+  baseY: 76,
+  footprint: [
+    [1, 1, 4, 1],
+    [0, 2, 6, 3],
+  ],
+  paint: () =>
+    draw(96, 80, (g) => {
+      // stone rim and pond
+      g.ellipse(1, 30, 94, 48, 'n');
+      g.ellipse(2, 29, 92, 46, 'b');
+      g.ellipse(6, 32, 84, 39, 'l');
+      g.ellipse(20, 48, 56, 21, 't');
+      g.ellipse(23, 50, 50, 17, 's');
+      // rock steps
+      g.rect(33, 20, 30, 12, 'n').rect(28, 30, 40, 12, 'n').rect(24, 40, 48, 11, 'n');
+      g.hline(34, 61, 20, 's').hline(29, 66, 30, 's').hline(25, 70, 40, 's');
+      // water running over them
+      for (const [x, y0, y1] of [
+        [42, 20, 54],
+        [44, 20, 56],
+        [46, 21, 57],
+        [48, 20, 57],
+        [50, 21, 56],
+        [52, 20, 54],
+        [36, 30, 50],
+        [60, 30, 51],
+      ] as const)
+        g.vline(x, y0, y1, 'b').vline(x + 1, y0, y1, 's');
+      g.hline(38, 58, 57, 'b').hline(34, 62, 60, 'b').hline(42, 54, 63, 'b');
+      // ferns and flowers
+      const fern = (x: number, y: number, r: number) => {
+        for (let i = -r; i <= r; i++) {
+          const h = r - Math.abs(i) / 2;
+          g.line(x, y, x + i, Math.round(y - h), i % 2 === 0 ? 'm' : 'l');
+        }
+      };
+      g.ellipse(14, 12, 24, 22, 'l').ellipse(58, 10, 26, 24, 'l').ellipse(32, 3, 32, 20, 'l');
+      g.dither(17, 14, 18, 16, 'l', 'm')
+        .dither(62, 13, 18, 16, 'l', 'm')
+        .dither(37, 6, 22, 12, 'l', 'm');
+      for (const [x, y, r] of [
+        [14, 48, 9],
+        [80, 49, 9],
+        [22, 66, 7],
+        [74, 66, 7],
+        [30, 34, 6],
+        [66, 34, 6],
+      ] as const)
+        fern(x, y, r);
+      for (const [x, y, c] of [
+        [10, 52, 'p'],
+        [18, 58, 'o'],
+        [84, 53, 'p'],
+        [78, 60, 'y'],
+        [27, 68, 'p'],
+        [68, 69, 'o'],
+        [24, 18, 'p'],
+        [72, 17, 'p'],
+        [48, 8, 'y'],
+      ] as const)
+        g.rect(x, y, 2, 2, c);
+      g.outline('k');
+    }),
+};
+
+const fareGate: DecorDef = {
+  w: 16,
+  h: 32,
+  baseY: 30,
+  footprint: [[0, 1, 1, 1]],
+  paint: () =>
+    draw(16, 32, (g) => {
+      g.rect(4, 14, 8, 16, 'b');
+      g.rect(4, 14, 8, 4, 's');
+      g.rect(5, 20, 6, 4, 'n').rect(6, 21, 4, 2, 'm');
+      g.rect(1, 21, 3, 5, 'r').rect(12, 21, 3, 5, 'r');
+      g.hline(4, 11, 29, 'n');
+      g.outline('k');
+    }),
+  lights: () => draw(16, 32, (g) => g.rect(6, 21, 4, 2, 'm')),
+};
+
+const ticketMachine: DecorDef = {
+  w: 32,
+  h: 32,
+  baseY: 30,
+  footprint: [[0, 1, 2, 1]],
+  paint: () =>
+    draw(32, 32, (g) => {
+      for (const x of [1, 17]) {
+        g.rect(x, 4, 14, 26, 'l');
+        g.rect(x, 4, 14, 4, 'm');
+        g.rect(x + 2, 10, 10, 7, 'n').rect(x + 3, 11, 8, 5, 'c');
+        g.rect(x + 2, 19, 4, 2, 'y').rect(x + 8, 19, 4, 4, 'n');
+        g.rect(x + 3, 25, 8, 3, 'n');
+      }
+      g.outline('k');
+    }),
+  lights: () => draw(32, 32, (g) => g.rect(4, 11, 8, 5, 'c').rect(20, 11, 8, 5, 'c')),
+};
+
+const trolleyRow: DecorDef = {
+  w: 32,
+  h: 16,
+  baseY: 15,
+  footprint: [[0, 0, 2, 1]],
+  paint: () =>
+    draw(32, 16, (g) => {
+      for (let i = 0; i < 4; i++) {
+        g.frame(1 + i * 7, 2, 10, 9, 's');
+        g.hline(2 + i * 7, 9 + i * 7, 11, 'b');
+        g.set(3 + i * 7, 13, 'n').set(8 + i * 7, 13, 'n');
+      }
+      g.vline(30, 0, 8, 'r').hline(27, 30, 0, 'r');
+      g.outline('k');
+    }),
+};
+
+/** The way in from the gates, seen from inside: a mat between two posts. */
+const arrivalPosts: DecorDef = {
+  w: 80,
+  h: 32,
+  baseY: 30,
+  footprint: [
+    [0, 1, 1, 1],
+    [4, 1, 1, 1],
+  ],
+  paint: () =>
+    draw(80, 32, (g) => {
+      for (const x of [3, 69]) {
+        g.rect(x, 8, 8, 22, 'b');
+        g.rect(x, 8, 8, 3, 't')
+          .rect(x + 2, 14, 4, 8, 'c')
+          .hline(x, x + 7, 29, 'n');
+      }
+      g.rect(3, 1, 74, 7, 'n');
+      g.hline(4, 75, 2, 't');
+      // arrows pointing into the hall
+      for (const x of [22, 38, 54]) g.line(x, 6, x + 3, 3, 'y').line(x + 3, 3, x + 6, 6, 'y');
+      g.outline('k');
+    }),
+  lights: () =>
+    draw(80, 32, (g) => {
+      for (const x of [22, 38, 54]) g.line(x, 6, x + 3, 3, 'y').line(x + 3, 3, x + 6, 6, 'y');
+    }),
+};
+
+// Travellers waiting in the hall. They are scenery, not residents: nobody to talk to, only
+// people passing through.
+const TRAVELLERS: Record<string, [SpriteVariant, Facing, 'stand' | 'sit']> = {
+  traveller_a: [person(3, 'long', 'ink', 'pink', 'bone', 'night', 'pants'), 'left', 'stand'],
+  traveller_b: [person(1, 'cap', 'skin3', 'leaf', 'kaya', 'ink', 'shorts'), 'up', 'stand'],
+  traveller_c: [person(2, 'bob', 'ink', 'sky', 'bone', 'orchid', 'skirt'), 'down', 'sit'],
+  traveller_d: [person(3, 'bald', 'ink', 'kaya', 'red', 'night', 'pants'), 'down', 'sit'],
+  traveller_e: [person(1, 'bun', 'skin3', 'red', 'bone', 'night', 'dress'), 'right', 'stand'],
+};
+function person(
+  skin: 1 | 2 | 3,
+  hair: SpriteVariant['hair'],
+  hairColor: ColorName,
+  top: ColorName,
+  accent: ColorName,
+  bottom: ColorName,
+  bottomStyle: SpriteVariant['bottomStyle'],
+): SpriteVariant {
+  return {
+    skin,
+    hair,
+    hairColor,
+    top,
+    accent,
+    bottom,
+    bottomStyle,
+    shoes: 'ink',
+    prop: 'none',
+    build: 'regular',
+    glasses: false,
+  };
+}
+function traveller([v, facing, how]: [SpriteVariant, Facing, 'stand' | 'sit']): DecorDef {
+  return {
+    w: 16,
+    h: 32,
+    baseY: 28,
+    footprint: [[0, 1, 1, 1]],
+    idle: 'breathe',
+    paint: () =>
+      draw(16, 32, (g) =>
+        g.stamp(how === 'sit' ? sitFrame(v, facing) : walkFrame(v, facing, 0), 0, 6),
+      ),
+  };
+}
+
+const luggage = (body: string, band: string): DecorDef => ({
+  w: 16,
+  h: 16,
+  baseY: 14,
+  footprint: [],
+  paint: () =>
+    draw(16, 16, (g) =>
+      g.stamp(COMPANION_PROPS.suitcase!.clone().recolor({ o: body, p: band }), 2, 0),
+    ),
+});
+
 /** A tissue packet on a choped seat. */
 export const TISSUE = draw(10, 7, (g) => {
   g.rect(1, 1, 8, 5, 'b');
@@ -674,6 +989,19 @@ export const DECOR: Record<string, DecorDef> = {
   hdb_pillar: hdbPillar,
   walkway_post: walkwayPost,
   ...STALL_SIGNS,
+  carousel,
+  flight_board: flightBoard,
+  info_desk: infoDesk,
+  hall_seats: hallSeats,
+  indoor_garden: indoorGarden,
+  fare_gate: fareGate,
+  ticket_machine: ticketMachine,
+  trolley_row: trolleyRow,
+  arrival_posts: arrivalPosts,
+  luggage_teal: luggage('t', 'b'),
+  luggage_red: luggage('r', 'p'),
+  luggage_kaya: luggage('y', 'b'),
+  ...Object.fromEntries(Object.entries(TRAVELLERS).map(([k, v]) => [k, traveller(v)])),
   ...Object.fromEntries(HDB_COLOURS.map(([c, seed]) => [`hdb_block_${c}`, hdbBlock(c, seed)])),
   ...Object.fromEntries(STALL_COLOURS.map((c) => [`stall_back_${c}`, stallBack(c)])),
   ...Object.fromEntries(STALL_COLOURS.map((c) => [`stall_counter_${c}`, stallCounter(c)])),

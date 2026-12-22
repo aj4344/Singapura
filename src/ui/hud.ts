@@ -23,7 +23,7 @@ export class Hud {
     private readonly scene: Phaser.Scene,
     private readonly session: GameSession,
     districtName: string,
-    onBook: () => void,
+    on: { book: () => void; map: () => void },
   ) {
     // HUD text stays at 2×: it is glanceable, and 3× would cover the street.
     const nameW = textWidth(districtName, 2);
@@ -38,8 +38,15 @@ export class Hud {
     const bw = 16 + textWidth(label, 2) + 28;
     const x = GAME_W - M - bw;
     const button = panel(scene, x, M, bw, BOOK_H, 'button').setInteractive({ useHandCursor: true });
-    button.on('pointerdown', onBook);
+    button.on('pointerdown', on.book);
     this.book = icon(scene, x + 9, M + 11, 'ui_book');
+    const mx = GAME_W - M - BOOK_H;
+    const my = M + BOOK_H + 4;
+    const map = panel(scene, mx, my, BOOK_H, BOOK_H, 'button').setInteractive({
+      useHandCursor: true,
+    });
+    map.on('pointerdown', on.map);
+    icon(scene, mx + 12, my + 11, 'ui_map');
     this.count = pixelText(scene, x + 30, M + 13, '', { scale: 2, color: 'ink' });
   }
 

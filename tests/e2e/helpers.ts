@@ -7,7 +7,8 @@ interface TestApi {
     cards: Set<string>;
     met: Set<string>;
     paused: boolean;
-    sim: { state: { tick: number } };
+    transportCard: boolean;
+    sim: { state: { tick: number; minute: number } };
     content: { cards: { id: string }[] };
   };
   advanceTo(hhmm: string): void;
@@ -19,12 +20,20 @@ interface TestApi {
   nearest(): string | null;
   dialogue(): { text: string; typed: boolean; choices: string[] } | null;
   fps(): number;
+  district(): string | null;
+  scenes(): string[];
+  alive(): Record<'district' | 'ui' | 'textures' | 'tweens', number>;
+  target(): { kind: 'talk'; id: string } | { kind: 'station' } | null;
+  drawn(id: string): number;
 }
 declare global {
   interface Window {
     __chope: TestApi;
   }
 }
+
+/** Committed screenshots are only rewritten on request: `UPDATE_SCREENSHOTS=1 npm run e2e`. */
+export const SHOTS = process.env.UPDATE_SCREENSHOTS ? 'docs/screenshots' : 'test-results/shots';
 
 /** Every test fails if the page logs an error. */
 export const test = base.extend<{ page: Page }>({
@@ -48,8 +57,9 @@ export async function waitForDistrict(page: Page): Promise<void> {
   await page.waitForFunction(() => window.__chope.ready());
 }
 
+/** Start in Teck Lim, without the airport introduction. */
 export async function start(page: Page, query = ''): Promise<void> {
-  await openTitle(page, query);
+  await openTitle(page, `&fresh${query}`);
   await page.keyboard.press('Enter');
   await waitForDistrict(page);
 }

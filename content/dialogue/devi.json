@@ -1,0 +1,101 @@
+{
+  "id": "devi",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hello, and welcome to Singapore! I'm Devi. You must have had a long flight.",
+        "This transport card is for you. Tap it at the gate when you go in, and again when you come out.",
+        "Take the green line to Teck Lim. It's only one stop, and you'll be in time for breakfast."
+      ],
+      "choices": [
+        {
+          "text": "Thank you! Where is the train?",
+          "next": "way"
+        },
+        {
+          "text": "What is Teck Lim like?",
+          "next": "town"
+        }
+      ]
+    },
+    "way": {
+      "lines": ["Straight ahead, past the garden. Look for the gates at the far end of the hall."],
+      "next": "bye"
+    },
+    "town": {
+      "lines": [
+        "Ordinary, in the best way. Homes, a playground, a hawker centre. I live there myself.",
+        "If you see me off duty, do say hello. I'll be the one asking for extra sambal."
+      ],
+      "next": "way"
+    },
+    "bye": {
+      "lines": ["Enjoy your first day."]
+    },
+    "again": {
+      "lines": [
+        "Hello again! How are you finding Singapore so far?",
+        {
+          "text": "Listen to that rain. I like it best when I'm not the one walking in it.",
+          "if": {
+            "weather": ["rain"]
+          }
+        },
+        {
+          "text": "I'm off duty now. No name badge voice today, I promise.",
+          "if": {
+            "district": ["teck_lim"]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "text": "What is a hawker centre, exactly?",
+          "next": "teach"
+        },
+        {
+          "text": "What is your job like?",
+          "next": "job"
+        },
+        {
+          "text": "Just saying hello!",
+          "next": "bye2"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "Picture one big open hall with many small kitchens. Each stall has its own cook and its own dish.",
+        "Years ago the cooks sold food on the street. They were moved under one roof, with clean water.",
+        "In 2020 UNESCO put our hawker culture on its heritage list. We celebrated by eating, of course."
+      ],
+      "unlock": "hawker_culture"
+    },
+    "job": {
+      "lines": [
+        "I'm the first hello for about a thousand people a day. I take it quite seriously.",
+        "My favourites are the ones coming home. They always walk faster."
+      ]
+    },
+    "bye2": {
+      "lines": ["Hello to you too! That's number eight hundred and twelve today."]
+    }
+  },
+  "chatter": [
+    "Fourteen good mornings. Six to go.",
+    "Someone left one shoe on the belt.",
+    "The plants get more photos than I do.",
+    "People coming home walk faster."
+  ]
+}

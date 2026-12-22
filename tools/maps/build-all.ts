@@ -3,10 +3,11 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { format, resolveConfig } from 'prettier';
 import { CONTENT_DIR } from '../lib/load-content';
+import { changiAirport } from './changi_airport';
 import type { MapFiles } from './lib';
 import { teckLim } from './teck_lim';
 
-const GENERATORS: readonly (() => MapFiles)[] = [teckLim];
+const GENERATORS: readonly (() => MapFiles)[] = [changiAirport, teckLim];
 
 for (const generate of GENERATORS) {
   const { id, map, spots } = generate();

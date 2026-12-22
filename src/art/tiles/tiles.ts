@@ -335,6 +335,51 @@ export const TILE_DEFS: ReadonlyArray<[string, PixelGrid]> = [
       g.vline(1, 0, 15, 'm');
     }),
   ],
+  [
+    // floor-to-ceiling windows of the arrival hall, upper half (sky) and lower half (ledge)
+    'glass_wall',
+    t((g) => {
+      g.rect(0, 0, 16, 16, 's');
+      g.line(3, 13, 12, 4, 'b').line(6, 14, 13, 7, 'b');
+      g.vline(0, 0, 15, 't').hline(0, 15, 0, 't');
+    }),
+  ],
+  [
+    'glass_ledge',
+    t((g) => {
+      g.rect(0, 0, 16, 16, 's');
+      g.vline(0, 0, 9, 't');
+      g.rect(0, 9, 16, 7, 'b');
+      g.hline(0, 15, 9, 't').hline(0, 15, 15, 'n').hline(0, 15, 14, 'f');
+    }),
+  ],
+  [
+    // indoor walls seen from above, for the sides and the south edge of the hall
+    'hall_wall',
+    t((g) => {
+      g.rect(0, 0, 16, 16, 'n');
+      g.rect(2, 2, 12, 12, 't');
+      g.rect(4, 4, 8, 8, 'n');
+    }),
+  ],
+  [
+    'hall_carpet',
+    t((g) => {
+      g.rect(0, 0, 16, 16, 't');
+      for (const [x, y] of [
+        [3, 3],
+        [11, 3],
+        [7, 7],
+        [15, 7],
+        [3, 11],
+        [11, 11],
+        [7, 15],
+        [15, 15],
+      ] as const)
+        g.set(x, y, 'm').set((x + 1) % 16, y, 'm');
+      g.set(7, 3, 'y').set(15, 11, 'y');
+    }),
+  ],
 ];
 
 export const TILE_NAMES: readonly string[] = TILE_DEFS.map(([name]) => name);

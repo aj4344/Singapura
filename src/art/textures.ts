@@ -18,6 +18,7 @@ import {
 import { DECOR, TISSUE, TRAY } from './sprites/decor';
 import { CARD_ICONS, UI_ICONS } from './sprites/icons';
 import { portrait } from './sprites/portraits';
+import { TRAIN } from './sprites/train';
 import { UI_PIECES } from './sprites/ui';
 import { TILE, TILE_DEFS, TILESET_COLUMNS } from './tiles/tiles';
 
@@ -192,6 +193,7 @@ export function buildTextures(scene: Phaser.Scene, req: TextureRequest): void {
     { name: 'tissue', grid: TISSUE },
     { name: 'tray', grid: TRAY },
   );
+  for (const [k, g] of Object.entries(TRAIN)) items.push({ name: `train/${k}`, grid: g });
   for (const [k, g] of Object.entries(FX)) items.push({ name: `fx/${k}`, grid: g });
   for (const [k, g] of Object.entries(UI_PIECES)) items.push({ name: `ui/${k}`, grid: g });
 

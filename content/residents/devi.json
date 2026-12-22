@@ -1,0 +1,157 @@
+{
+  "id": "devi",
+  "name": "Devi",
+  "pronouns": "she/her",
+  "age": 31,
+  "role": "airport_staff",
+  "title": "Arrivals host",
+  "bio": "She says hello to a thousand strangers a day and remembers more of them than she lets on. She is learning to say good morning in twenty languages and has reached fourteen.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "c_door_1",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "bob",
+    "hairColor": "ink",
+    "top": "orchid",
+    "accent": "kaya",
+    "bottom": "night",
+    "bottomStyle": "skirt",
+    "shoes": "ink",
+    "prop": "lanyard",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "teal",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.15
+  },
+  "dialogueId": "devi",
+  "psychologyId": "devi",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "05:00",
+        "district": "changi_airport",
+        "spot": "greet",
+        "activity": "work"
+      },
+      {
+        "time": "10:00",
+        "district": "changi_airport",
+        "spot": "hall_seat_2",
+        "activity": "sit"
+      },
+      {
+        "time": "10:30",
+        "district": "changi_airport",
+        "spot": "info_desk",
+        "activity": "work"
+      },
+      {
+        "time": "12:45",
+        "district": "changi_airport",
+        "spot": "garden_view",
+        "activity": "sightsee"
+      },
+      {
+        "time": "13:15",
+        "district": "changi_airport",
+        "spot": "greet",
+        "activity": "work"
+      },
+      {
+        "time": "15:00",
+        "district": "teck_lim",
+        "spot": "c_door_1",
+        "activity": "home"
+      },
+      {
+        "time": "17:10",
+        "district": "teck_lim",
+        "spot": "bench_park_4",
+        "activity": "read"
+      },
+      {
+        "time": "18:35",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": {
+          "stall": "coconut"
+        }
+      },
+      {
+        "time": "19:50",
+        "district": "teck_lim",
+        "spot": "deck_c_2",
+        "activity": "chat"
+      },
+      {
+        "time": "20:50",
+        "district": "teck_lim",
+        "spot": "c_door_1",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "09:10",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": {
+          "stall": "prata",
+          "chope": true
+        }
+      },
+      {
+        "time": "10:20",
+        "district": "teck_lim",
+        "spot": "deck_c_2",
+        "activity": "phone"
+      },
+      {
+        "time": "11:50",
+        "district": "teck_lim",
+        "spot": "hawker_entry",
+        "activity": "meal",
+        "options": {
+          "stall": "noodle"
+        }
+      },
+      {
+        "time": "13:00",
+        "district": "changi_airport",
+        "spot": "greet",
+        "activity": "work"
+      },
+      {
+        "time": "16:00",
+        "district": "changi_airport",
+        "spot": "hall_seat_2",
+        "activity": "sit"
+      },
+      {
+        "time": "16:30",
+        "district": "changi_airport",
+        "spot": "info_desk",
+        "activity": "work"
+      },
+      {
+        "time": "19:00",
+        "district": "changi_airport",
+        "spot": "greet",
+        "activity": "work"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "c_door_1",
+        "activity": "home"
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import type { DialogueContext } from '../dialogue/conditions';
 import type { ContentBundle } from '../shared/types';
 import { toSimContent } from '../shared/types';
 import { createSim, type Sim } from '../sim';
+import type { Onboarding } from './onboarding';
 import { isWeekend, TICKS_PER_REAL_SECOND, timeOfDay } from '../sim/clock';
 
 /** Longest slice of real time simulated in one frame (a background tab must not fast-forward). */
@@ -18,6 +19,12 @@ export class GameSession {
   /** Time stands still while the player reads (dialogue, Culture Book). */
   paused = false;
   speed = 1;
+  /** Needed to board a train. Handed over at the airport. */
+  transportCard = false;
+  /** Set for new players only. */
+  onboarding: Onboarding | null = null;
+  /** The city waits (airport arrival): people stay put, but the player can walk around. */
+  holdTime = false;
   private acc = 0;
   private readonly prev = new Map<string, { x: number; y: number; district: string | null }>();
   private readonly cardListeners = new Set<(cardId: string) => void>();
@@ -35,7 +42,7 @@ export class GameSession {
 
   /** Advance by real seconds. Returns the number of sim ticks run. */
   update(seconds: number): number {
-    if (this.paused) return 0;
+    if (this.paused || this.holdTime) return 0;
     this.acc += Math.min(seconds, MAX_FRAME_SECONDS) * TICKS_PER_REAL_SECOND * this.speed;
     const ticks = Math.floor(this.acc);
     this.acc -= ticks;
@@ -44,6 +51,20 @@ export class GameSession {
       this.sim.step();
     }
     return ticks;
+  }
+
+  /** The player is on a train: no district is on screen while the city moves on. */
+  boardTrain(): void {
+    this.holdTime = false;
+    this.paused = false;
+    this.acc = 0;
+    this.sim.commands.setActiveDistrict(null);
+  }
+
+  /** Let the city run ahead, e.g. for the length of a train ride. */
+  fastForward(ticks: number): void {
+    this.sim.run(ticks);
+    this.prev.clear();
   }
 
   /** Where to draw a resident: interpolated between the last two ticks. */

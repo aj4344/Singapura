@@ -14,6 +14,7 @@ import {
 import { DECOR, TISSUE, TRAY } from '../../src/art/sprites/decor';
 import { CARD_ICONS, UI_ICONS } from '../../src/art/sprites/icons';
 import { portrait } from '../../src/art/sprites/portraits';
+import { TRAIN } from '../../src/art/sprites/train';
 import { UI_PIECES } from '../../src/art/sprites/ui';
 import { TILE_DEFS } from '../../src/art/tiles/tiles';
 import { FACINGS } from '../../src/shared/ids';
@@ -42,6 +43,7 @@ describe('art palette', () => {
       ...CARD_ICONS,
       ...UI_ICONS,
       ...UI_PIECES,
+      ...TRAIN,
       ...COMPANION_PROPS,
       SHADOW,
       TISSUE,

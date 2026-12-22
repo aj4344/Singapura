@@ -191,6 +191,16 @@ export function crossReference(
         `${where}/district.json: station "${station.id}" belongs to district "${station.district}"`,
       );
 
+    const intro = d.meta.intro;
+    if (intro) {
+      if (!hasSpot(id, intro.start))
+        err(`${where}/district.json: intro start "${intro.start}" not in spots.json`);
+      for (const who of [intro.greeter, intro.guide])
+        if (!residentIds.has(who)) err(`${where}/district.json: intro "${who}" is not a resident`);
+      if (!districtIds.has(intro.nextDistrict))
+        err(`${where}/district.json: intro nextDistrict "${intro.nextDistrict}" missing`);
+    }
+
     const h = d.meta.places.hawker;
     if (h) {
       for (const spot of [h.entry, h.trayReturn, h.waitSpot, ...h.seats]) {
@@ -246,6 +256,9 @@ export function crossReference(
       }
     }
   }
+
+  if (Object.values(b.districts).filter((d) => d.meta.intro).length !== 1)
+    err('districts: exactly one district must have an intro (new games start there)');
 
   // MRT
   for (const line of b.mrt.lines) {

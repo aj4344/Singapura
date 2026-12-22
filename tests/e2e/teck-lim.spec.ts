@@ -1,10 +1,18 @@
-import { cards, converse, dialogue, expect, openTitle, player, start, test } from './helpers';
-import { waitForDistrict } from './helpers';
-
-const SHOTS = 'docs/screenshots';
+import {
+  cards,
+  converse,
+  dialogue,
+  expect,
+  openTitle,
+  player,
+  SHOTS,
+  start,
+  test,
+  waitForDistrict,
+} from './helpers';
 
 test('keyboard: start, walk, talk, earn a card, read the Culture Book', async ({ page }) => {
-  await openTitle(page);
+  await openTitle(page, '&fresh');
   await page.screenshot({ path: `${SHOTS}/title.png` });
   await page.keyboard.press('Enter');
   await waitForDistrict(page);
@@ -121,7 +129,7 @@ test.describe('touch', () => {
   test('tap to walk, order across the counter, choose, open and close the book', async ({
     page,
   }) => {
-    await openTitle(page);
+    await openTitle(page, '&fresh');
     await page.touchscreen.tap(195, 520);
     await waitForDistrict(page);
     const from = await player(page);

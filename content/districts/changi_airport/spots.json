@@ -1,14 +1,11 @@
 [
-  {
-    "id": "station",
-    "x": 10,
-    "y": 3,
-    "kind": "station"
-  },
-  {
-    "id": "station_exit",
-    "x": 10,
-    "y": 4,
-    "kind": "spawn"
-  }
+  { "id": "station", "x": 10, "y": 6, "kind": "station" },
+  { "id": "station_exit", "x": 10, "y": 7, "kind": "spawn" },
+  { "id": "garden_view", "x": 10, "y": 19, "kind": "poi", "facing": "up" },
+  { "id": "hall_seat_1", "x": 2, "y": 15, "kind": "bench", "facing": "down" },
+  { "id": "hall_seat_2", "x": 17, "y": 15, "kind": "bench", "facing": "down" },
+  { "id": "board_view", "x": 5, "y": 25, "kind": "poi", "facing": "up" },
+  { "id": "info_desk", "x": 15, "y": 23, "kind": "work", "facing": "down" },
+  { "id": "greet", "x": 10, "y": 25, "kind": "work", "facing": "down" },
+  { "id": "arrival", "x": 10, "y": 30, "kind": "poi", "facing": "up" }
 ]

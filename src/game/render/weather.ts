@@ -10,6 +10,8 @@ import type { NightLight } from './tilemap';
 
 const DROPS = 140;
 const FALL_SPEED = 430;
+const INDOOR_TINT = 0.35;
+const INDOOR_GLOW = 0.7;
 
 export class WeatherView {
   private readonly tint: Phaser.GameObjects.Rectangle;
@@ -18,7 +20,11 @@ export class WeatherView {
   private nextSplash = 0;
   private nextFlash = 0;
 
-  constructor(private readonly scene: Phaser.Scene) {
+  constructor(
+    private readonly scene: Phaser.Scene,
+    /** Under a roof: no rain, and the hall lights keep the day and night mild. */
+    private readonly indoor = false,
+  ) {
     const full = (depth: number) =>
       scene.add
         .rectangle(0, 0, GAME_W, GAME_H, 0xffffff)
@@ -30,7 +36,7 @@ export class WeatherView {
     this.tint = full(DEPTH.tint).setBlendMode(Phaser.BlendModes.MULTIPLY);
     this.flash = full(DEPTH.rain + 1).setFillStyle(col('bone'));
     const f = frameOf('fx/rain');
-    for (let i = 0; i < DROPS; i++)
+    for (let i = 0; i < (indoor ? 0 : DROPS); i++)
       this.drops.push(
         scene.add
           .image(Math.random() * GAME_W, Math.random() * GAME_H, f.key, f.frame)
@@ -49,6 +55,11 @@ export class WeatherView {
     lit: (l: NightLight) => boolean,
   ): void {
     const day = daylight(minute, rain);
+    if (this.indoor) {
+      day.alpha *= INDOOR_TINT;
+      day.glow = Math.max(day.glow, INDOOR_GLOW);
+      rain = 0;
+    }
     this.tint.setFillStyle(day.tint).setAlpha(day.alpha);
     for (const l of lights) {
       const a = lit(l) ? day.glow * l.strength : 0;

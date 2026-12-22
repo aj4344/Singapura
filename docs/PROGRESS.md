@@ -9,7 +9,7 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - [x] **M0 Foundations**: repo scaffold, folder structure, CLAUDE.md, licences, CODEOWNERS, PR template, CI, lint rules (sim import ban + `Math.random` ban), zod schemas, `validate` script, i18n, palette, pixel font, texture pipeline, art gallery scene
 - [x] **M1 Simulation core (headless)**: clock, calendar, seeded RNG, weather, residents and schedules, MRT routing, hawker centre (queues, seats, chope, trays), chatter triggers, psychology `decide()` placeholder, `sim:headless`, unit tests
 - [ ] **M2 Golden district (Teck Lim)** (built and verified on branch `aj4344-claude/cool-allen-z0h6c3`; tick when merged): map generator, collision, player movement (keyboard + tap-to-walk), camera, residents rendered from sim, day/night, rain, living hawker scene, 8 Teck Lim cards + residents' dialogue, dialogue system, Culture Book, HUD
-- [ ] **M3 MRT and Airport**: Airport intro, MRT map, routing UI, Transit scene, district load/unload, commuters visibly arriving and leaving
+- [ ] **M3 MRT and Airport** (built and verified on the same branch as M2; tick when merged): Airport intro, MRT map, routing UI, Transit scene, district load/unload, commuters visibly arriving and leaving
 - [ ] **M4 Other five districts**: Marina Bay, Chinatown, Little India, Kampong Glam, Orchard (map, landmarks, residents, dialogue, cards)
 - [ ] **M5 Polish**: title screen, settings, accessibility, audio, save/continue + migration, tweens/effects, letterbox, onboarding hints, debug mode
 - [ ] **M6 Quality and shipping**: full tests, Playwright screenshots (reviewed), perf check, README, ARCHITECTURE, CONTENT_REVIEW, PSYCHOLOGY_PLACEHOLDER, deploy workflow, final report
@@ -28,12 +28,18 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
   - World: `tools/maps/` (generator, `npm run maps`), `src/game/scenes/DistrictScene.ts`, `src/game/render/`.
   - Player and talking: `src/game/input/player.ts`, `src/dialogue/`. Clock and cards: `src/game/session.ts`.
   - UI: `src/game/scenes/{UIScene,CultureBookScene}.ts`, `src/ui/`.
-  - Tests: 91 unit tests, and 4 browser tests on the production build (`npm run build && npm run e2e`),
-    which also refresh `docs/screenshots/`. The browser tests are not part of CI yet.
+  - Tests at M2: 91 unit tests, and 4 browser tests on the production build (`npm run build && npm run e2e`),
+    which refresh `docs/screenshots/` only with `UPDATE_SCREENSHOTS=1`. The browser tests are not part of CI yet.
   - `?e2e` or `?debug=1` adds `window.__chope` (jump to a time, force weather, teleport).
 - `docs/CONTENT_REVIEW.md` lists every fact and Singlish line. **No Singaporean has reviewed it yet.**
-- Not in M2 on purpose: MRT map and travel (M3); save, audio, settings and pause menu (M5).
-- Next step: merge M2, then M3 (MRT and Airport).
+- M3 built, not merged yet. A new game starts at Changi Airport; the MRT runs between it and Teck Lim.
+  - First minutes: `src/game/onboarding.ts` (what to suggest next). Greeter, guide and start are set in
+    the airport's `district.json` (`intro`). `?fresh` skips it; so does Escape or the Skip intro button.
+  - Travel: `src/game/travel.ts`, `src/game/scenes/{MrtMapScene,TransitScene}.ts`, `travel()` in `DistrictScene`.
+  - The other five districts show their route on the MRT map as "Opens later". Adding a `map.json` opens them.
+  - Tests: 109 unit tests, 10 browser tests. 18 residents.
+- Not done yet on purpose: save, audio, settings and pause menu (M5).
+- Next step: merge M2 and M3, then M4 (the other five districts).
 
 ## Session log
 
@@ -41,3 +47,4 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - 2026-10-05: M0 foundations merged.
 - 2026-10-05: M1 simulation core merged.
 - 2026-12-22: M2 Teck Lim built and verified (unit tests, browser playthrough, screenshots reviewed by eye).
+- 2026-12-22: M3 airport and MRT built and verified the same way, including ten rides in a row to look for leaks.

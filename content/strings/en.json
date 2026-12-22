@@ -28,10 +28,14 @@
   "hud": {
     "cards": "{n}/{total}",
     "rainStart": "It's raining! Everyone is heading for shelter.",
-    "helpKeys": "Walk: arrows or WASD. Talk: E. Culture Book: B.",
+    "helpKeys": "Walk: arrows or WASD. Talk: E. Culture Book: B. MRT map: M.",
     "helpTouch": "Tap to walk. Tap a person to talk to them.",
     "newCard": "New card!",
-    "allCards": "You're starting to feel at home."
+    "allCards": "You're starting to feel at home.",
+    "skipIntro": "Skip intro",
+    "transportCard": "Transport card",
+    "transportCardBody": "Yours to keep. Tap in and explore!",
+    "needCard": "You need a transport card first. Say hello to {name}."
   },
   "book": {
     "title": "Culture Book",
@@ -39,5 +43,30 @@
     "locked": "Not found yet",
     "tryIt": "Try it",
     "hint": "Hint"
+  },
+  "intro": {
+    "moveKeys": "Walk with the arrow keys or WASD.",
+    "moveTouch": "Tap the floor to walk there.",
+    "greetKeys": "Walk up to {name} and press E.",
+    "greetTouch": "Tap {name} to say hello.",
+    "bookKeys": "Press B to open your Culture Book.",
+    "bookTouch": "Tap the book at the top to open it.",
+    "trainKeys": "Walk north to the MRT gates and press E.",
+    "trainTouch": "Tap the MRT entrance, past the garden.",
+    "guide": "Say hello to {name}, next to the station."
+  },
+  "map": {
+    "title": "MRT map",
+    "disclaimer": "Stylised map, not to scale.",
+    "minutes": "{n} min",
+    "go": "Go",
+    "closed": "Opens later",
+    "walkFirst": "To travel, walk to the station.",
+    "legTo": "to {station}",
+    "serves": "for {district}"
+  },
+  "transit": {
+    "next": "Next stop: {station}",
+    "change": "Change: {line}"
   }
 }
