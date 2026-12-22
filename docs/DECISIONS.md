@@ -46,3 +46,20 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - `spots.json` is the sim's source of truth for spots; the map's `spots` object layer mirrors it for Tiled, and validate checks they match.
 - Map layers: `ground`, `overhead` (roofs/canopies drawn above characters), `collision` tile layers; `objects` (decor), `spots`, `lights` object groups. `overhead` and `lights` are extra layers beyond the PRD's four.
 - The Merlion card icon is a water-spout motif, not the Merlion figure, to stay well clear of logo/icon use.
+
+## M2: Teck Lim
+- The city pauses while a conversation or the Culture Book is open. One real second is 1.5 game minutes, so reading would otherwise cost you lunch.
+- A card unlocks when the last line of its explanation is shown, so it cannot be earned by skipping the lesson.
+- 17 residents, not only the 12 who live here: 5 commuters who will teach cards in other districts in M4 already live, eat and commute here. Until those districts have maps, their workday is "inside", at that district's station exit.
+- Rain shelter uses only spots of kind shelter, bench or poi, and prefers free ones, so people no longer shelter on top of each other or in a hawker's stall.
+- After returning a tray, diners move to a free spot nearby. They used to pile up at the tray return.
+- Hawkers can walk behind their counters; the player cannot. The player talks across the counter, only from the front.
+- One stall is always open from breakfast to supper: Arif takes his break after the others return.
+- One chatter bubble on screen at a time, so two conversations never cover each other.
+- Stall signs are food pictures, not words: the smallest readable text is too wide for a stall.
+- The night tint uses multiply blending. A plain overlay turned the whole street grey.
+- Phaser replays its key queue when two key events land in one frame, which fired actions twice. `src/ui/keys.ts` handles each press once.
+- The committed map must equal the generator's output; a unit test checks it.
+- The HUD has only the Culture Book button. Map arrives with M3 and Pause with M5, instead of showing buttons that do nothing.
+- Measured on the production build, headless Chromium, lunch hour, 17 residents, raining: 60 fps, and 60 fps with the CPU slowed 4×. The district's own update takes 0.1 ms (0.4 ms slowed). This is not a real phone; test on one before M6.
+- Bundle: 1,669 kB (445 kB gzipped), mostly Phaser. The Teck Lim map is a separate 36 kB file (4 kB gzipped).

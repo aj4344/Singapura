@@ -8,7 +8,7 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 
 - [x] **M0 Foundations**: repo scaffold, folder structure, CLAUDE.md, licences, CODEOWNERS, PR template, CI, lint rules (sim import ban + `Math.random` ban), zod schemas, `validate` script, i18n, palette, pixel font, texture pipeline, art gallery scene
 - [x] **M1 Simulation core (headless)**: clock, calendar, seeded RNG, weather, residents and schedules, MRT routing, hawker centre (queues, seats, chope, trays), chatter triggers, psychology `decide()` placeholder, `sim:headless`, unit tests
-- [ ] **M2 Golden district (Teck Lim)**: map generator, collision, player movement (keyboard + tap-to-walk), camera, residents rendered from sim, day/night, rain, living hawker scene, 8 Teck Lim cards + residents' dialogue, dialogue system, Culture Book, HUD
+- [ ] **M2 Golden district (Teck Lim)** (built and verified on branch `aj4344-claude/cool-allen-z0h6c3`; tick when merged): map generator, collision, player movement (keyboard + tap-to-walk), camera, residents rendered from sim, day/night, rain, living hawker scene, 8 Teck Lim cards + residents' dialogue, dialogue system, Culture Book, HUD
 - [ ] **M3 MRT and Airport**: Airport intro, MRT map, routing UI, Transit scene, district load/unload, commuters visibly arriving and leaving
 - [ ] **M4 Other five districts**: Marina Bay, Chinatown, Little India, Kampong Glam, Orchard (map, landmarks, residents, dialogue, cards)
 - [ ] **M5 Polish**: title screen, settings, accessibility, audio, save/continue + migration, tweens/effects, letterbox, onboarding hints, debug mode
@@ -24,10 +24,20 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - M1 done: deterministic sim in src/sim (clock, rng, weather, schedules, LOD movement + A*, MRT routing,
   hawker machine with chope/queues/trays, rain shelter, chatter, decide() hook), `npm run sim:headless`.
   57 unit tests (tests/unit/sim uses a hand-built fixture world: tests/unit/fixtures/sim-fixture.ts).
-- Next step: M2 (Teck Lim golden district) on branch `m2-teck-lim`.
+- M2 built, not merged yet. Teck Lim is playable from the title screen: 17 residents, 8 cards, one map.
+  - World: `tools/maps/` (generator, `npm run maps`), `src/game/scenes/DistrictScene.ts`, `src/game/render/`.
+  - Player and talking: `src/game/input/player.ts`, `src/dialogue/`. Clock and cards: `src/game/session.ts`.
+  - UI: `src/game/scenes/{UIScene,CultureBookScene}.ts`, `src/ui/`.
+  - Tests: 91 unit tests, and 4 browser tests on the production build (`npm run build && npm run e2e`),
+    which also refresh `docs/screenshots/`. The browser tests are not part of CI yet.
+  - `?e2e` or `?debug=1` adds `window.__chope` (jump to a time, force weather, teleport).
+- `docs/CONTENT_REVIEW.md` lists every fact and Singlish line. **No Singaporean has reviewed it yet.**
+- Not in M2 on purpose: MRT map and travel (M3); save, audio, settings and pause menu (M5).
+- Next step: merge M2, then M3 (MRT and Airport).
 
 ## Session log
 
 - 2026-10-05: repo created; PRD copied; implementation plan written.
 - 2026-10-05: M0 foundations merged.
 - 2026-10-05: M1 simulation core merged.
+- 2026-12-22: M2 Teck Lim built and verified (unit tests, browser playthrough, screenshots reviewed by eye).

@@ -1,9 +1,14 @@
 import Phaser from 'phaser';
 import { applyLetterbox } from './letterbox';
 import { GAME_H, GAME_W } from './constants';
+import { FLAGS } from './flags';
 import { BootScene } from './scenes/BootScene';
+import { CultureBookScene } from './scenes/CultureBookScene';
+import { DistrictScene } from './scenes/DistrictScene';
 import { TitleScene } from './scenes/TitleScene';
 import { ArtGalleryScene } from './scenes/ArtGalleryScene';
+import { UIScene } from './scenes/UIScene';
+import { installTestApi } from './testApi';
 
 applyLetterbox();
 
@@ -20,7 +25,7 @@ const game = new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   input: { activePointers: 2 },
-  scene: [BootScene, TitleScene, ArtGalleryScene],
+  scene: [BootScene, TitleScene, DistrictScene, UIScene, CultureBookScene, ArtGalleryScene],
 });
 
 declare global {
@@ -29,3 +34,4 @@ declare global {
   }
 }
 window.__chopeGame = game;
+if (FLAGS.e2e || FLAGS.debug) installTestApi(game);
