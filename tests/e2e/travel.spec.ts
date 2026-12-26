@@ -108,3 +108,33 @@ test('the train reaches every district, and each has people to meet', async ({ p
   }
   expect(errors).toEqual([]);
 });
+
+test('pressing Go twice makes one trip', async ({ page }) => {
+  const errors = await start(page);
+  await page.evaluate(() => {
+    const d = window.__chopeGame!.scene.getScene('District') as unknown as {
+      player: { x: number; y: number };
+    };
+    d.player.x = 16;
+    d.player.y = 44;
+  });
+  await page.waitForTimeout(150);
+  await page.keyboard.press('m');
+  await expect.poll(async () => (await state(page)).map).toBe(true);
+  const marina = await stationAt(page, 'marina_bay');
+  await tap(page, marina.x, marina.y);
+  const before = await page.evaluate(() => window.__chope!.session!.sim.state.tick);
+  // Two presses before the next frame, as an impatient double tap does.
+  await page.evaluate(() => {
+    for (let i = 0; i < 2; i++)
+      for (const type of ['keydown', 'keyup'])
+        window.dispatchEvent(new KeyboardEvent(type, { code: 'Enter', key: 'Enter', keyCode: 13 }));
+  });
+  await page.waitForTimeout(5000);
+  const after = await state(page);
+  expect(after.district).toBe('marina_bay');
+  // One 15-minute ride (300 ticks) plus the few seconds since arriving.
+  const passed = (await page.evaluate(() => window.__chope!.session!.sim.state.tick)) - before;
+  expect(passed).toBeLessThan(520);
+  expect(errors).toEqual([]);
+});

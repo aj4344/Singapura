@@ -17,6 +17,7 @@ export class MrtMapScene extends Phaser.Scene {
   private session!: Session;
   private canTravel = false;
   private selected: string | null = null;
+  private boarded = false;
   private ring!: Phaser.GameObjects.Graphics;
   private info!: Phaser.GameObjects.BitmapText;
   private go!: Phaser.GameObjects.Container;
@@ -29,6 +30,7 @@ export class MrtMapScene extends Phaser.Scene {
     this.session = runtime.session!;
     this.canTravel = data.canTravel;
     this.selected = null;
+    this.boarded = false;
     const { mrt } = this.session.content;
     const here = this.session.content.districts[this.session.district]!.meta.station;
 
@@ -154,8 +156,11 @@ export class MrtMapScene extends Phaser.Scene {
   }
 
   private travel(): void {
+    // Scene changes wait for the next frame, so a second press could board twice.
+    if (this.boarded) return;
     const station = this.session.content.mrt.stations.find((s) => s.id === this.selected);
     if (!this.canTravel || !station?.district || !this.session.routeTo(station.district)) return;
+    this.boarded = true;
     this.scene.stop('UI');
     this.scene.stop('District');
     this.scene.start('Transit', { district: station.district });
