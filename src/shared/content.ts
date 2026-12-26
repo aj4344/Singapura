@@ -183,6 +183,8 @@ export function crossReference(
       err(`${where}/district.json: spawn spot "${d.meta.spawn}" not in spots.json`);
     if (!hasSpot(id, d.meta.stationSpot))
       err(`${where}/district.json: stationSpot "${d.meta.stationSpot}" not in spots.json`);
+    if (d.meta.arrivalSpot && !hasSpot(id, d.meta.arrivalSpot))
+      err(`${where}/district.json: arrivalSpot "${d.meta.arrivalSpot}" not in spots.json`);
     const station = b.mrt.stations.find((s) => s.id === d.meta.station);
     if (!station)
       err(`${where}/district.json: station "${d.meta.station}" not in transit/mrt.json`);
@@ -190,6 +192,13 @@ export function crossReference(
       err(
         `${where}/district.json: station "${station.id}" belongs to district "${station.district}"`,
       );
+
+    if (d.meta.greeter && !residentIds.has(d.meta.greeter))
+      err(`${where}/district.json: greeter "${d.meta.greeter}" is not a resident`);
+    if (d.meta.introTo && !districtIds.has(d.meta.introTo))
+      err(`${where}/district.json: introTo "${d.meta.introTo}" missing`);
+    if (d.meta.intro && (!d.meta.introTo || !d.meta.arrivalSpot))
+      err(`${where}/district.json: an intro district needs introTo and arrivalSpot`);
 
     const h = d.meta.places.hawker;
     if (h) {

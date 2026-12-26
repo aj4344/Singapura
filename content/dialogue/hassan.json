@@ -13,7 +13,10 @@
   ],
   "nodes": {
     "intro": {
-      "lines": ["Welcome to Teck Lim station. Is this your first visit?"],
+      "lines": [
+        "Welcome to Teck Lim station. Is this your first visit?",
+        "If you have not eaten, the hawker centre does a good breakfast."
+      ],
       "choices": [
         {
           "text": "Any tips for queues?",

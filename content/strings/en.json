@@ -33,7 +33,7 @@
     "rain": "Rain"
   },
   "hint": {
-    "keys": "Arrows or WASD to walk. E to talk. B for your book.",
+    "keys": "Arrows or WASD to walk. E to talk. B book. M map.",
     "touch": "Tap to walk. Tap a person to talk."
   },
   "card": {
@@ -47,5 +47,30 @@
     "tryIt": "Try it:",
     "back": "Back",
     "close": "Close"
+  },
+  "button": {
+    "skip": "Skip intro"
+  },
+  "intro": {
+    "toTrain": "Walk down to the train and open the map.",
+    "pick": "Choose {station} on the map."
+  },
+  "mrt": {
+    "title": "MRT map",
+    "note": "Stylised map, not to scale.",
+    "here": "You are here",
+    "pick": "Tap a station to travel.",
+    "walk": "Travel from a station.",
+    "closed": "Interchange. Nothing to explore here yet.",
+    "go": "Go",
+    "close": "Close",
+    "change": "Change at {station}",
+    "direct": "Direct train",
+    "trip": "{station}: {minutes} min"
+  },
+  "transit": {
+    "next": "Next: {station}",
+    "change": "Change at {station}",
+    "arriving": "Arriving at {station}"
   }
 }

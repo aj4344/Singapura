@@ -7,6 +7,8 @@ import { ArtGalleryScene } from './scenes/ArtGalleryScene';
 import { CultureBookScene } from './scenes/CultureBookScene';
 import { DistrictScene } from './scenes/DistrictScene';
 import { UIScene } from './scenes/UIScene';
+import { MrtMapScene } from './scenes/MrtMapScene';
+import { TransitScene } from './scenes/TransitScene';
 import { FLAGS } from './flags';
 import { runtime } from './runtime';
 
@@ -25,7 +27,16 @@ const game = new Phaser.Game({
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
   input: { activePointers: 2 },
-  scene: [BootScene, TitleScene, DistrictScene, UIScene, CultureBookScene, ArtGalleryScene],
+  scene: [
+    BootScene,
+    TitleScene,
+    TransitScene,
+    DistrictScene,
+    UIScene,
+    CultureBookScene,
+    MrtMapScene,
+    ArtGalleryScene,
+  ],
 });
 
 declare global {

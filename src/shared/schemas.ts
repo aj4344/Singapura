@@ -71,8 +71,14 @@ export const DistrictSchema = z.strictObject({
   spawn: Id,
   /** The station entrance: residents enter/leave here and the player opens the MRT map here. */
   stationSpot: Id,
+  /** Where a new game starts (the airport arrival hall). */
+  arrivalSpot: Id.optional(),
   explorable: z.boolean(),
   intro: z.boolean().optional(),
+  /** Where the intro's train ride goes. */
+  introTo: Id.optional(),
+  /** Resident who greets the player on arriving here during the intro. */
+  greeter: Id.optional(),
   features: DistrictFeaturesSchema,
   places: z.strictObject({ hawker: HawkerSchema.optional() }),
 });
@@ -254,6 +260,7 @@ export const MrtSchema = z.strictObject({
         district: Id.nullable(),
         /** Position on the schematic MRT map, in UI pixels. */
         map: z.strictObject({ x: z.number(), y: z.number() }),
+        label: z.enum(['above', 'below', 'left', 'right']),
       }),
     )
     .min(2),

@@ -164,6 +164,7 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 `content/dialogue/hassan.json`, needs Singaporean review.
 
 - Welcome to Teck Lim station. Is this your first visit?
+- If you have not eaten, the hawker centre does a good breakfast.
 - Any tips for queues?
 - Where is breakfast?
 - See you around.
@@ -209,6 +210,23 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Rice smells nice today.
 - Sambal not too spicy lah.
 - So many people liao.
+
+### Mira, Arrival hall staff
+
+`content/dialogue/mira.json`, needs Singaporean review.
+
+- Welcome to Singapore! You must be one of the new students.
+- Here is your transport card. Tap it at any station.
+- The train is just behind you. Teck Lim is on the green line.
+- How do I get around?
+- Thank you. Bye!
+- Walk down to the station, then open the MRT map.
+- Pick a place, and the map shows you which lines to take.
+- Hello again. How are you finding the city?
+- Enjoy your stay.
+- Welcome to Singapore.
+- Mind your luggage, please.
+- The train is this way.
 
 ### Mr Nathan, Nurse, day shift
 

@@ -1,11 +1,25 @@
 import Phaser from 'phaser';
 import { t } from '../../i18n';
+import type { ContentBundle } from '../../shared/types';
 import { pixelText } from '../../ui/text';
 import { GAME_H, GAME_W } from '../constants';
 import { FLAGS } from '../flags';
 import { runtime } from '../runtime';
 import { Session } from '../session';
 import { hitArea } from '../../ui/widgets';
+
+/** A new game starts in the arrival hall; ?fresh skips straight to where the train goes. */
+function newGame(content: ContentBundle, seed: string): Promise<Session> {
+  const intro = Object.values(content.districts).find((d) => d.meta.intro)!;
+  if (FLAGS.fresh)
+    return Session.start(content, { district: intro.meta.introTo!, seed, flags: ['intro_done'] });
+  const at = intro.spots.find((s) => s.id === intro.meta.arrivalSpot)!;
+  return Session.start(content, {
+    district: intro.meta.id,
+    seed,
+    player: { x: at.x, y: at.y, facing: 'up' },
+  });
+}
 
 export class TitleScene extends Phaser.Scene {
   private starting = false;
@@ -36,7 +50,7 @@ export class TitleScene extends Phaser.Scene {
     if (this.starting) return;
     this.starting = true;
     const seed = FLAGS.seed ?? String(Date.now());
-    runtime.session = await Session.start(runtime.content!, 'teck_lim', seed);
+    runtime.session = await newGame(runtime.content!, seed);
     this.scene.start('District');
   }
 }

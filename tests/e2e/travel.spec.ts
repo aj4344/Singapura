@@ -1,0 +1,73 @@
+import { expect, test } from '@playwright/test';
+import { finishTalk, ready, start, state, stationAt, tap } from './helpers';
+
+const GO = { x: 74, y: 483 };
+
+test('a new game: greeted at the airport, then the train to Teck Lim', async ({ page }) => {
+  test.setTimeout(90_000);
+  const errors = await start(page, '?e2e&seed=42');
+  expect((await state(page)).district).toBe('changi_airport');
+  await expect.poll(async () => (await state(page)).talking?.resident).toBe('mira');
+  await finishTalk(page);
+
+  // Walk down the hall, then tap the station entrance.
+  await page.keyboard.down('ArrowDown');
+  await page.waitForTimeout(3000);
+  await page.keyboard.up('ArrowDown');
+  const entrance = await page.evaluate(() => {
+    const d = window.__chopeGame!.scene.getScene('District') as unknown as {
+      cameras: { main: { worldView: { x: number; y: number } } };
+    };
+    const view = d.cameras.main.worldView;
+    return { x: 9 * 16 + 8 - view.x, y: 29 * 16 - view.y };
+  });
+  await tap(page, entrance.x, entrance.y);
+  await expect.poll(async () => (await state(page)).map, { timeout: 10_000 }).toBe(true);
+
+  const teck = await stationAt(page, 'teck_lim');
+  await tap(page, teck.x, teck.y);
+  await tap(page, GO.x, GO.y);
+  await ready(page);
+  await expect.poll(async () => (await state(page)).district).toBe('teck_lim');
+  await expect.poll(async () => (await state(page)).talking?.resident).toBe('hassan');
+  expect((await state(page)).flags).toContain('intro_done');
+  await finishTalk(page);
+  expect(errors).toEqual([]);
+});
+
+test('the intro can be skipped', async ({ page }) => {
+  const errors = await start(page, '?e2e&seed=42');
+  await expect.poll(async () => (await state(page)).talking?.resident).toBe('mira');
+  await finishTalk(page);
+  await tap(page, 214, 55); // Skip intro
+  await expect.poll(async () => (await state(page)).district).toBe('teck_lim');
+  await ready(page);
+  await page.waitForTimeout(1500);
+  expect((await state(page)).talking).toBeNull();
+  expect(errors).toEqual([]);
+});
+
+test('the map only offers a ride at a station', async ({ page }) => {
+  const errors = await start(page);
+  await page.evaluate(() => {
+    const d = window.__chopeGame!.scene.getScene('District') as unknown as {
+      player: { x: number; y: number };
+    };
+    d.player.x = 14;
+    d.player.y = 20;
+  });
+  await page.waitForTimeout(300);
+  await page.keyboard.press('m');
+  await expect.poll(async () => (await state(page)).map).toBe(true);
+  const paused = (await state(page)).minute;
+  const airport = await stationAt(page, 'changi_airport');
+  await tap(page, airport.x, airport.y);
+  await tap(page, GO.x, GO.y);
+  await page.waitForTimeout(500);
+  expect((await state(page)).map).toBe(true);
+  expect((await state(page)).minute).toBe(paused);
+  await page.keyboard.press('Escape');
+  await expect.poll(async () => (await state(page)).map).toBe(false);
+  expect((await state(page)).district).toBe('teck_lim');
+  expect(errors).toEqual([]);
+});

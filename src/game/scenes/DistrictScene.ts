@@ -32,6 +32,7 @@ export class DistrictScene extends Phaser.Scene {
   private prompt!: Phaser.GameObjects.Image;
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
   private pendingTalk: string | null = null;
+  private pendingMap = false;
   private bubbles: Bubble[] = [];
   private unsubscribe: (() => void) | null = null;
 
@@ -50,9 +51,14 @@ export class DistrictScene extends Phaser.Scene {
     this.views = new ResidentViews(this, this.session);
     this.sky = new Sky(this, lights);
 
-    const spawn = sim.world.spot(district, sim.world.district(district).meta.spawn);
-    this.player = new Player(spawn.x, spawn.y);
-    this.player.facing = 'up';
+    const meta = sim.world.district(district).meta;
+    const spawn = sim.world.spot(district, meta.spawn);
+    const at = this.session.player ?? { x: spawn.x, y: spawn.y, facing: 'up' as const };
+    this.player = new Player(at.x, at.y);
+    this.player.facing = at.facing;
+    this.bubbles = [];
+    this.pendingTalk = null;
+    this.pendingMap = false;
     this.avatar = new ActorSprite(this, PLAYER_ID);
     this.avatar.place(this.player.x, this.player.y);
 
@@ -77,6 +83,50 @@ export class DistrictScene extends Phaser.Scene {
     });
     this.events.once('shutdown', () => this.unsubscribe?.());
     this.scene.launch('UI');
+    this.welcome();
+  }
+
+  /** During the intro, the district's greeter speaks to the player on arrival. */
+  private welcome(): void {
+    const { flags, content, district } = this.session;
+    const meta = content.districts[district]!.meta;
+    const greeter = meta.greeter;
+    if (!greeter || flags.has('intro_done')) return;
+    // Arriving from the intro train ends the intro.
+    if (!meta.intro) flags.add('intro_done');
+    this.time.delayedCall(700, () => this.talkTo(greeter));
+  }
+
+  /** Close enough to the station entrance to board a train. */
+  atStation(): boolean {
+    const { sim, district } = this.session;
+    const s = sim.world.district(district).stationSpot;
+    return Math.hypot(this.player.x - s.x, this.player.y - s.y) <= 2.5;
+  }
+
+  openMap(): void {
+    if (this.ui.blocking) return;
+    this.pendingMap = false;
+    this.player.stop();
+    this.session.paused = true;
+    this.scene.launch('MrtMap', { canTravel: this.atStation() });
+    this.scene.bringToTop('MrtMap');
+  }
+
+  private tappedEntrance(wx: number, wy: number): boolean {
+    for (const layer of this.session.map.layers) {
+      if (layer.type !== 'objectgroup') continue;
+      for (const o of layer.objects)
+        if (
+          o.name === 'mrt_entrance' &&
+          wx >= o.x &&
+          wx < o.x + o.width &&
+          wy >= o.y &&
+          wy < o.y + o.height
+        )
+          return true;
+    }
+    return false;
   }
 
   /** The nearest resident the player could talk to right now. */
@@ -122,6 +172,13 @@ export class DistrictScene extends Phaser.Scene {
     });
     const { grid } = this.session;
     this.pendingTalk = null;
+    this.pendingMap = false;
+    if (!target && this.tappedEntrance(wx, wy)) {
+      const s = this.session.sim.world.district(this.session.district).stationSpot;
+      if (this.atStation()) this.openMap();
+      else if (this.player.walkTo(grid, s)) this.pendingMap = true;
+      return;
+    }
     if (target) {
       const p = this.views.position(target)!;
       if (Math.hypot(p.x - this.player.x, p.y - this.player.y) <= TALK_RANGE) {
@@ -187,7 +244,10 @@ export class DistrictScene extends Phaser.Scene {
     const down = (...names: string[]) => names.some((n) => this.keys[n]!.isDown);
     const dx = blocked ? 0 : +down('D', 'RIGHT') - +down('A', 'LEFT');
     const dy = blocked ? 0 : +down('S', 'DOWN') - +down('W', 'UP');
-    if (dx || dy) this.pendingTalk = null;
+    if (dx || dy) {
+      this.pendingTalk = null;
+      this.pendingMap = false;
+    }
     if (!blocked) this.player.update(this.session.grid, dt, dx, dy);
 
     this.avatar.place(this.player.x, this.player.y);
@@ -203,6 +263,12 @@ export class DistrictScene extends Phaser.Scene {
       if (p && Math.hypot(p.x - this.player.x, p.y - this.player.y) <= TALK_RANGE)
         this.talkTo(this.pendingTalk);
       else if (!p || this.player.path.length === 0) this.pendingTalk = null;
+    }
+
+    this.session.player = { x: this.player.x, y: this.player.y, facing: this.player.facing };
+    if (this.pendingMap && this.player.path.length === 0) {
+      this.pendingMap = false;
+      if (this.atStation()) this.openMap();
     }
 
     const near = blocked ? null : this.nearby();

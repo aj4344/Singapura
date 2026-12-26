@@ -1,33 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-
-async function start(page: Page): Promise<string[]> {
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(String(e)));
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  await page.goto('/?e2e&seed=42');
-  await page.waitForFunction(() => window.__chopeGame?.scene.isActive('Title'));
-  await page.keyboard.press('Enter');
-  await page.waitForFunction(() => window.__chopeGame?.scene.isActive('UI'));
-  return errors;
-}
-
-const scene = (page: Page) =>
-  page.evaluate(() => {
-    const g = window.__chopeGame!;
-    const ui = g.scene.getScene('UI') as unknown as {
-      talking: { resident: string; text: string; choices: string[] } | null;
-    };
-    const d = g.scene.getScene('District') as unknown as { player: { x: number; y: number } };
-    const s = window.__chope!.session!;
-    return {
-      talking: ui.talking,
-      player: { x: d.player.x, y: d.player.y },
-      cards: [...s.cards],
-      minute: s.sim.state.minute,
-      book: g.scene.isActive('Book'),
-      paused: s.paused,
-    };
-  });
+import { finishTalk, start, state as scene, tap as tapAt } from './helpers';
 
 /** Put a resident on screen and open their dialogue. */
 const talkTo = (page: Page, id: string) =>
@@ -44,14 +16,6 @@ const talkTo = (page: Page, id: string) =>
     d.player.y = r.y;
     d.talkTo(who);
   }, id);
-
-/** Press E until the dialogue ends, always taking the first choice. */
-async function finishTalk(page: Page): Promise<void> {
-  for (let i = 0; i < 60 && (await scene(page)).talking; i++) {
-    await page.keyboard.press('e');
-    await page.waitForTimeout(150);
-  }
-}
 
 test('walk with the keys and by tapping', async ({ page }) => {
   const errors = await start(page);
@@ -128,12 +92,7 @@ test('keys pressed in quick succession each count once', async ({ page }) => {
 
 test('everything works by tapping alone', async ({ page }) => {
   const errors = await start(page);
-  const box = (await page.locator('canvas').boundingBox())!;
-  /** Tap a point given in the game's 288×512 space. */
-  const tap = async (x: number, y: number) => {
-    await page.mouse.click(box.x + (x / 288) * box.width, box.y + (y / 512) * box.height);
-    await page.waitForTimeout(300);
-  };
+  const tap = (x: number, y: number) => tapAt(page, x, y);
 
   // Stand a few tiles below the kopi stall, then tap the hawker behind it.
   await page.evaluate(() => {

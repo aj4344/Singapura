@@ -14,6 +14,7 @@ import { GAME_H, GAME_W } from '../constants';
 import { runtime } from '../runtime';
 import { reduceMotion, textScale } from '../settings';
 import type { Session } from '../session';
+import type { DistrictScene } from './DistrictScene';
 
 const BOX_TOP = 292;
 const TEXT_TOP = BOX_TOP + 82;
@@ -41,6 +42,7 @@ export class UIScene extends Phaser.Scene {
   private weather!: Phaser.GameObjects.Image;
   private weatherLabel!: Phaser.GameObjects.BitmapText;
   private openedAt = 0;
+  private hintBox: Phaser.GameObjects.Container | null = null;
 
   constructor() {
     super('UI');
@@ -48,7 +50,9 @@ export class UIScene extends Phaser.Scene {
 
   /** True while the world should not take input. */
   get blocking(): boolean {
-    return !!this.talk || !!this.popup || this.scene.isActive('Book');
+    return (
+      !!this.talk || !!this.popup || this.scene.isActive('Book') || this.scene.isActive('MrtMap')
+    );
   }
 
   /** What the dialogue box is showing, for the e2e test. */
@@ -65,6 +69,10 @@ export class UIScene extends Phaser.Scene {
     this.session = runtime.session!;
     this.talk = null;
     this.popup = null;
+    this.box = null;
+    this.choiceLayer = null;
+    this.body = null;
+    this.hintBox = null;
 
     panel(this, 2, 2, GAME_W - 4, 34);
     hitArea(this, 0, 0, GAME_W, 38, () => {}); // taps on the bar are not walks
@@ -78,8 +86,14 @@ export class UIScene extends Phaser.Scene {
     this.icon(GAME_W - 26, GAME_H - 25, 'icon/ui_book').setScale(2);
     hitArea(this, GAME_W - 48, GAME_H - 46, 44, 42, () => this.openBook());
 
+    panel(this, GAME_W - 96, GAME_H - 46, 44, 42);
+    this.icon(GAME_W - 74, GAME_H - 25, 'icon/ui_map').setScale(2);
+    hitArea(this, GAME_W - 96, GAME_H - 46, 44, 42, () => this.district.openMap());
+
+    if (this.inIntro()) this.skipButton();
     this.banner();
-    this.hint();
+    // The arrival hall opens with a conversation, so its hint waits until that is over.
+    if (!this.inIntro()) this.hint(t(this.touch ? 'hint.touch' : 'hint.keys'));
 
     onKeyDown(this, (e) => this.key(e.code, e.repeat));
   }
@@ -114,8 +128,42 @@ export class UIScene extends Phaser.Scene {
     });
   }
 
-  private hint(): void {
-    const text = t(this.sys.game.device.input.touch ? 'hint.touch' : 'hint.keys');
+  private get district(): DistrictScene {
+    return this.scene.get('District') as DistrictScene;
+  }
+
+  private get touch(): boolean {
+    return this.sys.game.device.input.touch;
+  }
+
+  /** Still in the arrival hall on a new game. */
+  private inIntro(): boolean {
+    const meta = this.session.content.districts[this.session.district]!.meta;
+    return !!meta.intro && !this.session.flags.has('intro_done');
+  }
+
+  private skipButton(): void {
+    const w = 140;
+    const x = GAME_W - w - 4;
+    panel(this, x, 40, w, 30, 'night', 'kaya');
+    pixelText(this, x + w / 2, 55, t('button.skip'), {
+      scale: 2,
+      align: 'center',
+      origin: [0.5, 0.5],
+    });
+    hitArea(this, x, 40, w, 30, () => this.skipIntro());
+  }
+
+  private skipIntro(): void {
+    if (this.blocking) return;
+    const to = this.session.content.districts[this.session.district]!.meta.introTo!;
+    this.session.flags.add('intro_done');
+    this.scene.stop('District');
+    this.scene.start('Transit', { district: to });
+  }
+
+  private hint(text: string): void {
+    this.hintBox?.destroy();
     const rows = wrapText(text, GAME_W - 32, 2).length;
     const h = rows * lineHeight(2) + 16;
     const y = GAME_H - 54 - h;
@@ -123,6 +171,7 @@ export class UIScene extends Phaser.Scene {
       panel(this, 8, y, GAME_W - 16, h),
       pixelText(this, 18, y + 9, text, { scale: 2, maxWidth: GAME_W - 36 }),
     ]);
+    this.hintBox = box;
     this.time.delayedCall(8000, () => box.destroy());
   }
 
@@ -279,6 +328,11 @@ export class UIScene extends Phaser.Scene {
     this.box?.destroy();
     this.box = null;
     this.body = null;
+    if (this.inIntro()) {
+      const meta = this.session.content.districts[this.session.district]!.meta;
+      const to = this.session.content.districts[meta.introTo!]!.meta.name;
+      this.hint(`${t('intro.toTrain')} ${t('intro.pick', { station: to })}`);
+    }
   }
 
   private showCard(card: Card): void {
@@ -323,7 +377,7 @@ export class UIScene extends Phaser.Scene {
   }
 
   private key(code: string, repeat: boolean): void {
-    if (this.scene.isActive('Book')) return;
+    if (this.scene.isActive('Book') || this.scene.isActive('MrtMap')) return;
     const ok = code === 'KeyE' || code === 'Space' || code === 'Enter';
     if (this.popup) {
       if (!repeat && (ok || code === 'Escape')) this.closeCard();
@@ -331,8 +385,9 @@ export class UIScene extends Phaser.Scene {
     }
     if (!this.talk) {
       if (repeat) return;
-      if (ok) (this.scene.get('District') as unknown as { talkNearby(): void }).talkNearby();
+      if (ok) this.district.talkNearby();
       else if (code === 'KeyB') this.openBook();
+      else if (code === 'KeyM') this.district.openMap();
       return;
     }
     const n = this.choiceLayer ? this.talk.conversation.choices.length : 0;
