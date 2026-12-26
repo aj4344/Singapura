@@ -12,6 +12,7 @@ import {
   walkFrame,
 } from '../../src/art/sprites/characters';
 import { DECOR, TISSUE, TRAY } from '../../src/art/sprites/decor';
+import { LANDMARKS } from '../../src/art/sprites/landmarks';
 import { CARD_ICONS, UI_ICONS } from '../../src/art/sprites/icons';
 import { portrait } from '../../src/art/sprites/portraits';
 import { UI_PIECES } from '../../src/art/sprites/ui';
@@ -105,5 +106,19 @@ describe('pixel font', () => {
     const lines = wrapText('Chope means to reserve a seat with a packet of tissues lah.', 120, 2);
     expect(lines.length).toBeGreaterThan(1);
     for (const l of lines) expect(measureLine(l, 2)).toBeLessThanOrEqual(120);
+  });
+});
+
+describe('night lights on landmarks', () => {
+  it('light the statue from below without covering its face', () => {
+    const lights = LANDMARKS.merlion_statue!.lights!();
+    const lit = (x0: number, y0: number, x1: number, y1: number) => {
+      let n = 0;
+      for (let y = y0; y <= y1; y++)
+        for (let x = x0; x <= x1; x++) if (lights.get(x, y) !== '.') n++;
+      return n;
+    };
+    expect(lit(12, 8, 26, 23)).toBe(0); // the face
+    expect(lit(10, 46, 36, 55)).toBeGreaterThan(0); // the plinth
   });
 });

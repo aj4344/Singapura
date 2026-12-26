@@ -117,7 +117,7 @@ const merlionStatue = piece(
     g.set(3, 53, 'b').set(1, 50, 'b').set(5, 55, 'b');
   },
   (g) => {
-    g.dither(14, 8, 12, 14, 'f', '.');
+    g.dither(12, 52, 22, 3, 'f', '.'); // floodlit from below, leaving the face clear
     g.line(4, 30, 2, 52, 'c');
   },
 );
