@@ -94,6 +94,10 @@ export class TransitScene extends Phaser.Scene {
     });
     this.show(0);
 
+    runtime.sound.play('chime');
+    runtime.sound.loop('hum', 1);
+    this.events.once('shutdown', () => runtime.sound.loop('hum', 0));
+
     void session.travelTo(data.district).then(() => {
       this.arrived = true;
     });
@@ -118,7 +122,7 @@ export class TransitScene extends Phaser.Scene {
       }
     if (this.arrived && this.elapsed >= this.duration) {
       runtime.session!.paused = false;
-      this.scene.start('District');
+      this.scene.start('District', { arrived: true });
     }
   }
 }

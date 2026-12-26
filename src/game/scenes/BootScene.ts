@@ -3,6 +3,7 @@ import { buildTextures } from '../../art/textures';
 import { loadStrings } from '../../i18n';
 import { pixelText } from '../../ui/text';
 import { loadContent } from '../content';
+import { restoreSettings } from '../persist';
 import { FLAGS } from '../flags';
 import { runtime } from '../runtime';
 
@@ -26,6 +27,7 @@ export class BootScene extends Phaser.Scene {
     }
     loadStrings(bundle.strings);
     runtime.content = bundle;
+    restoreSettings();
     this.scene.start(FLAGS.art ? 'ArtGallery' : 'Title');
   }
 }

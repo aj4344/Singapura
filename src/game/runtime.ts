@@ -1,13 +1,17 @@
-// The game's non-Phaser state holder: content and the current session.
+// The things scenes share: loaded content, the running session and the services around them.
 import type { ContentBundle } from '../shared/types';
+import { chatProvider, type ChatProvider } from '../dialogue/chat';
+import { sound } from './audio';
 import type { Session } from './session';
 
-export interface Runtime {
+export const runtime: {
   content: ContentBundle | null;
   session: Session | null;
-}
-
-export const runtime: Runtime = {
+  chat: ChatProvider;
+  sound: typeof sound;
+} = {
   content: null,
   session: null,
+  chat: chatProvider(import.meta.env.VITE_CHAT_ENDPOINT as string | undefined),
+  sound,
 };

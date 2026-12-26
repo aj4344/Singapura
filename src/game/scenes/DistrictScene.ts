@@ -6,6 +6,8 @@ import { frameOf, PLAYER_ID } from '../../art/textures';
 import { pixelText } from '../../ui/text';
 import { GAME_W, TILE } from '../constants';
 import { approachTile, Player } from '../player';
+import { saveNow } from '../persist';
+import { Effects } from '../render/effects';
 import { ActorSprite, feet, ResidentViews } from '../render/residents';
 import { Sky } from '../render/sky';
 import { DEPTH, drawMap } from '../render/world';
@@ -16,6 +18,8 @@ import type { UIScene } from './UIScene';
 /** How close (in tiles) the player must be to talk: enough to reach over a stall counter. */
 export const TALK_RANGE = 2.2;
 const BUBBLE_MS = 2200;
+const STEP_EVERY_S = 0.28;
+const SAVE_EVERY_S = 10;
 
 interface Bubble {
   who: string;
@@ -34,6 +38,9 @@ export class DistrictScene extends Phaser.Scene {
   private pendingTalk: string | null = null;
   private pendingMap = false;
   private bubbles: Bubble[] = [];
+  private effects!: Effects;
+  private sinceStep = 0;
+  private sinceSave = 0;
   private unsubscribe: (() => void) | null = null;
 
   constructor() {
@@ -44,7 +51,7 @@ export class DistrictScene extends Phaser.Scene {
     return this.scene.get('UI') as UIScene;
   }
 
-  create(): void {
+  create(data: { arrived?: boolean } = {}): void {
     this.session = runtime.session!;
     const { map, sim, district } = this.session;
     const lights = drawMap(this, map);
@@ -53,7 +60,10 @@ export class DistrictScene extends Phaser.Scene {
 
     const meta = sim.world.district(district).meta;
     const spawn = sim.world.spot(district, meta.spawn);
-    const at = this.session.player ?? { x: spawn.x, y: spawn.y, facing: 'up' as const };
+    let at = this.session.player ?? { x: spawn.x, y: spawn.y, facing: 'up' as const };
+    // A saved position can be inside something if the map has changed since.
+    if (!this.session.grid.walkable(Math.round(at.x), Math.round(at.y)))
+      at = { x: spawn.x, y: spawn.y, facing: 'up' };
     this.player = new Player(at.x, at.y);
     this.player.facing = at.facing;
     this.bubbles = [];
@@ -82,8 +92,17 @@ export class DistrictScene extends Phaser.Scene {
       if (e.type === 'chatter' && e.district === district) this.chat(e.a, e.lineA, e.b, e.lineB);
     });
     this.events.once('shutdown', () => this.unsubscribe?.());
+    this.sinceStep = 0;
+    this.sinceSave = 0;
+    this.effects = new Effects(
+      this,
+      !!this.session.content.districts[district]!.meta.features.parallaxSky,
+    );
     this.scene.launch('UI');
+    if (data.arrived) runtime.sound.play('chime');
+    this.events.once('shutdown', () => runtime.sound.loop('rain', 0));
     this.welcome();
+    saveNow();
   }
 
   /** During the intro, the district's greeter speaks to the player on arrival. */
@@ -193,6 +212,16 @@ export class DistrictScene extends Phaser.Scene {
     if (tile) this.player.walkTo(grid, tile);
   }
 
+  private footsteps(dt: number, walking: boolean): void {
+    if (!walking) return;
+    this.sinceStep += dt;
+    if (this.sinceStep < STEP_EVERY_S) return;
+    this.sinceStep = 0;
+    runtime.sound.play('step');
+    const p = feet(this.player.x, this.player.y);
+    this.effects.dust(p.x, p.y);
+  }
+
   private chat(a: string, lineA: number, b: string, lineB: number): void {
     this.bubble(a, lineA);
     this.time.delayedCall(BUBBLE_MS * 0.6, () => this.bubble(b, lineB));
@@ -266,6 +295,12 @@ export class DistrictScene extends Phaser.Scene {
     }
 
     this.session.player = { x: this.player.x, y: this.player.y, facing: this.player.facing };
+    this.footsteps(dt, this.player.moving && !blocked);
+    this.sinceSave += dt;
+    if (this.sinceSave >= SAVE_EVERY_S && !blocked) {
+      this.sinceSave = 0;
+      saveNow();
+    }
     if (this.pendingMap && this.player.path.length === 0) {
       this.pendingMap = false;
       if (this.atStation()) this.openMap();
@@ -273,6 +308,10 @@ export class DistrictScene extends Phaser.Scene {
 
     const near = blocked ? null : this.nearby();
     this.prompt.setVisible(!!near);
+    if (this.scene.isActive('UI')) {
+      if (near) this.ui.tip('talk');
+      else if (!blocked && this.atStation() && this.session.cards.size) this.ui.tip('map');
+    }
     if (near) {
       const s = this.views.sprite(near);
       this.prompt.setPosition(s.x, s.y - 30 + Math.round(Math.sin(this.time.now / 200)));
@@ -280,6 +319,9 @@ export class DistrictScene extends Phaser.Scene {
     this.updateBubbles();
     const { minute, rain } = this.session.sim.state;
     const indoor = this.session.content.districts[this.session.district]!.meta.features.indoor;
-    this.sky.update(minute, indoor ? 0 : rain, dt);
+    const outside = indoor ? 0 : rain;
+    if (this.sky.update(minute, outside, dt)) runtime.sound.play('thunder');
+    runtime.sound.loop('rain', this.session.paused ? 0 : outside);
+    this.effects.update(dt);
   }
 }

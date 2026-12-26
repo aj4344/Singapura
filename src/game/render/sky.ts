@@ -54,7 +54,8 @@ export class Sky {
     this.splashes.setScrollFactor(0).setDepth(DEPTH.rain);
   }
 
-  update(minute: number, rain: number, dt: number): void {
+  /** Returns true on a frame where lightning strikes. */
+  update(minute: number, rain: number, dt: number): boolean {
     this.tint.setFillStyle(dayTint(minute, rain));
     const glow = lightLevel(minute, rain);
     for (const l of this.lights) l.setAlpha(glow).setVisible(glow > 0);
@@ -69,12 +70,15 @@ export class Sky {
         this.splashes.stop();
       }
     }
-    if (rain < 0.7 || reduceMotion()) return;
+    if (rain < 0.7) return false;
     this.nextFlash -= dt;
-    if (this.nextFlash <= 0) {
-      this.nextFlash = 5 + Math.random() * 7;
+    if (this.nextFlash > 0) return false;
+    this.nextFlash = 5 + Math.random() * 7;
+    // Thunder is still heard with reduced motion; only the flash is left out.
+    if (!reduceMotion()) {
       this.flash.setAlpha(0.6);
       this.scene.tweens.add({ targets: this.flash, alpha: 0, duration: 260 });
     }
+    return true;
   }
 }

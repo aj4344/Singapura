@@ -9,10 +9,16 @@ import { DistrictScene } from './scenes/DistrictScene';
 import { UIScene } from './scenes/UIScene';
 import { MrtMapScene } from './scenes/MrtMapScene';
 import { TransitScene } from './scenes/TransitScene';
+import { PauseScene } from './scenes/PauseScene';
+import { DebugScene } from './scenes/DebugScene';
+import { installAudioUnlock } from './audio';
+import { installAutosave } from './persist';
 import { FLAGS } from './flags';
 import { runtime } from './runtime';
 
 applyLetterbox();
+installAudioUnlock();
+installAutosave();
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -35,6 +41,8 @@ const game = new Phaser.Game({
     UIScene,
     CultureBookScene,
     MrtMapScene,
+    PauseScene,
+    DebugScene,
     ArtGalleryScene,
   ],
 });

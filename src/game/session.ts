@@ -115,6 +115,19 @@ export class Session {
     }
   }
 
+  /** Everything a save needs from this session. */
+  snapshot() {
+    return {
+      seed: this.seed,
+      tick: this.sim.state.tick,
+      district: this.district,
+      player: this.player,
+      cards: [...this.cards],
+      met: [...this.met],
+      flags: [...this.flags],
+    };
+  }
+
   /** How far we are between the previous sim step and the next one, 0..1. */
   get alpha(): number {
     return this.accumulator / STEP;
