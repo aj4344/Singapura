@@ -6,6 +6,9 @@
     "new": "New game",
     "confirm": "Again to erase save"
   },
+  "rotate": {
+    "hint": "Turn your phone upright for a bigger view."
+  },
   "gallery": {
     "title": "Art gallery (debug)",
     "palette": "Palette",
@@ -97,6 +100,7 @@
     "sleep": "Sleep to 6:30",
     "sound": "Sound: {value}",
     "volume": "Volume {value}%",
+    "music": "Music: {value}",
     "text": "Text: {value}",
     "motion": "Less motion: {value}",
     "controls": "Controls",

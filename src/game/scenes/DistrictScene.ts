@@ -4,6 +4,7 @@ import Phaser from 'phaser';
 import { col } from '../../art/palette';
 import { frameOf, PLAYER_ID } from '../../art/textures';
 import { teachable } from '../../dialogue/runner';
+import { timeOfDay } from '../../sim/clock';
 import { pixelText } from '../../ui/text';
 import { GAME_W, TILE } from '../constants';
 import { approachTile, Player } from '../player';
@@ -388,6 +389,7 @@ export class DistrictScene extends Phaser.Scene {
     const outside = indoor ? 0 : rain;
     if (this.sky.update(minute, outside, dt)) runtime.sound.play('thunder');
     runtime.sound.loop('rain', this.session.paused ? 0 : outside);
+    runtime.sound.music(timeOfDay(minute));
     this.effects.update(dt);
   }
 }

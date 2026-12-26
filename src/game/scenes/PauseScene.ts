@@ -11,9 +11,19 @@ import { eraseSave, saveNow } from '../persist';
 import { runtime } from '../runtime';
 import { settings, textScale, updateSettings } from '../settings';
 
-type RowId = 'resume' | 'sleep' | 'sound' | 'volume' | 'text' | 'motion' | 'controls' | 'reset';
-const ROWS: RowId[] = ['resume', 'sleep', 'sound', 'volume', 'text', 'motion', 'controls', 'reset'];
-const ROW_H = 46;
+const ROWS = [
+  'resume',
+  'sleep',
+  'sound',
+  'volume',
+  'music',
+  'text',
+  'motion',
+  'controls',
+  'reset',
+] as const;
+type RowId = (typeof ROWS)[number];
+const ROW_H = 40;
 const TOP = 96;
 
 export class PauseScene extends Phaser.Scene {
@@ -48,6 +58,7 @@ export class PauseScene extends Phaser.Scene {
     const onOff = (v: boolean) => t(v ? 'pause.on' : 'pause.off');
     if (row === 'sound') return t('pause.sound', { value: onOff(s.sound) });
     if (row === 'volume') return t('pause.volume', { value: Math.round(s.volume * 100) });
+    if (row === 'music') return t('pause.music', { value: onOff(s.music) });
     if (row === 'text') return t('pause.text', { value: t(`pause.${s.textSize}`) });
     if (row === 'motion') return t('pause.motion', { value: onOff(s.reduceMotion) });
     if (row === 'reset') return t(this.confirming ? 'pause.confirm' : 'pause.reset');
@@ -73,7 +84,7 @@ export class PauseScene extends Phaser.Scene {
       const y = TOP + i * ROW_H;
       const on = i === this.selected;
       panel(this, 14, y, GAME_W - 28, ROW_H - 6, 'night', on ? 'kaya' : 'teal');
-      this.text(GAME_W / 2, y + 20, this.value(row), on ? 'kaya' : 'bone');
+      this.text(GAME_W / 2, y + 19, this.value(row), on ? 'kaya' : 'bone');
       hitArea(this, 14, y, GAME_W - 28, ROW_H - 6, () => {
         this.selected = i;
         this.run(row, 1);
@@ -83,7 +94,7 @@ export class PauseScene extends Phaser.Scene {
         [20, -1, '-'],
         [GAME_W - 52, 1, '+'],
       ] as const) {
-        this.text(x + 16, y + 20, mark, 'kaya');
+        this.text(x + 16, y + 19, mark, 'kaya');
         hitArea(this, x, y, 32, ROW_H - 6, () => this.volume(sign));
       }
     });
@@ -123,6 +134,7 @@ export class PauseScene extends Phaser.Scene {
     if (row === 'sleep') return this.sleep();
     if (row === 'sound') return this.change({ sound: !s.sound });
     if (row === 'volume') return this.volume(direction);
+    if (row === 'music') return this.change({ music: !s.music });
     if (row === 'text')
       return this.change({ textSize: s.textSize === 'normal' ? 'large' : 'normal' });
     if (row === 'motion') return this.change({ reduceMotion: !s.reduceMotion });

@@ -1,6 +1,8 @@
 // Player settings. Persisted inside the save (src/save/save.ts).
 export interface Settings {
   sound: boolean;
+  /** The background tune; `sound` still mutes everything. */
+  music: boolean;
   volume: number;
   textSize: 'normal' | 'large';
   reduceMotion: boolean;
@@ -13,6 +15,7 @@ const prefersReducedMotion =
 
 export const DEFAULT_SETTINGS: Settings = {
   sound: true,
+  music: true,
   volume: 0.7,
   textSize: 'normal',
   reduceMotion: prefersReducedMotion,

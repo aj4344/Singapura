@@ -29,8 +29,8 @@ test('large text enlarges the top bar and the menu, and can go back', async ({ p
     await expect
       .poll(() => page.evaluate(() => window.__chopeGame!.scene.isActive('Pause')))
       .toBe(true);
-    // Resume, Sound, Volume, Text.
-    for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+    // Resume, Sound, Volume, Music, Text.
+    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.waitForTimeout(200);
     const rows = await fonts(page, 'Pause', '^(Resume|Controls)$');

@@ -1,10 +1,11 @@
 import Phaser from 'phaser';
 import { buildTextures } from '../../art/textures';
-import { loadStrings } from '../../i18n';
+import { loadStrings, t } from '../../i18n';
 import { pixelText } from '../../ui/text';
 import { loadContent } from '../content';
 import { restoreSettings } from '../persist';
 import { FLAGS } from '../flags';
+import { installRotateHint } from '../rotate-hint';
 import { runtime } from '../runtime';
 
 export class BootScene extends Phaser.Scene {
@@ -28,6 +29,7 @@ export class BootScene extends Phaser.Scene {
     loadStrings(bundle.strings);
     runtime.content = bundle;
     restoreSettings();
+    installRotateHint(t('rotate.hint'));
     this.scene.start(FLAGS.art ? 'ArtGallery' : 'Title');
   }
 }

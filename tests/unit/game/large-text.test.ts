@@ -20,6 +20,7 @@ describe('large text fits', () => {
       t('pause.reset'),
       t('pause.confirm'),
       ...onOff.map((value) => t('pause.sound', { value })),
+      ...onOff.map((value) => t('pause.music', { value })),
       ...onOff.map((value) => t('pause.motion', { value })),
       ...['pause.normal', 'pause.large'].map((k) => t('pause.text', { value: t(k) })),
     ];
