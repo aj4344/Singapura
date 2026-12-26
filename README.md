@@ -65,6 +65,7 @@ Extra address options: `?debug=1` (developer panel), `?debug=art` (art gallery),
 | `npm run e2e -- --trace off` | Browser tests (needs a Playwright Chromium: `npx playwright install chromium`) |
 | `npm run screenshots` | Retake the pictures in `docs/screenshots/` |
 | `npm run sim:headless -- --seed 42 --days 2` | Run the city with no graphics, log to `out/` |
+| `npm run sim:research -- --seeds 20 --days 7` | Many headless runs, one CSV row each |
 | `npm run maps` | Generate district maps from `tools/maps/` |
 | `npm run content:review` | Refresh the lines listed in `docs/CONTENT_REVIEW.md` |
 

@@ -22,7 +22,8 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "screenshots": "playwright test -c playwright.screenshots.config.ts",
-    "sim:headless": "tsx tools/sim-headless.ts"
+    "sim:headless": "tsx tools/sim-headless.ts",
+    "sim:research": "tsx tools/sim-research.ts"
   },
   "dependencies": {
     "phaser": "^4.2.1",

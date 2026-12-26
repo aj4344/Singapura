@@ -37,3 +37,21 @@ A yes or no, and where the answer came from (`default` today, `model` later).
 2. Change the body of `decide()` in `src/sim/psychology.ts` to read those traits.
 3. Use only the random source passed in, or runs stop being repeatable.
 4. To see every decision: `npm run sim:headless -- --seed 42 --days 2 --decisions`.
+
+## Comparing many runs
+
+`npm run sim:research -- --seeds 20 --days 7` runs the city once per seed and writes
+`out/research.csv`, which opens in any spreadsheet. Each row is one run.
+
+- The totals: meals, choped seats respected or ignored, trays returned, rain shelters, MRT trips,
+  small talk and so on.
+- For each of the five choices, `asked_<choice>` is how often a resident faced it and
+  `yes_<choice>` how often they said yes.
+
+To compare a model with today's behaviour, run the same seeds before and after changing
+`decide()` and compare the two files.
+
+Today's placeholder always follows the schedule, so different seeds differ very little: meals and
+chopes come out the same, and mostly the small talk changes. Differences between residents will
+only appear once a model reads their traits.
+
