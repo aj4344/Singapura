@@ -12,6 +12,7 @@ import { hitArea, panel } from '../../ui/widgets';
 import { onKeyDown } from '../../ui/keys';
 import { lineHeight, pixelText, setPixelText, textWidth } from '../../ui/text';
 import { paginate } from '../book';
+import { canSleep } from '../night';
 import { GAME_H, GAME_W } from '../constants';
 import { FLAGS } from '../flags';
 import { saveNow } from '../persist';
@@ -114,10 +115,10 @@ export class UIScene extends Phaser.Scene {
       this.scene.launch('Debug');
       this.scene.bringToTop('Debug');
     }
-    if (this.inIntro()) this.skipButton();
+    if (this.session.inIntro) this.skipButton();
     this.banner();
     // The arrival hall opens with a conversation, so its hint waits until that is over.
-    if (!this.inIntro() && !this.session.flags.has('hint_controls')) {
+    if (!this.session.inIntro && !this.session.flags.has('hint_controls')) {
       this.session.flags.add('hint_controls');
       this.hint(t(this.touch ? 'hint.touch' : 'hint.keys'));
     }
@@ -163,12 +164,6 @@ export class UIScene extends Phaser.Scene {
     return this.sys.game.device.input.touch;
   }
 
-  /** Still in the arrival hall on a new game. */
-  private inIntro(): boolean {
-    const meta = this.session.content.districts[this.session.district]!.meta;
-    return !!meta.intro && !this.session.flags.has('intro_done');
-  }
-
   private skipButton(): void {
     const w = 140;
     const x = GAME_W - w - 4;
@@ -190,7 +185,7 @@ export class UIScene extends Phaser.Scene {
   }
 
   /** A short explanation, shown the first time it becomes useful. */
-  tip(kind: 'talk' | 'book' | 'map'): void {
+  tip(kind: 'talk' | 'book' | 'map' | 'sleep'): void {
     const flag = `hint_${kind}`;
     if (this.session.flags.has(flag) || this.hintBox?.active || this.blocking) return;
     this.session.flags.add(flag);
@@ -461,7 +456,7 @@ export class UIScene extends Phaser.Scene {
     this.box?.destroy();
     this.box = null;
     this.body = null;
-    if (this.inIntro()) {
+    if (this.session.inIntro) {
       const meta = this.session.content.districts[this.session.district]!.meta;
       const to = this.session.content.districts[meta.introTo!]!.meta.name;
       this.hint(`${t('intro.toTrain')} ${t('intro.pick', { station: to })}`);
@@ -574,6 +569,7 @@ export class UIScene extends Phaser.Scene {
     const { day, minute, weather } = sim.state;
     // Also covers cards that arrive without a popup to close (a loaded save, the debug panel).
     if (!this.blocking) this.checkClosing();
+    if (!this.session.inIntro && canSleep(minute)) this.tip('sleep');
     setPixelText(
       this.clock,
       t('hud.time', { day: t(`day.${dayName(day)}`), time: formatTime(minute) }),

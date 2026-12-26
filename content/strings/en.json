@@ -42,7 +42,9 @@
     "book_keys": "Press B to read your Culture Book.",
     "book_touch": "Tap the red book to read your cards.",
     "map_keys": "Press M for the MRT map.",
-    "map_touch": "Tap the map button to take the train."
+    "map_touch": "Tap the map button to take the train.",
+    "sleep_keys": "It's late. Press P if you want to sleep until morning.",
+    "sleep_touch": "It's late. Tap pause if you want to sleep until morning."
   },
   "card": {
     "new": "New card!",
@@ -92,6 +94,7 @@
   "pause": {
     "title": "Paused",
     "resume": "Resume",
+    "sleep": "Sleep to 6:30",
     "sound": "Sound: {value}",
     "volume": "Volume {value}%",
     "text": "Text: {value}",

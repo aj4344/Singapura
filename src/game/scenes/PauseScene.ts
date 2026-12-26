@@ -6,12 +6,13 @@ import { onKeyDown } from '../../ui/keys';
 import { pixelText } from '../../ui/text';
 import { hitArea, panel } from '../../ui/widgets';
 import { GAME_H, GAME_W } from '../constants';
+import { canSleep } from '../night';
 import { eraseSave, saveNow } from '../persist';
 import { runtime } from '../runtime';
 import { settings, updateSettings } from '../settings';
 
-type RowId = 'resume' | 'sound' | 'volume' | 'text' | 'motion' | 'controls' | 'reset';
-const ROWS: RowId[] = ['resume', 'sound', 'volume', 'text', 'motion', 'controls', 'reset'];
+type RowId = 'resume' | 'sleep' | 'sound' | 'volume' | 'text' | 'motion' | 'controls' | 'reset';
+const ROWS: RowId[] = ['resume', 'sleep', 'sound', 'volume', 'text', 'motion', 'controls', 'reset'];
 const ROW_H = 46;
 const TOP = 96;
 
@@ -31,6 +32,13 @@ export class PauseScene extends Phaser.Scene {
     saveNow();
     this.draw();
     onKeyDown(this, (e) => this.key(e.code, e.repeat));
+  }
+
+  /** Sleeping is only offered at night, and never during the introduction. */
+  private get rows(): RowId[] {
+    const session = runtime.session!;
+    const night = canSleep(session.sim.state.minute) && !session.inIntro;
+    return ROWS.filter((row) => row !== 'sleep' || night);
   }
 
   private value(row: RowId): string {
@@ -60,7 +68,7 @@ export class PauseScene extends Phaser.Scene {
     panel(this, 2, 40, GAME_W - 4, GAME_H - 80, 'night', 'kaya');
     this.text(GAME_W / 2, 68, t('pause.title'), 'kaya');
     if (this.help) return this.drawHelp();
-    ROWS.forEach((row, i) => {
+    this.rows.forEach((row, i) => {
       const y = TOP + i * ROW_H;
       const on = i === this.selected;
       panel(this, 14, y, GAME_W - 28, ROW_H - 6, 'night', on ? 'kaya' : 'teal');
@@ -111,6 +119,7 @@ export class PauseScene extends Phaser.Scene {
     const s = settings();
     if (row !== 'reset') this.confirming = false;
     if (row === 'resume') return this.close();
+    if (row === 'sleep') return this.sleep();
     if (row === 'sound') return this.change({ sound: !s.sound });
     if (row === 'volume') return this.volume(direction);
     if (row === 'text')
@@ -122,10 +131,22 @@ export class PauseScene extends Phaser.Scene {
       return this.draw();
     }
     eraseSave();
+    this.leaveWorld('Title');
+  }
+
+  private sleep(): void {
+    const session = runtime.session!;
+    session.sleep();
+    session.paused = false;
+    this.leaveWorld('District');
+  }
+
+  /** Tear the world down and start again at the title or in the street. */
+  private leaveWorld(to: 'Title' | 'District'): void {
     this.scene.stop('Debug');
     this.scene.stop('UI');
     this.scene.stop('District');
-    this.scene.start('Title');
+    this.scene.start(to);
   }
 
   private close(): void {
@@ -141,12 +162,13 @@ export class PauseScene extends Phaser.Scene {
       if (ok) this.showHelp(false);
       return;
     }
-    const n = ROWS.length;
-    if (ok) return this.run(ROWS[this.selected]!, 1);
+    const rows = this.rows;
+    const n = rows.length;
+    if (ok) return this.run(rows[this.selected]!, 1);
     if (code === 'ArrowDown' || code === 'KeyS') this.selected = (this.selected + 1) % n;
     else if (code === 'ArrowUp' || code === 'KeyW') this.selected = (this.selected + n - 1) % n;
-    else if (code === 'ArrowLeft' || code === 'KeyA') return this.run(ROWS[this.selected]!, -1);
-    else if (code === 'ArrowRight' || code === 'KeyD') return this.run(ROWS[this.selected]!, 1);
+    else if (code === 'ArrowLeft' || code === 'KeyA') return this.run(rows[this.selected]!, -1);
+    else if (code === 'ArrowRight' || code === 'KeyD') return this.run(rows[this.selected]!, 1);
     else return;
     this.confirming = false;
     this.draw();
