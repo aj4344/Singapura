@@ -25,7 +25,7 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
   57 unit tests (tests/unit/sim uses a hand-built fixture world: tests/unit/fixtures/sim-fixture.ts).
 - M2 to M6 merged to `main` in [pull request #3](https://github.com/aj4344/Singapura/pull/3).
 - Content: 7 districts with maps, 30 residents, 30 dialogues, 25 cards, 3 MRT lines.
-- `npm run e2e` plays through the built game; it is not in CI.
+- `npm run e2e` plays through the built game; CI runs it too.
 - Known issues and what was cut: "Phase 1 summary" at the end of `docs/DECISIONS.md`.
 - Deploy fails until the owner sets Settings → Pages → Source: GitHub Actions.
 - Next step: owner plays it (ideally on a phone), content gets a Singaporean review, decide the
