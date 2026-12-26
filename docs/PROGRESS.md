@@ -19,16 +19,20 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - Repo: https://github.com/aj4344/Singapura (public as of 2026-12-26)
 - M0 done: scaffold, lint bans, zod schemas + cross-reference validator, i18n, palette, pixel font,
   grid DSL, procedural characters/portraits/icons/tiles/decor, texture pipeline, art gallery (`?debug=art`).
-- Content so far: MRT network, 7 district skeletons (no maps yet), strings. No residents/cards yet.
+- Content so far: MRT network, 7 districts (only Teck Lim has a map), 15 residents, 15 dialogues, 8 cards, strings.
 - Dev tools: `npx tsx tools/shot.ts <url> <out.png> [--clip x,y,w,h] [--eval js]` for crisp screenshots.
 - M1 done: deterministic sim in src/sim (clock, rng, weather, schedules, LOD movement + A*, MRT routing,
   hawker machine with chope/queues/trays, rain shelter, chatter, decide() hook), `npm run sim:headless`.
   57 unit tests (tests/unit/sim uses a hand-built fixture world: tests/unit/fixtures/sim-fixture.ts).
+- M2 built on branch `aj4344-claude/keen-ritchie-o8s2f9`, **not merged yet**: Teck Lim map, walking
+  by keys or tap, residents from the sim, day/night, rain, hawker scene, dialogue, 8 cards, Culture
+  Book, HUD. `npm run e2e` plays through it; it is not in CI.
+- Not done: saving, audio, settings, MRT travel, airport intro, `?debug=1` panel. Not tested on a
+  real phone.
 - Docs that exist early (M6 items, to be kept current): README, ARCHITECTURE, CONTENT_REVIEW,
-  PSYCHOLOGY_PLACEHOLDER. `npm run e2e` runs a two-test browser smoke test; it is not in CI.
-- Not playable yet: no maps, residents, dialogue or cards; no `?debug=1` panel.
+  PSYCHOLOGY_PLACEHOLDER.
 - Deploy fails until the owner sets Settings → Pages → Source: GitHub Actions.
-- Next step: M2 (Teck Lim golden district) on branch `m2-teck-lim`.
+- Next step: owner plays Teck Lim and the content gets a Singaporean review; then M3 (MRT and Airport).
 
 ## Session log
 
@@ -36,3 +40,4 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - 2026-10-05: M0 foundations merged.
 - 2026-10-05: M1 simulation core merged.
 - 2026-12-26: fixed broken `maps` and `e2e` scripts, added missing docs, patched dependencies.
+- 2026-12-26: M2 (Teck Lim) built.

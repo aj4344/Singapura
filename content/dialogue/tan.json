@@ -10,9 +10,7 @@
     {
       "node": "rainy",
       "if": {
-        "weather": [
-          "rain"
-        ]
+        "weather": ["rain"]
       }
     },
     {
@@ -21,9 +19,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Wait, wait. I am thinking. ...Okay. Who are you ah?"
-      ],
+      "lines": ["Wait, wait. I am thinking. ...Okay. Who are you ah?"],
       "choices": [
         {
           "text": "What is a void deck?",
@@ -47,9 +43,7 @@
       "unlock": "void_deck"
     },
     "small": {
-      "lines": [
-        "Me, of course. He only thinks he is winning, meh."
-      ],
+      "lines": ["Me, of course. He only thinks he is winning, meh."],
       "choices": [
         {
           "text": "What is a void deck?",
@@ -66,9 +60,7 @@
         {
           "text": "Early bird! Sit, watch how to play.",
           "if": {
-            "time": [
-              "morning"
-            ]
+            "time": ["morning"]
           }
         },
         "You again. Come to lose at chess?"
@@ -89,14 +81,10 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     },
     "rainy": {
-      "lines": [
-        "Good thing we are under cover, hor. Rain cannot disturb chess."
-      ],
+      "lines": ["Good thing we are under cover, hor. Rain cannot disturb chess."],
       "choices": [
         {
           "text": "What is a void deck?",
@@ -113,9 +101,5 @@
       ]
     }
   },
-  "chatter": [
-    "Your move lah.",
-    "Check!",
-    "Aiyah, I did not see that."
-  ]
+  "chatter": ["Your move lah.", "Check!", "Aiyah, I did not see that."]
 }

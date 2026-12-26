@@ -10,9 +10,7 @@
     {
       "node": "late",
       "if": {
-        "time": [
-          "night"
-        ]
+        "time": ["night"]
       }
     },
     {
@@ -21,9 +19,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Hello. I do not think we have met. I live in the block behind."
-      ],
+      "lines": ["Hello. I do not think we have met. I live in the block behind."],
       "choices": [
         {
           "text": "What is it like living here?",
@@ -47,9 +43,7 @@
       "unlock": "hdb_living"
     },
     "small": {
-      "lines": [
-        "Twelve hours some days. Breakfast here keeps me standing."
-      ],
+      "lines": ["Twelve hours some days. Breakfast here keeps me standing."],
       "choices": [
         {
           "text": "What is it like living here?",
@@ -62,9 +56,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Good to see you. Settling in all right?"
-      ],
+      "lines": ["Good to see you. Settling in all right?"],
       "choices": [
         {
           "text": "What is it like living here?",
@@ -81,14 +73,10 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     },
     "late": {
-      "lines": [
-        "I am nearly asleep on my feet. Ask me anything quickly."
-      ],
+      "lines": ["I am nearly asleep on my feet. Ask me anything quickly."],
       "choices": [
         {
           "text": "What is it like living here?",
@@ -105,9 +93,5 @@
       ]
     }
   },
-  "chatter": [
-    "Early shift tomorrow.",
-    "My son wants a bicycle.",
-    "Lift was slow today."
-  ]
+  "chatter": ["Early shift tomorrow.", "My son wants a bicycle.", "Lift was slow today."]
 }

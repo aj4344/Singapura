@@ -50,3 +50,13 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - `spots.json` is the sim's source of truth for spots; the map's `spots` object layer mirrors it for Tiled, and validate checks they match.
 - Map layers: `ground`, `overhead` (roofs/canopies drawn above characters), `collision` tile layers; `objects` (decor), `spots`, `lights` object groups. `overhead` and `lights` are extra layers beyond the PRD's four.
 - The Merlion card icon is a water-spout motif, not the Merlion figure, to stay well clear of logo/icon use.
+
+## M2 Teck Lim
+- Night and dusk are a colour multiplied over the world, not a translucent layer: the layer turned the cream floors grey.
+- The player lives in `src/game`, not the sim: nothing in the city reacts to them yet except `talkStart`/`talkEnd`.
+- Talk range is 2.2 tiles so hawkers can be reached across their counters.
+- Lunch meals of residents who are in Teck Lim at midday are bunched around 12:15, so the tables fill.
+- The three commuter destinations got one door spot each; their maps are M4.
+- `ChatProvider` (scripted or AI replies) is left to M5; dialogue runs from `src/dialogue/runner.ts`.
+- Audio, saving, settings, the MRT map, the airport intro and the debug panel are not part of M2.
+- The closing "at home" card waits until all 25 cards exist (M4).

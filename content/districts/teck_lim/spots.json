@@ -1,7 +1,7 @@
 [
   {
     "id": "station",
-    "x": 14,
+    "x": 16,
     "y": 44,
     "kind": "station",
     "shelter": true,
@@ -381,7 +381,7 @@
   },
   {
     "id": "seat_2w",
-    "x": 13,
+    "x": 10,
     "y": 25,
     "kind": "seat",
     "shelter": true,
@@ -389,7 +389,7 @@
   },
   {
     "id": "seat_2e",
-    "x": 15,
+    "x": 12,
     "y": 25,
     "kind": "seat",
     "shelter": true,
@@ -397,7 +397,7 @@
   },
   {
     "id": "seat_2n",
-    "x": 14,
+    "x": 11,
     "y": 24,
     "kind": "seat",
     "shelter": true,
@@ -405,7 +405,7 @@
   },
   {
     "id": "seat_2s",
-    "x": 14,
+    "x": 11,
     "y": 26,
     "kind": "seat",
     "shelter": true,
@@ -413,7 +413,7 @@
   },
   {
     "id": "seat_3w",
-    "x": 21,
+    "x": 18,
     "y": 25,
     "kind": "seat",
     "shelter": true,
@@ -421,7 +421,7 @@
   },
   {
     "id": "seat_3e",
-    "x": 23,
+    "x": 20,
     "y": 25,
     "kind": "seat",
     "shelter": true,
@@ -429,7 +429,7 @@
   },
   {
     "id": "seat_3n",
-    "x": 22,
+    "x": 19,
     "y": 24,
     "kind": "seat",
     "shelter": true,
@@ -437,7 +437,7 @@
   },
   {
     "id": "seat_3s",
-    "x": 22,
+    "x": 19,
     "y": 26,
     "kind": "seat",
     "shelter": true,
@@ -477,7 +477,7 @@
   },
   {
     "id": "seat_5w",
-    "x": 13,
+    "x": 10,
     "y": 30,
     "kind": "seat",
     "shelter": true,
@@ -485,7 +485,7 @@
   },
   {
     "id": "seat_5e",
-    "x": 15,
+    "x": 12,
     "y": 30,
     "kind": "seat",
     "shelter": true,
@@ -493,7 +493,7 @@
   },
   {
     "id": "seat_5n",
-    "x": 14,
+    "x": 11,
     "y": 29,
     "kind": "seat",
     "shelter": true,
@@ -501,7 +501,7 @@
   },
   {
     "id": "seat_5s",
-    "x": 14,
+    "x": 11,
     "y": 31,
     "kind": "seat",
     "shelter": true,
@@ -509,7 +509,7 @@
   },
   {
     "id": "seat_6w",
-    "x": 21,
+    "x": 18,
     "y": 30,
     "kind": "seat",
     "shelter": true,
@@ -517,7 +517,7 @@
   },
   {
     "id": "seat_6e",
-    "x": 23,
+    "x": 20,
     "y": 30,
     "kind": "seat",
     "shelter": true,
@@ -525,7 +525,7 @@
   },
   {
     "id": "seat_6n",
-    "x": 22,
+    "x": 19,
     "y": 29,
     "kind": "seat",
     "shelter": true,
@@ -533,7 +533,7 @@
   },
   {
     "id": "seat_6s",
-    "x": 22,
+    "x": 19,
     "y": 31,
     "kind": "seat",
     "shelter": true,
@@ -811,7 +811,7 @@
   },
   {
     "id": "station_post",
-    "x": 17,
+    "x": 18,
     "y": 44,
     "kind": "work",
     "shelter": true,

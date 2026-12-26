@@ -13,9 +13,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Hello! Did you see the cat? He is my friend."
-      ],
+      "lines": ["Hello! Did you see the cat? He is my friend."],
       "choices": [
         {
           "text": "Why is that seat empty?",
@@ -32,15 +30,11 @@
       ]
     },
     "teach": {
-      "lines": [
-        "It got tissue! Somebody choped it. You cannot sit there one."
-      ],
+      "lines": ["It got tissue! Somebody choped it. You cannot sit there one."],
       "unlock": "chope"
     },
     "small": {
-      "lines": [
-        "Catching. I am the fastest in this whole block."
-      ],
+      "lines": ["Catching. I am the fastest in this whole block."],
       "choices": [
         {
           "text": "Why is that seat empty?",
@@ -53,9 +47,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Watch me! Watch me!"
-      ],
+      "lines": ["Watch me! Watch me!"],
       "choices": [
         {
           "text": "Why is that seat empty?",
@@ -72,14 +64,8 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     }
   },
-  "chatter": [
-    "Catch me lah!",
-    "The cat ran away again.",
-    "Five more minutes!"
-  ]
+  "chatter": ["Catch me lah!", "The cat ran away again.", "Five more minutes!"]
 }

@@ -55,7 +55,7 @@
         "activity": "chess"
       },
       {
-        "time": "12:00",
+        "time": "12:10",
         "district": "teck_lim",
         "spot": "h_entry",
         "activity": "meal",
@@ -76,10 +76,7 @@
         "spot": "walk_1",
         "activity": "stroll",
         "options": {
-          "route": [
-            "walk_1",
-            "walk_4"
-          ]
+          "route": ["walk_1", "walk_4"]
         }
       },
       {

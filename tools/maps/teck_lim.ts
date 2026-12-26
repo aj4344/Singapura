@@ -20,7 +20,7 @@ export default function teckLim() {
   m.fill('drain', 1, 14, 28, 1);
   m.fill('walkway', 0, 34, 30, 1);
   m.fill('pave', 0, 35, 30, 2);
-  m.fill('pave', 13, 37, 4, 9);
+  m.fill('pave', 13, 37, 5, 9);
   m.fill('pave2', 19, 40, 9, 3);
   m.fill('rubber', 1, 38, 8, 5);
   m.fill('pave', 0, 45, 30, 1);
@@ -58,7 +58,8 @@ export default function teckLim() {
     m.place(`stall_counter_${c}`, x, 16);
   });
   for (const ty of [25, 30]) {
-    for (const tx of [6, 14, 22]) {
+    // the middle aisle (column 14) stays clear from the station to the void deck
+    for (const tx of [6, 11, 19]) {
       m.place('round_table', tx, ty);
       for (const [dx, dy] of [
         [-1, 0],
@@ -87,7 +88,7 @@ export default function teckLim() {
   m.place('provision_shop', 21, 37);
   m.place('cat', 25, 38);
   m.place('bicycle', 19, 41);
-  m.place('mrt_entrance', 13, 42);
+  m.place('mrt_entrance', 15, 42);
   m.place('bus_stop', 4, 44);
   for (const x of [8, 20, 25]) m.place('lamp_post', x, 42);
 

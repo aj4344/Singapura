@@ -1,7 +1,8 @@
 {
   "title": {
     "name": "Chope",
-    "tagline": "A cosy explorer in a miniature Singapore"
+    "tagline": "A cosy explorer in a miniature Singapore",
+    "start": "Tap or press Enter"
   },
   "gallery": {
     "title": "Art gallery (debug)",
@@ -13,5 +14,38 @@
     "characters": "Characters",
     "portraits": "Portraits",
     "decor": "Decor"
+  },
+  "hud": {
+    "time": "{day} {time}",
+    "cards": "{got}/{total}"
+  },
+  "day": {
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun"
+  },
+  "weather": {
+    "cloudy": "Cloudy",
+    "rain": "Rain"
+  },
+  "hint": {
+    "keys": "Arrows or WASD to walk. E to talk. B for your book.",
+    "touch": "Tap to walk. Tap a person to talk."
+  },
+  "card": {
+    "new": "New card!",
+    "close": "Tap to close"
+  },
+  "book": {
+    "title": "Culture Book",
+    "count": "{district}  {got}/{total}",
+    "locked": "Locked",
+    "tryIt": "Try it:",
+    "back": "Back",
+    "close": "Close"
   }
 }

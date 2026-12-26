@@ -63,7 +63,7 @@
         "activity": "sweep"
       },
       {
-        "time": "11:00",
+        "time": "12:15",
         "district": "teck_lim",
         "spot": "h_entry",
         "activity": "meal",
@@ -73,7 +73,7 @@
         }
       },
       {
-        "time": "11:45",
+        "time": "13:00",
         "district": "teck_lim",
         "spot": "sweep_1",
         "activity": "sweep"

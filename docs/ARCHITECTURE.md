@@ -11,7 +11,21 @@ content/ (JSON) → src/shared (zod schemas) → src/sim (city)     → event lo
 
 - `src/sim/` never imports Phaser, touches the DOM or calls `Math.random`. ESLint enforces it.
 - `src/shared/` is used by the sim and follows the same rules.
-- `src/game/` is meant to read sim state, draw it, and send player input back as commands. **It does not create a sim yet** (M2). Today it boots textures, then shows the title or art gallery.
+- `src/game/` reads sim state, draws it, and sends player input back only as commands.
+
+## The game
+
+`Session` (`src/game/session.ts`) owns the sim, the district's map and the player's cards. It steps the sim at a fixed 30 ticks a second and the renderer interpolates between steps. The Culture Book pauses it.
+
+| Scene | Job |
+|---|---|
+| `District` | Map, residents, player, camera, speech bubbles, day/night and rain |
+| `UI` | HUD, dialogue box, new-card popup, book button |
+| `Book` | Culture Book |
+
+The player is not part of the sim. Movement (`src/game/player.ts`), dialogue (`src/dialogue/runner.ts`) and daylight (`src/game/daylight.ts`) have no Phaser and are unit-tested. Nothing is saved yet.
+
+Phaser 4 can deliver one key press twice when two keys land in the same frame. Use `onKeyDown` from `src/ui/keys.ts` for key events.
 
 ## The sim
 
@@ -33,7 +47,7 @@ The same seed, content and commands give the same event log. Behaviour draws fro
 2. Point a station at it in `content/transit/mrt.json`.
 3. Run `npm run validate`.
 
-Maps: a generator at `tools/maps/<id>.ts` default-exports a function returning a Tiled-compatible map, and `npm run maps` writes `map.json`. No generator exists yet.
+Maps: a generator at `tools/maps/<id>.ts` default-exports a function returning a Tiled-compatible map, and `npm run maps` writes `map.json`. `tools/lib/map-builder.ts` derives collision from each decor piece's footprint; `tools/maps/teck_lim.ts` is the example.
 
 ## Psychology and Phase 2
 
@@ -41,5 +55,5 @@ Every personality-relevant choice calls `decide()` in `src/sim/psychology.ts`. S
 
 ## Tests
 
-- `tests/unit/`: Vitest. The sim tests use a small hand-built world in `tests/unit/fixtures/sim-fixture.ts`, not the real content.
-- `tests/e2e/`: Playwright smoke test that the build boots with no console errors.
+- `tests/unit/`: Vitest. The sim tests use a small hand-built world in `tests/unit/fixtures/sim-fixture.ts`; `teck-lim.test.ts` runs a day of the real district.
+- `tests/e2e/`: Playwright tests of booting, walking, talking, cards and touch. With `?e2e` the page exposes the session as `window.__chope`.

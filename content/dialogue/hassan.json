@@ -13,9 +13,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Welcome to Teck Lim station. Is this your first visit?"
-      ],
+      "lines": ["Welcome to Teck Lim station. Is this your first visit?"],
       "choices": [
         {
           "text": "Any tips for queues?",
@@ -39,9 +37,7 @@
       "unlock": "queue_culture"
     },
     "small": {
-      "lines": [
-        "Walk straight up from the station. The hawker centre is just ahead."
-      ],
+      "lines": ["Walk straight up from the station. The hawker centre is just ahead."],
       "choices": [
         {
           "text": "Any tips for queues?",
@@ -54,9 +50,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Hello again. Have a pleasant day."
-      ],
+      "lines": ["Hello again. Have a pleasant day."],
       "choices": [
         {
           "text": "Any tips for queues?",
@@ -73,14 +67,8 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     }
   },
-  "chatter": [
-    "Trains are running well.",
-    "Please mind the gap.",
-    "Have a good day."
-  ]
+  "chatter": ["Trains are running well.", "Please mind the gap.", "Have a good day."]
 }

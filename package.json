@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx tools/validate-content.ts",
     "maps": "tsx tools/maps/build-all.ts",
+    "content:review": "tsx tools/content-review.ts",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",

@@ -1,0 +1,218 @@
+// The district on screen: map, residents, the player, camera and input. The sim is stepped here
+// and only ever changed through its commands.
+import Phaser from 'phaser';
+import { col } from '../../art/palette';
+import { frameOf, PLAYER_ID } from '../../art/textures';
+import { pixelText } from '../../ui/text';
+import { GAME_W, TILE } from '../constants';
+import { approachTile, Player } from '../player';
+import { ActorSprite, feet, ResidentViews } from '../render/residents';
+import { Sky } from '../render/sky';
+import { DEPTH, drawMap } from '../render/world';
+import { runtime } from '../runtime';
+import type { Session } from '../session';
+import type { UIScene } from './UIScene';
+
+/** How close (in tiles) the player must be to talk: enough to reach over a stall counter. */
+export const TALK_RANGE = 2.2;
+const BUBBLE_MS = 2200;
+
+interface Bubble {
+  who: string;
+  box: Phaser.GameObjects.Container;
+  until: number;
+}
+
+export class DistrictScene extends Phaser.Scene {
+  private session!: Session;
+  private views!: ResidentViews;
+  private sky!: Sky;
+  private player!: Player;
+  private avatar!: ActorSprite;
+  private prompt!: Phaser.GameObjects.Image;
+  private keys!: Record<string, Phaser.Input.Keyboard.Key>;
+  private pendingTalk: string | null = null;
+  private bubbles: Bubble[] = [];
+  private unsubscribe: (() => void) | null = null;
+
+  constructor() {
+    super('District');
+  }
+
+  private get ui(): UIScene {
+    return this.scene.get('UI') as UIScene;
+  }
+
+  create(): void {
+    this.session = runtime.session!;
+    const { map, sim, district } = this.session;
+    const lights = drawMap(this, map);
+    this.views = new ResidentViews(this, this.session);
+    this.sky = new Sky(this, lights);
+
+    const spawn = sim.world.spot(district, sim.world.district(district).meta.spawn);
+    this.player = new Player(spawn.x, spawn.y);
+    this.player.facing = 'up';
+    this.avatar = new ActorSprite(this, PLAYER_ID);
+    this.avatar.place(this.player.x, this.player.y);
+
+    const talk = frameOf('icon/ui_talk');
+    this.prompt = this.add.image(0, 0, talk.key, talk.frame).setDepth(DEPTH.bubbles);
+    this.prompt.setVisible(false);
+
+    const cam = this.cameras.main;
+    cam.setBounds(0, 0, map.width * TILE, map.height * TILE);
+    cam.startFollow(this.avatar.sprite, true, 0.15, 0.15);
+    cam.centerOn(this.avatar.sprite.x, this.avatar.sprite.y);
+    cam.setBackgroundColor(col('leaf'));
+
+    this.keys = this.input.keyboard!.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT') as Record<
+      string,
+      Phaser.Input.Keyboard.Key
+    >;
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.tap(p.worldX, p.worldY));
+
+    this.unsubscribe = sim.onEvent((e) => {
+      if (e.type === 'chatter' && e.district === district) this.chat(e.a, e.lineA, e.b, e.lineB);
+    });
+    this.events.once('shutdown', () => this.unsubscribe?.());
+    this.scene.launch('UI');
+  }
+
+  /** The nearest resident the player could talk to right now. */
+  nearby(): string | null {
+    let best: string | null = null;
+    let bestD = TALK_RANGE;
+    for (const id of this.session.sim.world.residentIds) {
+      const p = this.views.position(id);
+      if (!p) continue;
+      const d = Math.hypot(p.x - this.player.x, p.y - this.player.y);
+      if (d <= bestD) {
+        best = id;
+        bestD = d;
+      }
+    }
+    return best;
+  }
+
+  talkTo(id: string): void {
+    const p = this.views.position(id);
+    if (!p) return;
+    this.pendingTalk = null;
+    this.player.stop();
+    const dx = p.x - this.player.x;
+    const dy = p.y - this.player.y;
+    this.player.facing =
+      Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+    this.ui.openDialogue(id);
+  }
+
+  talkNearby(): void {
+    const id = this.nearby();
+    if (id) this.talkTo(id);
+  }
+
+  /** A tap or click on the world: talk to whoever was tapped, or walk there. */
+  private tap(wx: number, wy: number): void {
+    if (this.ui.blocking) return;
+    const target = this.session.sim.world.residentIds.find((id) => {
+      if (!this.views.position(id)) return false;
+      const s = this.views.sprite(id);
+      return Math.abs(wx - s.x) <= 10 && wy >= s.y - 22 && wy <= s.y + 4;
+    });
+    const { grid } = this.session;
+    this.pendingTalk = null;
+    if (target) {
+      const p = this.views.position(target)!;
+      if (Math.hypot(p.x - this.player.x, p.y - this.player.y) <= TALK_RANGE) {
+        this.talkTo(target);
+        return;
+      }
+      const tile = approachTile(grid, p, this.player, TALK_RANGE - 0.4);
+      if (tile && this.player.walkTo(grid, tile)) this.pendingTalk = target;
+      return;
+    }
+    const tile = grid.nearestWalkable(wx / TILE - 0.5, wy / TILE - 0.5);
+    if (tile) this.player.walkTo(grid, tile);
+  }
+
+  private chat(a: string, lineA: number, b: string, lineB: number): void {
+    this.bubble(a, lineA);
+    this.time.delayedCall(BUBBLE_MS * 0.6, () => this.bubble(b, lineB));
+  }
+
+  private bubble(who: string, line: number): void {
+    const content = this.session.content;
+    const resident = content.residents.find((r) => r.id === who);
+    const text = resident && content.dialogues[resident.dialogueId]?.chatter[line];
+    if (!text || !this.views.position(who)) return;
+    const label = pixelText(this, 0, 0, text, {
+      color: 'ink',
+      maxWidth: 150,
+      align: 'center',
+      origin: [0.5, 1],
+      scale: 2,
+    });
+    const w = Math.ceil(label.width) + 10;
+    const h = Math.ceil(label.height) + 8;
+    const back = this.add.graphics();
+    back.fillStyle(col('ink')).fillRect(-w / 2 - 1, -h - 1, w + 2, h + 2);
+    back.fillStyle(col('bone')).fillRect(-w / 2, -h, w, h);
+    label.setPosition(0, -4);
+    const box = this.add.container(0, 0, [back, label]).setDepth(DEPTH.bubbles);
+    this.bubbles.push({ who, box, until: this.time.now + BUBBLE_MS });
+  }
+
+  private updateBubbles(): void {
+    this.bubbles = this.bubbles.filter((b) => {
+      const p = this.views.position(b.who);
+      if (!p || this.time.now > b.until) {
+        b.box.destroy();
+        return false;
+      }
+      const at = feet(p.x, p.y);
+      const half = 82;
+      const view = this.cameras.main.worldView;
+      const x = Phaser.Math.Clamp(at.x, view.x + half, view.x + GAME_W - half);
+      b.box.setPosition(Math.round(x), Math.round(at.y - 26));
+      return true;
+    });
+  }
+
+  override update(_time: number, delta: number): void {
+    const dt = Math.min(delta / 1000, 0.1);
+    this.session.update(dt);
+
+    const blocked = this.ui.blocking;
+    const down = (...names: string[]) => names.some((n) => this.keys[n]!.isDown);
+    const dx = blocked ? 0 : +down('D', 'RIGHT') - +down('A', 'LEFT');
+    const dy = blocked ? 0 : +down('S', 'DOWN') - +down('W', 'UP');
+    if (dx || dy) this.pendingTalk = null;
+    if (!blocked) this.player.update(this.session.grid, dt, dx, dy);
+
+    this.avatar.place(this.player.x, this.player.y);
+    this.avatar.show(
+      this.player.moving && !blocked
+        ? { anim: `${PLAYER_ID}/walk/${this.player.facing}` }
+        : { frame: `char/${PLAYER_ID}/walk/${this.player.facing}/0` },
+    );
+    this.views.update();
+
+    if (this.pendingTalk) {
+      const p = this.views.position(this.pendingTalk);
+      if (p && Math.hypot(p.x - this.player.x, p.y - this.player.y) <= TALK_RANGE)
+        this.talkTo(this.pendingTalk);
+      else if (!p || this.player.path.length === 0) this.pendingTalk = null;
+    }
+
+    const near = blocked ? null : this.nearby();
+    this.prompt.setVisible(!!near);
+    if (near) {
+      const s = this.views.sprite(near);
+      this.prompt.setPosition(s.x, s.y - 30 + Math.round(Math.sin(this.time.now / 200)));
+    }
+    this.updateBubbles();
+    const { minute, rain } = this.session.sim.state;
+    this.sky.update(minute, rain, dt);
+  }
+}

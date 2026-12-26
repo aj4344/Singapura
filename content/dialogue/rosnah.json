@@ -10,9 +10,7 @@
     {
       "node": "rainy",
       "if": {
-        "weather": [
-          "rain"
-        ]
+        "weather": ["rain"]
       }
     },
     {
@@ -21,9 +19,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Careful, the floor is just swept. You look lost, dear."
-      ],
+      "lines": ["Careful, the floor is just swept. You look lost, dear."],
       "choices": [
         {
           "text": "Where do trays go?",
@@ -47,9 +43,7 @@
       "unlock": "tray_return"
     },
     "small": {
-      "lines": [
-        "Most days. I start early, before the first kopi is poured."
-      ],
+      "lines": ["Most days. I start early, before the first kopi is poured."],
       "choices": [
         {
           "text": "Where do trays go?",
@@ -67,9 +61,7 @@
         {
           "text": "Lunch time. Busy, busy.",
           "if": {
-            "time": [
-              "afternoon"
-            ]
+            "time": ["afternoon"]
           }
         }
       ],
@@ -89,14 +81,10 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     },
     "rainy": {
-      "lines": [
-        "Rain again. Mind the wet floor, dear."
-      ],
+      "lines": ["Rain again. Mind the wet floor, dear."],
       "choices": [
         {
           "text": "Where do trays go?",
@@ -113,9 +101,5 @@
       ]
     }
   },
-  "chatter": [
-    "Tables clear now.",
-    "Return your tray, ah.",
-    "This corner got nice breeze."
-  ]
+  "chatter": ["Tables clear now.", "Return your tray, ah.", "This corner got nice breeze."]
 }

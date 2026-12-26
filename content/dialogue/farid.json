@@ -13,9 +13,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Hi, hi. Sorry, rice just cooked. Give me one second."
-      ],
+      "lines": ["Hi, hi. Sorry, rice just cooked. Give me one second."],
       "choices": [
         {
           "text": "People leave tissues?",
@@ -32,15 +30,11 @@
       ]
     },
     "teach": {
-      "lines": [
-        "Yes, that means the seat is choped, reserved. Please do not sit there."
-      ],
+      "lines": ["Yes, that means the seat is choped, reserved. Please do not sit there."],
       "unlock": "chope"
     },
     "small": {
-      "lines": [
-        "One year only. My uncle ran this stall. I am still learning his sauce."
-      ],
+      "lines": ["One year only. My uncle ran this stall. I am still learning his sauce."],
       "choices": [
         {
           "text": "People leave tissues?",
@@ -53,9 +47,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Hello! Want to try the chilli?"
-      ],
+      "lines": ["Hello! Want to try the chilli?"],
       "choices": [
         {
           "text": "People leave tissues?",
@@ -72,14 +64,8 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     }
   },
-  "chatter": [
-    "Sauce turned out well!",
-    "Lunch crowd coming.",
-    "Need more cucumber."
-  ]
+  "chatter": ["Sauce turned out well!", "Lunch crowd coming.", "Need more cucumber."]
 }

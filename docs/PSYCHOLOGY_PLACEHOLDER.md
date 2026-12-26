@@ -6,7 +6,7 @@ For the psychology team. You do not need to be a programmer to read this.
 
 ## What `decide()` receives
 
-1. **Who is deciding:** the resident's profile, plus their entry in `content/psychology/residents.json`. That file is currently empty.
+1. **Who is deciding:** the resident's profile, plus their entry in `content/psychology/residents.json`. It has one placeholder entry per resident, with no traits.
 2. **The situation:** which choice it is, a few facts, and the default answer.
 3. **A seeded random number source**, so that any randomness is repeatable.
 
@@ -33,7 +33,7 @@ A yes or no, and where the answer came from (`default` today, `model` later).
 
 ## Plugging in a model later
 
-1. Fill in `content/psychology/residents.json`, one entry per resident: `{ "id": "...", "traits": {}, "notes": "..." }`.
+1. Fill in the `traits` of each entry in `content/psychology/residents.json`: `{ "id": "...", "traits": {}, "notes": "..." }`.
 2. Change the body of `decide()` in `src/sim/psychology.ts` to read those traits.
 3. Use only the random source passed in, or runs stop being repeatable.
-4. To see every decision: `npm run sim:headless -- --seed 42 --days 2 --decisions`. This needs residents in `content/`, which do not exist yet.
+4. To see every decision: `npm run sim:headless -- --seed 42 --days 2 --decisions`.

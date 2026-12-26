@@ -10,9 +10,7 @@
     {
       "node": "rainy",
       "if": {
-        "weather": [
-          "rain"
-        ]
+        "weather": ["rain"]
       }
     },
     {
@@ -21,9 +19,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Hello! Something cold? The ice kachang is very popular."
-      ],
+      "lines": ["Hello! Something cold? The ice kachang is very popular."],
       "choices": [
         {
           "text": "Tell me about hawkers.",
@@ -47,9 +43,7 @@
       "unlock": "hawker_culture"
     },
     "small": {
-      "lines": [
-        "Today the red bean is nice and soft. Eat before it melts."
-      ],
+      "lines": ["Today the red bean is nice and soft. Eat before it melts."],
       "choices": [
         {
           "text": "Tell me about hawkers.",
@@ -62,9 +56,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "You again! Sit first, I shave the ice."
-      ],
+      "lines": ["You again! Sit first, I shave the ice."],
       "choices": [
         {
           "text": "Tell me about hawkers.",
@@ -81,14 +73,10 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     },
     "rainy": {
-      "lines": [
-        "Rainy day, nobody wants ice. Still, I am here."
-      ],
+      "lines": ["Rainy day, nobody wants ice. Still, I am here."],
       "choices": [
         {
           "text": "Tell me about hawkers.",
@@ -105,9 +93,5 @@
       ]
     }
   },
-  "chatter": [
-    "Extra jelly for you.",
-    "So hot today, hor?",
-    "Ice finishing fast."
-  ]
+  "chatter": ["Extra jelly for you.", "So hot today, hor?", "Ice finishing fast."]
 }

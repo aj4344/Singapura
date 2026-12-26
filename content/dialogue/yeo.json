@@ -13,9 +13,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Morning. Need rice, soap, batteries? Small shop, everything inside."
-      ],
+      "lines": ["Morning. Need rice, soap, batteries? Small shop, everything inside."],
       "choices": [
         {
           "text": "Tell me about the estate.",
@@ -39,9 +37,7 @@
       "unlock": "hdb_living"
     },
     "small": {
-      "lines": [
-        "Evenings, yes. Mornings I can drink my kopi in peace."
-      ],
+      "lines": ["Evenings, yes. Mornings I can drink my kopi in peace."],
       "choices": [
         {
           "text": "Tell me about the estate.",
@@ -54,9 +50,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Back again. What are you out of today?"
-      ],
+      "lines": ["Back again. What are you out of today?"],
       "choices": [
         {
           "text": "Tell me about the estate.",
@@ -73,14 +67,8 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     }
   },
-  "chatter": [
-    "New stock arrived.",
-    "Rice is on the top shelf.",
-    "Pay next time, can."
-  ]
+  "chatter": ["New stock arrived.", "Rice is on the top shelf.", "Pay next time, can."]
 }

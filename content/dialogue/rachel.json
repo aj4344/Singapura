@@ -10,9 +10,7 @@
     {
       "node": "late",
       "if": {
-        "time": [
-          "night"
-        ]
+        "time": ["night"]
       }
     },
     {
@@ -21,9 +19,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Sorry, I have one eye on the clock. Are you new around here?"
-      ],
+      "lines": ["Sorry, I have one eye on the clock. Are you new around here?"],
       "choices": [
         {
           "text": "Why the tissue packet?",
@@ -47,9 +43,7 @@
       "unlock": "chope"
     },
     "small": {
-      "lines": [
-        "Yes, on the green line into town. The trains are packed at this hour."
-      ],
+      "lines": ["Yes, on the green line into town. The trains are packed at this hour."],
       "choices": [
         {
           "text": "Why the tissue packet?",
@@ -62,9 +56,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Hello again. Found a seat?"
-      ],
+      "lines": ["Hello again. Found a seat?"],
       "choices": [
         {
           "text": "Why the tissue packet?",
@@ -81,14 +73,10 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     },
     "late": {
-      "lines": [
-        "Long day. I am only here for noodles and then bed."
-      ],
+      "lines": ["Long day. I am only here for noodles and then bed."],
       "choices": [
         {
           "text": "Why the tissue packet?",
@@ -105,9 +93,5 @@
       ]
     }
   },
-  "chatter": [
-    "I choped a table already.",
-    "Running late again.",
-    "Kopi first, emails later."
-  ]
+  "chatter": ["I choped a table already.", "Running late again.", "Kopi first, emails later."]
 }

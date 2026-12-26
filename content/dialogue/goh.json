@@ -10,9 +10,7 @@
     {
       "node": "rainy",
       "if": {
-        "weather": [
-          "rain"
-        ]
+        "weather": ["rain"]
       }
     },
     {
@@ -21,9 +19,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Prata, plain or egg? Oh, you are just looking. Also can."
-      ],
+      "lines": ["Prata, plain or egg? Oh, you are just looking. Also can."],
       "choices": [
         {
           "text": "Why is there a queue?",
@@ -47,9 +43,7 @@
       "unlock": "queue_culture"
     },
     "small": {
-      "lines": [
-        "First hundred times, yes. After that the hand knows by itself."
-      ],
+      "lines": ["First hundred times, yes. After that the hand knows by itself."],
       "choices": [
         {
           "text": "Why is there a queue?",
@@ -62,9 +56,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Back for prata? Queue starts there."
-      ],
+      "lines": ["Back for prata? Queue starts there."],
       "choices": [
         {
           "text": "Why is there a queue?",
@@ -81,14 +73,10 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     },
     "rainy": {
-      "lines": [
-        "Rain makes people hungry, I tell you."
-      ],
+      "lines": ["Rain makes people hungry, I tell you."],
       "choices": [
         {
           "text": "Why is there a queue?",
@@ -105,9 +93,5 @@
       ]
     }
   },
-  "chatter": [
-    "Next, please!",
-    "Crispy one coming.",
-    "Sold out soon liao."
-  ]
+  "chatter": ["Next, please!", "Crispy one coming.", "Sold out soon liao."]
 }

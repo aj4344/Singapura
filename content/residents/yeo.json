@@ -55,7 +55,7 @@
         "activity": "sell"
       },
       {
-        "time": "13:00",
+        "time": "12:20",
         "district": "teck_lim",
         "spot": "h_entry",
         "activity": "meal",
@@ -65,7 +65,7 @@
         }
       },
       {
-        "time": "13:45",
+        "time": "13:05",
         "district": "teck_lim",
         "spot": "shop_counter",
         "activity": "sell"

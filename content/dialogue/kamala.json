@@ -10,9 +10,7 @@
     {
       "node": "rainy",
       "if": {
-        "weather": [
-          "rain"
-        ]
+        "weather": ["rain"]
       }
     },
     {
@@ -21,9 +19,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Good morning, young one. Stand straight. Better."
-      ],
+      "lines": ["Good morning, young one. Stand straight. Better."],
       "choices": [
         {
           "text": "What happens downstairs?",
@@ -47,9 +43,7 @@
       "unlock": "void_deck"
     },
     "small": {
-      "lines": [
-        "Six in the morning at the park. Slow is harder than it looks."
-      ],
+      "lines": ["Six in the morning at the park. Slow is harder than it looks."],
       "choices": [
         {
           "text": "What happens downstairs?",
@@ -62,9 +56,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Have you eaten? Do not tell me no."
-      ],
+      "lines": ["Have you eaten? Do not tell me no."],
       "choices": [
         {
           "text": "What happens downstairs?",
@@ -81,14 +73,10 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     },
     "rainy": {
-      "lines": [
-        "We stop for rain. My knees agree."
-      ],
+      "lines": ["We stop for rain. My knees agree."],
       "choices": [
         {
           "text": "What happens downstairs?",
@@ -105,9 +93,5 @@
       ]
     }
   },
-  "chatter": [
-    "Breathe out slowly.",
-    "Knees soft, knees soft.",
-    "Join us tomorrow, hor."
-  ]
+  "chatter": ["Breathe out slowly.", "Knees soft, knees soft.", "Join us tomorrow, hor."]
 }

@@ -13,9 +13,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Hi! You are the new student, right? I am Aisyah."
-      ],
+      "lines": ["Hi! You are the new student, right? I am Aisyah."],
       "choices": [
         {
           "text": "Why call them Uncle?",
@@ -39,9 +37,7 @@
       "unlock": "uncle_auntie"
     },
     "small": {
-      "lines": [
-        "Languages! There are four official ones here, so I get lots of practice."
-      ],
+      "lines": ["Languages! There are four official ones here, so I get lots of practice."],
       "choices": [
         {
           "text": "Why call them Uncle?",
@@ -54,9 +50,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Hello again! Learnt any new words?"
-      ],
+      "lines": ["Hello again! Learnt any new words?"],
       "choices": [
         {
           "text": "Why call them Uncle?",
@@ -73,14 +67,8 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     }
   },
-  "chatter": [
-    "Homework later lah.",
-    "Auntie Siti gave extra jelly!",
-    "My bus was so full sia."
-  ]
+  "chatter": ["Homework later lah.", "Auntie Siti gave extra jelly!", "My bus was so full sia."]
 }

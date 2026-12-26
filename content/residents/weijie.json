@@ -55,6 +55,22 @@
         "activity": "inside"
       },
       {
+        "time": "12:25",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "chicken"
+        }
+      },
+      {
+        "time": "13:05",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "inside"
+      },
+      {
         "time": "14:00",
         "district": "teck_lim",
         "spot": "play_1",

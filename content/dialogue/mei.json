@@ -13,9 +13,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Come, come. Eaten or not? Young people skip meals too much."
-      ],
+      "lines": ["Come, come. Eaten or not? Young people skip meals too much."],
       "choices": [
         {
           "text": "What do I do after?",
@@ -32,15 +30,11 @@
       ]
     },
     "teach": {
-      "lines": [
-        "Finish, then take your tray to the return station. Do not leave it for others."
-      ],
+      "lines": ["Finish, then take your tray to the return station. Do not leave it for others."],
       "unlock": "tray_return"
     },
     "small": {
-      "lines": [
-        "Rice cooked in coconut milk, with sambal, anchovies, peanuts and egg."
-      ],
+      "lines": ["Rice cooked in coconut milk, with sambal, anchovies, peanuts and egg."],
       "choices": [
         {
           "text": "What do I do after?",
@@ -53,9 +47,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "Eaten already? Good child."
-      ],
+      "lines": ["Eaten already? Good child."],
       "choices": [
         {
           "text": "What do I do after?",
@@ -72,14 +64,8 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     }
   },
-  "chatter": [
-    "Rice smells nice today.",
-    "Sambal not too spicy lah.",
-    "So many people liao."
-  ]
+  "chatter": ["Rice smells nice today.", "Sambal not too spicy lah.", "So many people liao."]
 }

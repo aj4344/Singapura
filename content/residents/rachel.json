@@ -116,10 +116,7 @@
         "spot": "walk_2",
         "activity": "stroll",
         "options": {
-          "route": [
-            "walk_2",
-            "walk_5"
-          ]
+          "route": ["walk_2", "walk_5"]
         }
       },
       {

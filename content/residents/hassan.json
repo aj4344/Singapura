@@ -45,7 +45,7 @@
         "activity": "guard"
       },
       {
-        "time": "10:30",
+        "time": "12:20",
         "district": "teck_lim",
         "spot": "h_entry",
         "activity": "meal",
@@ -55,7 +55,7 @@
         }
       },
       {
-        "time": "11:10",
+        "time": "13:00",
         "district": "teck_lim",
         "spot": "station_post",
         "activity": "guard"

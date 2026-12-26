@@ -13,9 +13,7 @@
   ],
   "nodes": {
     "intro": {
-      "lines": [
-        "Talk fast, my wok is hot! Who are you, neighbour?"
-      ],
+      "lines": ["Talk fast, my wok is hot! Who are you, neighbour?"],
       "choices": [
         {
           "text": "What do I call people?",
@@ -32,15 +30,11 @@
       ]
     },
     "teach": {
-      "lines": [
-        "Older than you? Uncle or Auntie. Works every time, lah."
-      ],
+      "lines": ["Older than you? Uncle or Auntie. Works every time, lah."],
       "unlock": "uncle_auntie"
     },
     "small": {
-      "lines": [
-        "Of course it does. Come at noon, I will make you a plate."
-      ],
+      "lines": ["Of course it does. Come at noon, I will make you a plate."],
       "choices": [
         {
           "text": "What do I call people?",
@@ -53,9 +47,7 @@
       ]
     },
     "again": {
-      "lines": [
-        "You again! Hungry or chatty?"
-      ],
+      "lines": ["You again! Hungry or chatty?"],
       "choices": [
         {
           "text": "What do I call people?",
@@ -72,14 +64,8 @@
       ]
     },
     "bye": {
-      "lines": [
-        "Bye bye."
-      ]
+      "lines": ["Bye bye."]
     }
   },
-  "chatter": [
-    "Order number ready!",
-    "Wok very hot leh.",
-    "Less chilli or more?"
-  ]
+  "chatter": ["Order number ready!", "Wok very hot leh.", "Less chilli or more?"]
 }
