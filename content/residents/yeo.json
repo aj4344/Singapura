@@ -1,0 +1,117 @@
+{
+  "id": "yeo",
+  "name": "Mr Yeo",
+  "pronouns": "he/him",
+  "age": 52,
+  "role": "shopkeeper",
+  "title": "Provision shop owner",
+  "bio": "Knows which family is out of rice before they do.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_5",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "short",
+    "hairColor": "night",
+    "top": "leaf",
+    "accent": "kaya",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "none",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": {
+    "background": "bone",
+    "expression": "calm"
+  },
+  "voice": {
+    "pitch": 0.95
+  },
+  "dialogueId": "yeo",
+  "psychologyId": "yeo",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:55",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "noodle"
+        }
+      },
+      {
+        "time": "07:45",
+        "district": "teck_lim",
+        "spot": "shop_counter",
+        "activity": "sell"
+      },
+      {
+        "time": "13:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "nasi"
+        }
+      },
+      {
+        "time": "13:45",
+        "district": "teck_lim",
+        "spot": "shop_counter",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "sleep"
+      },
+      {
+        "time": "08:00",
+        "district": "teck_lim",
+        "spot": "shop_counter",
+        "activity": "sell"
+      },
+      {
+        "time": "13:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "prata"
+        }
+      },
+      {
+        "time": "13:45",
+        "district": "teck_lim",
+        "spot": "shop_counter",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "home"
+      }
+    ]
+  }
+}

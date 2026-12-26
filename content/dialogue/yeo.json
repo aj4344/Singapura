@@ -1,0 +1,86 @@
+{
+  "id": "yeo",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Morning. Need rice, soap, batteries? Small shop, everything inside."
+      ],
+      "choices": [
+        {
+          "text": "Tell me about the estate.",
+          "next": "teach"
+        },
+        {
+          "text": "Is it busy?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "HDB blocks, public housing. Most people you meet here live in one.",
+        "Shop downstairs, hawker centre next door. You will not need to go far."
+      ],
+      "unlock": "hdb_living"
+    },
+    "small": {
+      "lines": [
+        "Evenings, yes. Mornings I can drink my kopi in peace."
+      ],
+      "choices": [
+        {
+          "text": "Tell me about the estate.",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": [
+        "Back again. What are you out of today?"
+      ],
+      "choices": [
+        {
+          "text": "Tell me about the estate.",
+          "next": "teach"
+        },
+        {
+          "text": "Is it busy?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": [
+        "Bye bye."
+      ]
+    }
+  },
+  "chatter": [
+    "New stock arrived.",
+    "Rice is on the top shelf.",
+    "Pay next time, can."
+  ]
+}

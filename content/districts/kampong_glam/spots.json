@@ -10,5 +10,12 @@
     "x": 15,
     "y": 4,
     "kind": "spawn"
+  },
+  {
+    "id": "school",
+    "x": 10,
+    "y": 10,
+    "kind": "door",
+    "shelter": true
   }
 ]

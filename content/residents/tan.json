@@ -1,0 +1,149 @@
+{
+  "id": "tan",
+  "name": "Uncle Tan",
+  "pronouns": "he/him",
+  "age": 74,
+  "role": "retiree",
+  "title": "Retiree and chess regular",
+  "bio": "Has played chess at the same stone table for twenty-two years.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_1",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bald",
+    "hairColor": "bone",
+    "top": "floor",
+    "accent": "night",
+    "bottom": "leaf",
+    "bottomStyle": "shorts",
+    "shoes": "night",
+    "prop": "none",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": {
+    "background": "sky",
+    "expression": "grin"
+  },
+  "voice": {
+    "pitch": 0.7
+  },
+  "dialogueId": "tan",
+  "psychologyId": "tan",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:45",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "kopi"
+        }
+      },
+      {
+        "time": "08:00",
+        "district": "teck_lim",
+        "spot": "chess_1",
+        "activity": "chess"
+      },
+      {
+        "time": "12:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "prata"
+        }
+      },
+      {
+        "time": "13:15",
+        "district": "teck_lim",
+        "spot": "chess_1",
+        "activity": "chess"
+      },
+      {
+        "time": "17:00",
+        "district": "teck_lim",
+        "spot": "walk_1",
+        "activity": "stroll",
+        "options": {
+          "route": [
+            "walk_1",
+            "walk_4"
+          ]
+        }
+      },
+      {
+        "time": "18:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "nasi"
+        }
+      },
+      {
+        "time": "19:15",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "kopi"
+        }
+      },
+      {
+        "time": "08:15",
+        "district": "teck_lim",
+        "spot": "chess_1",
+        "activity": "chess"
+      },
+      {
+        "time": "12:15",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "chicken"
+        }
+      },
+      {
+        "time": "13:30",
+        "district": "teck_lim",
+        "spot": "chess_1",
+        "activity": "chess"
+      },
+      {
+        "time": "19:00",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ]
+  }
+}

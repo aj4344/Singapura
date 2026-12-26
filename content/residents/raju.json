@@ -1,0 +1,75 @@
+{
+  "id": "raju",
+  "name": "Uncle Raju",
+  "pronouns": "he/him",
+  "age": 58,
+  "role": "hawker",
+  "title": "Kopi stall hawker",
+  "bio": "Pulls kopi before sunrise and remembers how every regular takes theirs.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_1",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "short",
+    "hairColor": "bone",
+    "top": "bone",
+    "accent": "red",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": {
+    "background": "sky",
+    "expression": "grin"
+  },
+  "voice": {
+    "pitch": 0.8
+  },
+  "dialogueId": "raju",
+  "psychologyId": "raju",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "kopi_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "kopi_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ]
+  }
+}

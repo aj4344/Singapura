@@ -1,0 +1,127 @@
+{
+  "id": "weijie",
+  "name": "Wei Jie",
+  "pronouns": "he/him",
+  "age": 10,
+  "role": "student",
+  "title": "Primary school student",
+  "bio": "Collects bottle caps and believes the void deck cat understands him.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_4",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "spiky",
+    "hairColor": "ink",
+    "top": "red",
+    "accent": "kaya",
+    "bottom": "night",
+    "bottomStyle": "shorts",
+    "shoes": "bone",
+    "prop": "none",
+    "build": "small",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "floor",
+    "expression": "grin"
+  },
+  "voice": {
+    "pitch": 1.5
+  },
+  "dialogueId": "weijie",
+  "psychologyId": "weijie",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:50",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "dessert"
+        }
+      },
+      {
+        "time": "07:40",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "inside"
+      },
+      {
+        "time": "14:00",
+        "district": "teck_lim",
+        "spot": "play_1",
+        "activity": "play"
+      },
+      {
+        "time": "18:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "chicken"
+        }
+      },
+      {
+        "time": "19:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "sleep"
+      },
+      {
+        "time": "08:10",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "dessert"
+        }
+      },
+      {
+        "time": "09:00",
+        "district": "teck_lim",
+        "spot": "play_1",
+        "activity": "play"
+      },
+      {
+        "time": "12:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "chicken"
+        }
+      },
+      {
+        "time": "13:00",
+        "district": "teck_lim",
+        "spot": "play_1",
+        "activity": "play"
+      },
+      {
+        "time": "18:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "home"
+      }
+    ]
+  }
+}

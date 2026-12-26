@@ -1,0 +1,107 @@
+{
+  "id": "hassan",
+  "name": "Mr Hassan",
+  "pronouns": "he/him",
+  "age": 45,
+  "role": "mrt_staff",
+  "title": "MRT station staff",
+  "bio": "Likes a quiet platform and a passenger who says thank you.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_6",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "short",
+    "hairColor": "ink",
+    "top": "red",
+    "accent": "bone",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "lanyard",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "sky",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 0.85
+  },
+  "dialogueId": "hassan",
+  "psychologyId": "hassan",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_6",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:45",
+        "district": "teck_lim",
+        "spot": "station_post",
+        "activity": "guard"
+      },
+      {
+        "time": "10:30",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "kopi"
+        }
+      },
+      {
+        "time": "11:10",
+        "district": "teck_lim",
+        "spot": "station_post",
+        "activity": "guard"
+      },
+      {
+        "time": "20:00",
+        "district": "teck_lim",
+        "spot": "door_6",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_6",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:45",
+        "district": "teck_lim",
+        "spot": "station_post",
+        "activity": "guard"
+      },
+      {
+        "time": "10:30",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "kopi"
+        }
+      },
+      {
+        "time": "11:10",
+        "district": "teck_lim",
+        "spot": "station_post",
+        "activity": "guard"
+      },
+      {
+        "time": "20:00",
+        "district": "teck_lim",
+        "spot": "door_6",
+        "activity": "home"
+      }
+    ]
+  }
+}

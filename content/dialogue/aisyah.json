@@ -1,0 +1,86 @@
+{
+  "id": "aisyah",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hi! You are the new student, right? I am Aisyah."
+      ],
+      "choices": [
+        {
+          "text": "Why call them Uncle?",
+          "next": "teach"
+        },
+        {
+          "text": "What are you studying?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "We call older people Uncle or Auntie, even if we are not related.",
+        "It is polite and warm. Try it on Uncle Raju. He will smile."
+      ],
+      "unlock": "uncle_auntie"
+    },
+    "small": {
+      "lines": [
+        "Languages! There are four official ones here, so I get lots of practice."
+      ],
+      "choices": [
+        {
+          "text": "Why call them Uncle?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": [
+        "Hello again! Learnt any new words?"
+      ],
+      "choices": [
+        {
+          "text": "Why call them Uncle?",
+          "next": "teach"
+        },
+        {
+          "text": "What are you studying?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": [
+        "Bye bye."
+      ]
+    }
+  },
+  "chatter": [
+    "Homework later lah.",
+    "Auntie Siti gave extra jelly!",
+    "My bus was so full sia."
+  ]
+}

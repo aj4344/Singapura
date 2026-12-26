@@ -1,0 +1,85 @@
+{
+  "id": "weijie",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hello! Did you see the cat? He is my friend."
+      ],
+      "choices": [
+        {
+          "text": "Why is that seat empty?",
+          "next": "teach"
+        },
+        {
+          "text": "What are you playing?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "It got tissue! Somebody choped it. You cannot sit there one."
+      ],
+      "unlock": "chope"
+    },
+    "small": {
+      "lines": [
+        "Catching. I am the fastest in this whole block."
+      ],
+      "choices": [
+        {
+          "text": "Why is that seat empty?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": [
+        "Watch me! Watch me!"
+      ],
+      "choices": [
+        {
+          "text": "Why is that seat empty?",
+          "next": "teach"
+        },
+        {
+          "text": "What are you playing?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": [
+        "Bye bye."
+      ]
+    }
+  },
+  "chatter": [
+    "Catch me lah!",
+    "The cat ran away again.",
+    "Five more minutes!"
+  ]
+}

@@ -1,1 +1,92 @@
-{ "cards": [] }
+{
+  "cards": [
+    {
+      "id": "chope",
+      "title": "Chope",
+      "district": "teck_lim",
+      "icon": "icon_tissue",
+      "taughtBy": "rachel",
+      "body": "At a busy hawker centre, people reserve a seat by leaving a tissue packet on it. This is called choping. Others usually respect it and look elsewhere.",
+      "tryIt": "Chope your seat first, then join the queue.",
+      "hint": "An office worker at breakfast might know.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "kopi",
+      "title": "Ordering kopi",
+      "district": "teck_lim",
+      "icon": "icon_kopi",
+      "taughtBy": "raju",
+      "body": "Kopi is coffee with condensed milk. Kopi-O is black with sugar, and kopi-C uses evaporated milk. Siew dai means less sweet, kosong no sugar, peng iced.",
+      "tryIt": "Say \"kopi-C siew dai\" for a gentler start.",
+      "hint": "Ask someone who pours coffee all morning.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "tray_return",
+      "title": "Returning your tray",
+      "district": "teck_lim",
+      "icon": "icon_tray",
+      "taughtBy": "rosnah",
+      "body": "At hawker centres, diners are expected to take their trays and crockery to a return station and leave the table clear. It has been required by law since 2021.",
+      "tryIt": "Look for separate racks for halal and non-halal crockery.",
+      "hint": "Someone who looks after the tables knows.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "hawker_culture",
+      "title": "Hawker culture",
+      "district": "teck_lim",
+      "icon": "icon_hawker",
+      "taughtBy": "siti",
+      "body": "Hawker centres gather many small food stalls around shared tables. In 2020, UNESCO added hawker culture in Singapore to its list of intangible cultural heritage.",
+      "tryIt": "Share a table with people you do not know. That is normal.",
+      "hint": "A stall with something sweet and cold.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "hdb_living",
+      "title": "HDB living",
+      "district": "teck_lim",
+      "icon": "icon_hdb",
+      "taughtBy": "nathan",
+      "body": "Most Singapore residents live in HDB flats, public housing built by the Housing and Development Board. Blocks are planned with shops, walkways and playgrounds nearby.",
+      "tryIt": "Say hello at the lift. Neighbours notice.",
+      "hint": "A neighbour who works long shifts.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "void_deck",
+      "title": "The void deck",
+      "district": "teck_lim",
+      "icon": "icon_chess",
+      "taughtBy": "tan",
+      "body": "The ground floor of many HDB blocks is left open. This void deck is shared space for chess and chats, and can host Malay weddings and funeral wakes.",
+      "tryIt": "If a wedding or wake is on, walk around it quietly.",
+      "hint": "Someone at the void deck might know.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "uncle_auntie",
+      "title": "Uncle and Auntie",
+      "district": "teck_lim",
+      "icon": "icon_family",
+      "taughtBy": "aisyah",
+      "body": "Older people are often politely called Uncle or Auntie, even when they are not related to you. It is friendly and respectful.",
+      "tryIt": "Try \"Thank you, Auntie\" after your next order.",
+      "hint": "A student who loves words.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "queue_culture",
+      "title": "Queue culture",
+      "district": "teck_lim",
+      "icon": "icon_queue",
+      "taughtBy": "goh",
+      "body": "People queue patiently for good food, and a long line is often taken as a sign that a stall is worth the wait. Cutting in is frowned upon.",
+      "tryIt": "Decide your order before you reach the front.",
+      "hint": "A hawker who flips dough.",
+      "reviewStatus": "needs Singaporean review"
+    }
+  ]
+}

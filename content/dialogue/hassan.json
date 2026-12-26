@@ -1,0 +1,86 @@
+{
+  "id": "hassan",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Welcome to Teck Lim station. Is this your first visit?"
+      ],
+      "choices": [
+        {
+          "text": "Any tips for queues?",
+          "next": "teach"
+        },
+        {
+          "text": "Where is breakfast?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "Please queue beside the train doors and let passengers alight first.",
+        "You will find people queue at the food stalls too. Join at the back."
+      ],
+      "unlock": "queue_culture"
+    },
+    "small": {
+      "lines": [
+        "Walk straight up from the station. The hawker centre is just ahead."
+      ],
+      "choices": [
+        {
+          "text": "Any tips for queues?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": [
+        "Hello again. Have a pleasant day."
+      ],
+      "choices": [
+        {
+          "text": "Any tips for queues?",
+          "next": "teach"
+        },
+        {
+          "text": "Where is breakfast?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": [
+        "Bye bye."
+      ]
+    }
+  },
+  "chatter": [
+    "Trains are running well.",
+    "Please mind the gap.",
+    "Have a good day."
+  ]
+}

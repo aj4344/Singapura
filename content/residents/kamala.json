@@ -1,0 +1,141 @@
+{
+  "id": "kamala",
+  "name": "Auntie Kamala",
+  "pronouns": "she/her",
+  "age": 68,
+  "role": "retiree",
+  "title": "Retiree, leads tai chi",
+  "bio": "Leads the morning tai chi group and scolds anyone who skips breakfast.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_2",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "bun",
+    "hairColor": "bone",
+    "top": "orchid",
+    "accent": "pink",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "none",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "floor",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.05
+  },
+  "dialogueId": "kamala",
+  "psychologyId": "kamala",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:00",
+        "district": "teck_lim",
+        "spot": "taichi_1",
+        "activity": "taichi"
+      },
+      {
+        "time": "07:30",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "dessert"
+        }
+      },
+      {
+        "time": "08:45",
+        "district": "teck_lim",
+        "spot": "chess_2",
+        "activity": "chess"
+      },
+      {
+        "time": "12:30",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "noodle"
+        }
+      },
+      {
+        "time": "13:45",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "home"
+      },
+      {
+        "time": "17:15",
+        "district": "teck_lim",
+        "spot": "bench_1",
+        "activity": "sit"
+      },
+      {
+        "time": "19:30",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:00",
+        "district": "teck_lim",
+        "spot": "taichi_1",
+        "activity": "taichi"
+      },
+      {
+        "time": "08:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "kopi"
+        }
+      },
+      {
+        "time": "09:15",
+        "district": "teck_lim",
+        "spot": "deck_2",
+        "activity": "chat"
+      },
+      {
+        "time": "11:30",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "home"
+      },
+      {
+        "time": "17:15",
+        "district": "teck_lim",
+        "spot": "bench_1",
+        "activity": "sit"
+      },
+      {
+        "time": "19:30",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "home"
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "raju",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "rainy",
+      "if": {
+        "weather": [
+          "rain"
+        ]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "New face! Sit, sit. First time here, is it?",
+        "You drink kopi or not?"
+      ],
+      "choices": [
+        {
+          "text": "How do I order kopi?",
+          "next": "teach"
+        },
+        {
+          "text": "How is business?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "Kopi got milk. Kopi-O black. Kopi-C is evaporated milk, very smooth.",
+        "Too sweet? Say siew dai. No sugar, say kosong. Iced is peng. Easy lah."
+      ],
+      "unlock": "kopi"
+    },
+    "small": {
+      "lines": [
+        "Morning rush is the best. Everybody half asleep, but very polite."
+      ],
+      "choices": [
+        {
+          "text": "How do I order kopi?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": [
+        {
+          "text": "Good morning! The usual, or something new?",
+          "if": {
+            "time": [
+              "morning"
+            ]
+          }
+        },
+        "Back again. Good, good."
+      ],
+      "choices": [
+        {
+          "text": "How do I order kopi?",
+          "next": "teach"
+        },
+        {
+          "text": "How is business?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": [
+        "Bye bye."
+      ]
+    },
+    "rainy": {
+      "lines": [
+        "Wah, rain so heavy. Sit under here until it stops lah."
+      ],
+      "choices": [
+        {
+          "text": "How do I order kopi?",
+          "next": "teach"
+        },
+        {
+          "text": "How is business?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": [
+    "Kopi ready!",
+    "Today very busy sia.",
+    "Siew dai, coming up."
+  ]
+}
