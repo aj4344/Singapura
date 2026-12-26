@@ -11,5 +11,84 @@
   "stationSpot": "station",
   "explorable": true,
   "features": {},
-  "places": {}
+  "places": {
+    "hawker": {
+      "entry": "h_entry",
+      "trayReturn": "h_tray",
+      "waitSpot": "h_wait",
+      "stalls": [
+        {
+          "id": "kopi",
+          "name": "Void Deck Kopi",
+          "operator": "raju",
+          "cookSpot": "kopi_cook",
+          "queueSpots": ["kopi_q0", "kopi_q1", "kopi_q2", "kopi_q3"]
+        },
+        {
+          "id": "nasi",
+          "name": "Green Leaf Nasi Lemak",
+          "operator": "mei",
+          "cookSpot": "nasi_cook",
+          "queueSpots": ["nasi_q0", "nasi_q1", "nasi_q2", "nasi_q3"]
+        },
+        {
+          "id": "chicken",
+          "name": "Happy Rooster Rice",
+          "operator": "farid",
+          "cookSpot": "chicken_cook",
+          "queueSpots": ["chicken_q0", "chicken_q1", "chicken_q2", "chicken_q3"]
+        },
+        {
+          "id": "noodle",
+          "name": "Busy Wok Noodles",
+          "operator": "devi",
+          "cookSpot": "noodle_cook",
+          "queueSpots": ["noodle_q0", "noodle_q1", "noodle_q2", "noodle_q3"]
+        },
+        {
+          "id": "prata",
+          "name": "Golden Flip Prata",
+          "operator": "goh",
+          "cookSpot": "prata_cook",
+          "queueSpots": ["prata_q0", "prata_q1", "prata_q2", "prata_q3"]
+        },
+        {
+          "id": "dessert",
+          "name": "Cool Corner Desserts",
+          "operator": "siti",
+          "cookSpot": "dessert_cook",
+          "queueSpots": ["dessert_q0", "dessert_q1", "dessert_q2", "dessert_q3"]
+        }
+      ],
+      "seats": [
+        "seat_1w",
+        "seat_1e",
+        "seat_1n",
+        "seat_1s",
+        "seat_2w",
+        "seat_2e",
+        "seat_2n",
+        "seat_2s",
+        "seat_3w",
+        "seat_3e",
+        "seat_3n",
+        "seat_3s",
+        "seat_4w",
+        "seat_4e",
+        "seat_4n",
+        "seat_4s",
+        "seat_5w",
+        "seat_5e",
+        "seat_5n",
+        "seat_5s",
+        "seat_6w",
+        "seat_6e",
+        "seat_6n",
+        "seat_6s"
+      ],
+      "servingMinutes": [1.5, 3],
+      "eatingMinutes": [16, 26]
+    }
+  },
+  "greeter": "hassan"
 }

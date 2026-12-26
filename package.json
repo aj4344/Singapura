@@ -15,11 +15,13 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx tools/validate-content.ts",
     "maps": "tsx tools/maps/build-all.ts",
+    "content:review": "tsx tools/content-review.ts",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test",
+    "screenshots": "playwright test -c playwright.screenshots.config.ts",
     "sim:headless": "tsx tools/sim-headless.ts"
   },
   "dependencies": {

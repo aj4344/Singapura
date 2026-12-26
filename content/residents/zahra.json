@@ -1,0 +1,75 @@
+{
+  "id": "zahra",
+  "name": "Mdm Zahra",
+  "pronouns": "she/her",
+  "age": 48,
+  "role": "textile_seller",
+  "title": "Textile seller",
+  "bio": "Can match any shade from memory, and gets very busy in the weeks before Hari Raya.",
+  "homeDistrict": "kampong_glam",
+  "homeSpot": "door_1",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "headscarf",
+    "hairColor": "teal",
+    "top": "orchid",
+    "accent": "kaya",
+    "bottom": "orchid",
+    "bottomStyle": "dress",
+    "shoes": "ink",
+    "prop": "none",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": {
+    "background": "pink",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.0
+  },
+  "dialogueId": "zahra",
+  "psychologyId": "zahra",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "kampong_glam",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "08:00",
+        "district": "kampong_glam",
+        "spot": "shop_front",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "kampong_glam",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "kampong_glam",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "08:00",
+        "district": "kampong_glam",
+        "spot": "shop_front",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "kampong_glam",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ]
+  }
+}

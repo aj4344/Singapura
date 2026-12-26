@@ -1,0 +1,119 @@
+{
+  "id": "jasmine",
+  "name": "Jasmine",
+  "pronouns": "she/her",
+  "age": 24,
+  "role": "artist",
+  "title": "Street sketch artist",
+  "bio": "Sketches passers-by and collects the little words people end their sentences with.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_7",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "long",
+    "hairColor": "orchid",
+    "top": "pink",
+    "accent": "bone",
+    "bottom": "night",
+    "bottomStyle": "skirt",
+    "shoes": "ink",
+    "prop": "tote",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "mint",
+    "expression": "grin"
+  },
+  "voice": {
+    "pitch": 1.3
+  },
+  "dialogueId": "jasmine",
+  "psychologyId": "jasmine",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:50",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "prata"
+        }
+      },
+      {
+        "time": "08:30",
+        "district": "chinatown",
+        "spot": "sketch_spot",
+        "activity": "paint"
+      },
+      {
+        "time": "13:00",
+        "district": "chinatown",
+        "spot": "bench_1",
+        "activity": "sit"
+      },
+      {
+        "time": "14:00",
+        "district": "chinatown",
+        "spot": "sketch_spot",
+        "activity": "paint"
+      },
+      {
+        "time": "20:00",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "sleep"
+      },
+      {
+        "time": "09:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "prata"
+        }
+      },
+      {
+        "time": "09:40",
+        "district": "chinatown",
+        "spot": "sketch_spot",
+        "activity": "paint"
+      },
+      {
+        "time": "20:00",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "home"
+      }
+    ]
+  }
+}

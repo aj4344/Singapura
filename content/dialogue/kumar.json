@@ -1,0 +1,97 @@
+{
+  "id": "kumar",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "special",
+      "if": {
+        "weekend": true
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Hello. Watch your step, this bit is still being finished."],
+      "choices": [
+        {
+          "text": "What about your day off?",
+          "next": "teach0"
+        },
+        {
+          "text": "What are you building?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Sunday I take the train to meet friends from home.",
+        "We eat together, talk, and run our errands. It is the best day of the week."
+      ],
+      "unlock": "rest_days"
+    },
+    "small": {
+      "lines": ["A covered walkway. When the rain comes, you can thank me."],
+      "choices": [
+        {
+          "text": "What about your day off?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Hello again, friend."],
+      "choices": [
+        {
+          "text": "What about your day off?",
+          "next": "teach0"
+        },
+        {
+          "text": "What are you building?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "special": {
+      "lines": ["Rest day. No helmet, just food and friends."],
+      "choices": [
+        {
+          "text": "What about your day off?",
+          "next": "teach0"
+        },
+        {
+          "text": "What are you building?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Nearly done.", "Rain coming, maybe.", "Sunday soon."]
+}

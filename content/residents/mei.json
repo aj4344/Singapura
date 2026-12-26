@@ -1,0 +1,75 @@
+{
+  "id": "mei",
+  "name": "Auntie Mei",
+  "pronouns": "she/her",
+  "age": 66,
+  "role": "hawker",
+  "title": "Nasi lemak hawker",
+  "bio": "Cooks coconut rice from a recipe she keeps only in her head.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_2",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bun",
+    "hairColor": "night",
+    "top": "pink",
+    "accent": "bone",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "floor",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.2
+  },
+  "dialogueId": "mei",
+  "psychologyId": "mei",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "nasi_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "nasi_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_2",
+        "activity": "home"
+      }
+    ]
+  }
+}

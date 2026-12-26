@@ -1,0 +1,97 @@
+{
+  "id": "rachel",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "late",
+      "if": {
+        "time": ["night"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Sorry, I have one eye on the clock. Are you new around here?"],
+      "choices": [
+        {
+          "text": "Why the tissue packet?",
+          "next": "teach"
+        },
+        {
+          "text": "Off to work?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "That is my seat. When it is crowded, we leave a tissue packet to reserve it.",
+        "It is called choping. Put yours down first, then queue."
+      ],
+      "unlock": "chope"
+    },
+    "small": {
+      "lines": ["Yes, on the green line into town. The trains are packed at this hour."],
+      "choices": [
+        {
+          "text": "Why the tissue packet?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Hello again. Found a seat?"],
+      "choices": [
+        {
+          "text": "Why the tissue packet?",
+          "next": "teach"
+        },
+        {
+          "text": "Off to work?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "late": {
+      "lines": ["Long day. I am only here for noodles and then bed."],
+      "choices": [
+        {
+          "text": "Why the tissue packet?",
+          "next": "teach"
+        },
+        {
+          "text": "Off to work?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["I choped a table already.", "Running late again.", "Kopi first, emails later."]
+}

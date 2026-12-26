@@ -1,0 +1,71 @@
+{
+  "id": "mei",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Come, come. Eaten or not? Young people skip meals too much."],
+      "choices": [
+        {
+          "text": "What do I do after?",
+          "next": "teach"
+        },
+        {
+          "text": "What is nasi lemak?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": ["Finish, then take your tray to the return station. Do not leave it for others."],
+      "unlock": "tray_return"
+    },
+    "small": {
+      "lines": ["Rice cooked in coconut milk, with sambal, anchovies, peanuts and egg."],
+      "choices": [
+        {
+          "text": "What do I do after?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Eaten already? Good child."],
+      "choices": [
+        {
+          "text": "What do I do after?",
+          "next": "teach"
+        },
+        {
+          "text": "What is nasi lemak?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Rice smells nice today.", "Sambal not too spicy lah.", "So many people liao."]
+}

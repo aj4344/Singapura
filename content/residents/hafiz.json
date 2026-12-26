@@ -1,0 +1,119 @@
+{
+  "id": "hafiz",
+  "name": "Hafiz",
+  "pronouns": "he/him",
+  "age": 30,
+  "role": "artist",
+  "title": "Mural painter",
+  "bio": "Paints walls in the lanes and listens to older neighbours to decide what goes on them.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_5",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "curly",
+    "hairColor": "ink",
+    "top": "leaf",
+    "accent": "kaya",
+    "bottom": "night",
+    "bottomStyle": "shorts",
+    "shoes": "ink",
+    "prop": "tote",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "kaya",
+    "expression": "grin"
+  },
+  "voice": {
+    "pitch": 0.95
+  },
+  "dialogueId": "hafiz",
+  "psychologyId": "hafiz",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:10",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "nasi"
+        }
+      },
+      {
+        "time": "07:55",
+        "district": "kampong_glam",
+        "spot": "mural_1",
+        "activity": "paint"
+      },
+      {
+        "time": "12:30",
+        "district": "kampong_glam",
+        "spot": "cafe_seat",
+        "activity": "sit"
+      },
+      {
+        "time": "13:30",
+        "district": "kampong_glam",
+        "spot": "mural_1",
+        "activity": "paint"
+      },
+      {
+        "time": "19:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "sleep"
+      },
+      {
+        "time": "08:40",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "nasi"
+        }
+      },
+      {
+        "time": "09:25",
+        "district": "kampong_glam",
+        "spot": "mural_1",
+        "activity": "paint"
+      },
+      {
+        "time": "19:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "home"
+      }
+    ]
+  }
+}

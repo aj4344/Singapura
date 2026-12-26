@@ -1,0 +1,97 @@
+{
+  "id": "goh",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "rainy",
+      "if": {
+        "weather": ["rain"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Prata, plain or egg? Oh, you are just looking. Also can."],
+      "choices": [
+        {
+          "text": "Why is there a queue?",
+          "next": "teach"
+        },
+        {
+          "text": "Is it hard to flip?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "People here happily queue for good food. Long line means worth waiting.",
+        "Just join at the back and know your order. No cutting, hor."
+      ],
+      "unlock": "queue_culture"
+    },
+    "small": {
+      "lines": ["First hundred times, yes. After that the hand knows by itself."],
+      "choices": [
+        {
+          "text": "Why is there a queue?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Back for prata? Queue starts there."],
+      "choices": [
+        {
+          "text": "Why is there a queue?",
+          "next": "teach"
+        },
+        {
+          "text": "Is it hard to flip?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "rainy": {
+      "lines": ["Rain makes people hungry, I tell you."],
+      "choices": [
+        {
+          "text": "Why is there a queue?",
+          "next": "teach"
+        },
+        {
+          "text": "Is it hard to flip?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Next, please!", "Crispy one coming.", "Sold out soon liao."]
+}

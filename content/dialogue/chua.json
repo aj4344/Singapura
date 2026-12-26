@@ -1,0 +1,111 @@
+{
+  "id": "chua",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "special",
+      "if": {
+        "weather": ["rain"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Come, come, have a look. No need to buy, look also can."],
+      "choices": [
+        {
+          "text": "What are these houses?",
+          "next": "teach0"
+        },
+        {
+          "text": "Why so much red?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Shophouses. Shop downstairs, family upstairs.",
+        "The covered path in front is the five-foot way. Everyone shares it, so keep it clear."
+      ],
+      "unlock": "shophouses",
+      "choices": [
+        {
+          "text": "Why so much red?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach1": {
+      "lines": [
+        "For Chinese New Year, in January or February. Red is for good luck.",
+        "Families eat a reunion dinner, visit relatives, and bring mandarin oranges."
+      ],
+      "unlock": "chinese_new_year",
+      "choices": [
+        {
+          "text": "What are these houses?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Back already? Good good."],
+      "choices": [
+        {
+          "text": "What are these houses?",
+          "next": "teach0"
+        },
+        {
+          "text": "Why so much red?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "special": {
+      "lines": ["Quick, stand under the five-foot way. Rain coming down."],
+      "choices": [
+        {
+          "text": "What are these houses?",
+          "next": "teach0"
+        },
+        {
+          "text": "Why so much red?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Lanterns, very nice one.", "Look also can.", "Today good crowd."]
+}

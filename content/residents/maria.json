@@ -1,0 +1,125 @@
+{
+  "id": "maria",
+  "name": "Maria",
+  "pronouns": "she/her",
+  "age": 33,
+  "role": "domestic_helper",
+  "title": "Home helper",
+  "bio": "Looks after a family on weekdays and saves her best stories for friends on Sunday.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_8",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "ponytail",
+    "hairColor": "ink",
+    "top": "pink",
+    "accent": "bone",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "tote",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "sky",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.2
+  },
+  "dialogueId": "maria",
+  "psychologyId": "maria",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_8",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:20",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "chicken"
+        }
+      },
+      {
+        "time": "08:00",
+        "district": "teck_lim",
+        "spot": "shop_front",
+        "activity": "stand"
+      },
+      {
+        "time": "09:30",
+        "district": "teck_lim",
+        "spot": "bench_1",
+        "activity": "phone"
+      },
+      {
+        "time": "11:30",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "noodle"
+        }
+      },
+      {
+        "time": "12:15",
+        "district": "teck_lim",
+        "spot": "play_1",
+        "activity": "chat"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_8",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_8",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:30",
+        "district": "little_india",
+        "spot": "meet_1",
+        "activity": "chat"
+      },
+      {
+        "time": "13:00",
+        "district": "little_india",
+        "spot": "bench_1",
+        "activity": "sit"
+      },
+      {
+        "time": "14:00",
+        "district": "little_india",
+        "spot": "meet_1",
+        "activity": "chat"
+      },
+      {
+        "time": "19:30",
+        "district": "teck_lim",
+        "spot": "door_8",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_8",
+        "activity": "home"
+      }
+    ]
+  }
+}

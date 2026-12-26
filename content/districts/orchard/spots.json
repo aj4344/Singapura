@@ -1,14 +1,117 @@
 [
   {
     "id": "station",
-    "x": 15,
-    "y": 3,
+    "x": 14,
+    "y": 44,
     "kind": "station"
   },
   {
     "id": "station_exit",
-    "x": 15,
-    "y": 4,
+    "x": 14,
+    "y": 45,
     "kind": "spawn"
+  },
+  {
+    "id": "clinic",
+    "x": 25,
+    "y": 19,
+    "kind": "door",
+    "shelter": true
+  },
+  {
+    "id": "window_1",
+    "x": 7,
+    "y": 14,
+    "kind": "poi",
+    "facing": "left"
+  },
+  {
+    "id": "window_2",
+    "x": 22,
+    "y": 26,
+    "kind": "poi",
+    "facing": "right"
+  },
+  {
+    "id": "bench_1",
+    "x": 10,
+    "y": 17,
+    "kind": "bench",
+    "facing": "down"
+  },
+  {
+    "id": "route_1",
+    "x": 10,
+    "y": 5,
+    "kind": "route"
+  },
+  {
+    "id": "route_2",
+    "x": 10,
+    "y": 39,
+    "kind": "route"
+  },
+  {
+    "id": "site_1",
+    "x": 20,
+    "y": 39,
+    "kind": "work",
+    "facing": "up"
+  },
+  {
+    "id": "sh_1",
+    "x": 6,
+    "y": 8,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_2",
+    "x": 11,
+    "y": 8,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_3",
+    "x": 22,
+    "y": 8,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_4",
+    "x": 6,
+    "y": 20,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_5",
+    "x": 22,
+    "y": 20,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_6",
+    "x": 6,
+    "y": 32,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_7",
+    "x": 11,
+    "y": 32,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_8",
+    "x": 22,
+    "y": 32,
+    "kind": "shelter",
+    "shelter": true
   }
 ]

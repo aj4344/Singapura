@@ -1,0 +1,97 @@
+{
+  "id": "nathan",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "late",
+      "if": {
+        "time": ["night"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Hello. I do not think we have met. I live in the block behind."],
+      "choices": [
+        {
+          "text": "What is it like living here?",
+          "next": "teach"
+        },
+        {
+          "text": "Long shift?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "Most of us live in HDB flats, public housing. Everything is close by.",
+        "There are shops downstairs, covered walkways and a playground for my son."
+      ],
+      "unlock": "hdb_living"
+    },
+    "small": {
+      "lines": ["Twelve hours some days. Breakfast here keeps me standing."],
+      "choices": [
+        {
+          "text": "What is it like living here?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Good to see you. Settling in all right?"],
+      "choices": [
+        {
+          "text": "What is it like living here?",
+          "next": "teach"
+        },
+        {
+          "text": "Long shift?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "late": {
+      "lines": ["I am nearly asleep on my feet. Ask me anything quickly."],
+      "choices": [
+        {
+          "text": "What is it like living here?",
+          "next": "teach"
+        },
+        {
+          "text": "Long shift?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Early shift tomorrow.", "My son wants a bicycle.", "Lift was slow today."]
+}

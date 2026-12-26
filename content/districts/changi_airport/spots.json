@@ -1,14 +1,45 @@
 [
   {
     "id": "station",
-    "x": 10,
-    "y": 3,
+    "x": 9,
+    "y": 30,
     "kind": "station"
   },
   {
     "id": "station_exit",
-    "x": 10,
-    "y": 4,
+    "x": 9,
+    "y": 31,
     "kind": "spawn"
+  },
+  {
+    "id": "arrival",
+    "x": 9,
+    "y": 16,
+    "kind": "spawn"
+  },
+  {
+    "id": "info_desk",
+    "x": 9,
+    "y": 14,
+    "kind": "work",
+    "facing": "down"
+  },
+  {
+    "id": "staff_door",
+    "x": 2,
+    "y": 9,
+    "kind": "door"
+  },
+  {
+    "id": "look_1",
+    "x": 5,
+    "y": 11,
+    "kind": "poi"
+  },
+  {
+    "id": "look_2",
+    "x": 15,
+    "y": 11,
+    "kind": "poi"
   }
 ]

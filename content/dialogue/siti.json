@@ -1,0 +1,97 @@
+{
+  "id": "siti",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "rainy",
+      "if": {
+        "weather": ["rain"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Hello! Something cold? The ice kachang is very popular."],
+      "choices": [
+        {
+          "text": "Tell me about hawkers.",
+          "next": "teach"
+        },
+        {
+          "text": "What is good today?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "So many stalls, one set of tables. Everybody eats together.",
+        "In 2020 UNESCO listed our hawker culture. We were all very proud lor."
+      ],
+      "unlock": "hawker_culture"
+    },
+    "small": {
+      "lines": ["Today the red bean is nice and soft. Eat before it melts."],
+      "choices": [
+        {
+          "text": "Tell me about hawkers.",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["You again! Sit first, I shave the ice."],
+      "choices": [
+        {
+          "text": "Tell me about hawkers.",
+          "next": "teach"
+        },
+        {
+          "text": "What is good today?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "rainy": {
+      "lines": ["Rainy day, nobody wants ice. Still, I am here."],
+      "choices": [
+        {
+          "text": "Tell me about hawkers.",
+          "next": "teach"
+        },
+        {
+          "text": "What is good today?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Extra jelly for you.", "So hot today, hor?", "Ice finishing fast."]
+}

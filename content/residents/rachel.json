@@ -1,0 +1,130 @@
+{
+  "id": "rachel",
+  "name": "Rachel",
+  "pronouns": "she/her",
+  "age": 29,
+  "role": "office_worker",
+  "title": "Office worker",
+  "bio": "Always five minutes from being late, and never skips breakfast.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_7",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bob",
+    "hairColor": "ink",
+    "top": "bone",
+    "accent": "teal",
+    "bottom": "night",
+    "bottomStyle": "skirt",
+    "shoes": "ink",
+    "prop": "lanyard",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "sky",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.2
+  },
+  "dialogueId": "rachel",
+  "psychologyId": "rachel",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:40",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "kopi"
+        }
+      },
+      {
+        "time": "07:40",
+        "district": "marina_bay",
+        "spot": "office",
+        "activity": "inside"
+      },
+      {
+        "time": "18:45",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "noodle"
+        }
+      },
+      {
+        "time": "19:50",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "sleep"
+      },
+      {
+        "time": "08:30",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "prata"
+        }
+      },
+      {
+        "time": "09:30",
+        "district": "teck_lim",
+        "spot": "bench_1",
+        "activity": "phone"
+      },
+      {
+        "time": "12:10",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": true,
+          "stall": "chicken"
+        }
+      },
+      {
+        "time": "13:20",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "home"
+      },
+      {
+        "time": "16:00",
+        "district": "teck_lim",
+        "spot": "walk_2",
+        "activity": "stroll",
+        "options": {
+          "route": ["walk_2", "walk_5"]
+        }
+      },
+      {
+        "time": "19:00",
+        "district": "teck_lim",
+        "spot": "door_7",
+        "activity": "home"
+      }
+    ]
+  }
+}

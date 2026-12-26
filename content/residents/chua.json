@@ -1,0 +1,75 @@
+{
+  "id": "chua",
+  "name": "Mrs Chua",
+  "pronouns": "she/her",
+  "age": 63,
+  "role": "shopkeeper",
+  "title": "Street market shopkeeper",
+  "bio": "Has run the same stall for thirty years and knows which family wants which decoration.",
+  "homeDistrict": "chinatown",
+  "homeSpot": "door_1",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bun",
+    "hairColor": "bone",
+    "top": "red",
+    "accent": "kaya",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": {
+    "background": "pink",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.0
+  },
+  "dialogueId": "chua",
+  "psychologyId": "chua",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "chinatown",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:30",
+        "district": "chinatown",
+        "spot": "market_1",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "chinatown",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "chinatown",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:30",
+        "district": "chinatown",
+        "spot": "market_1",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "chinatown",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ]
+  }
+}

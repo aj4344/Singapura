@@ -1,0 +1,75 @@
+{
+  "id": "goh",
+  "name": "Mr Goh",
+  "pronouns": "he/him",
+  "age": 61,
+  "role": "hawker",
+  "title": "Prata stall hawker",
+  "bio": "Flips dough with one hand and hums old songs while the griddle heats.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_5",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bald",
+    "hairColor": "night",
+    "top": "sky",
+    "accent": "bone",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": {
+    "background": "sky",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 0.85
+  },
+  "dialogueId": "goh",
+  "psychologyId": "goh",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "prata_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "prata_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_5",
+        "activity": "home"
+      }
+    ]
+  }
+}

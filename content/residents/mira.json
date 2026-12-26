@@ -1,0 +1,51 @@
+{
+  "id": "mira",
+  "name": "Mira",
+  "pronouns": "she/her",
+  "age": 31,
+  "role": "airport_staff",
+  "title": "Arrival hall staff",
+  "bio": "Has welcomed thousands of new students and still remembers being nervous on her own first day abroad.",
+  "homeDistrict": "changi_airport",
+  "homeSpot": "staff_door",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "bun",
+    "hairColor": "ink",
+    "top": "teal",
+    "accent": "bone",
+    "bottom": "night",
+    "bottomStyle": "skirt",
+    "shoes": "ink",
+    "prop": "lanyard",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "floor",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.15
+  },
+  "dialogueId": "mira",
+  "psychologyId": "mira",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "changi_airport",
+        "spot": "info_desk",
+        "activity": "work"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "changi_airport",
+        "spot": "info_desk",
+        "activity": "work"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "farid",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Hi, hi. Sorry, rice just cooked. Give me one second."],
+      "choices": [
+        {
+          "text": "People leave tissues?",
+          "next": "teach"
+        },
+        {
+          "text": "New at this?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": ["Yes, that means the seat is choped, reserved. Please do not sit there."],
+      "unlock": "chope"
+    },
+    "small": {
+      "lines": ["One year only. My uncle ran this stall. I am still learning his sauce."],
+      "choices": [
+        {
+          "text": "People leave tissues?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Hello! Want to try the chilli?"],
+      "choices": [
+        {
+          "text": "People leave tissues?",
+          "next": "teach"
+        },
+        {
+          "text": "New at this?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Sauce turned out well!", "Lunch crowd coming.", "Need more cucumber."]
+}

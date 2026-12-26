@@ -41,7 +41,7 @@ export class ArtGalleryScene extends Phaser.Scene {
     const sample = FONT_CHARS.join('');
     const t2 = pixelText(this, 8, this.y, sample, { scale: 2, maxWidth: GAME_W - 16 });
     this.y += t2.height + 8;
-    const t3 = pixelText(this, 8, this.y, 'Chope! Kopi-O siew dai.', {
+    const t3 = pixelText(this, 8, this.y, t('gallery.sample'), {
       scale: 3,
       maxWidth: GAME_W - 16,
       color: 'kaya',

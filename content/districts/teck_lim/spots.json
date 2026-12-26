@@ -1,14 +1,820 @@
 [
   {
     "id": "station",
-    "x": 15,
-    "y": 3,
-    "kind": "station"
+    "x": 16,
+    "y": 44,
+    "kind": "station",
+    "shelter": true,
+    "facing": "down"
   },
   {
     "id": "station_exit",
-    "x": 15,
-    "y": 4,
+    "x": 14,
+    "y": 45,
     "kind": "spawn"
+  },
+  {
+    "id": "door_1",
+    "x": 2,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "door_2",
+    "x": 4,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "door_3",
+    "x": 6,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "door_4",
+    "x": 12,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "door_5",
+    "x": 14,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "door_6",
+    "x": 16,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "door_7",
+    "x": 22,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "door_8",
+    "x": 24,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "door_9",
+    "x": 26,
+    "y": 6,
+    "kind": "door",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "kopi_cook",
+    "x": 4,
+    "y": 16,
+    "kind": "stall",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "kopi_q0",
+    "x": 4,
+    "y": 18,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "kopi_q1",
+    "x": 4,
+    "y": 19,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "kopi_q2",
+    "x": 4,
+    "y": 20,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "kopi_q3",
+    "x": 4,
+    "y": 21,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "nasi_cook",
+    "x": 8,
+    "y": 16,
+    "kind": "stall",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "nasi_q0",
+    "x": 8,
+    "y": 18,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "nasi_q1",
+    "x": 8,
+    "y": 19,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "nasi_q2",
+    "x": 8,
+    "y": 20,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "nasi_q3",
+    "x": 8,
+    "y": 21,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "chicken_cook",
+    "x": 12,
+    "y": 16,
+    "kind": "stall",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "chicken_q0",
+    "x": 12,
+    "y": 18,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "chicken_q1",
+    "x": 12,
+    "y": 19,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "chicken_q2",
+    "x": 12,
+    "y": 20,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "chicken_q3",
+    "x": 12,
+    "y": 21,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "noodle_cook",
+    "x": 16,
+    "y": 16,
+    "kind": "stall",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "noodle_q0",
+    "x": 16,
+    "y": 18,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "noodle_q1",
+    "x": 16,
+    "y": 19,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "noodle_q2",
+    "x": 16,
+    "y": 20,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "noodle_q3",
+    "x": 16,
+    "y": 21,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "prata_cook",
+    "x": 20,
+    "y": 16,
+    "kind": "stall",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "prata_q0",
+    "x": 20,
+    "y": 18,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "prata_q1",
+    "x": 20,
+    "y": 19,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "prata_q2",
+    "x": 20,
+    "y": 20,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "prata_q3",
+    "x": 20,
+    "y": 21,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "dessert_cook",
+    "x": 24,
+    "y": 16,
+    "kind": "stall",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "dessert_q0",
+    "x": 24,
+    "y": 18,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "dessert_q1",
+    "x": 24,
+    "y": 19,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "dessert_q2",
+    "x": 24,
+    "y": 20,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "dessert_q3",
+    "x": 24,
+    "y": 21,
+    "kind": "queue",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "h_entry",
+    "x": 13,
+    "y": 23,
+    "kind": "hawker_entry",
+    "shelter": true
+  },
+  {
+    "id": "h_wait",
+    "x": 17,
+    "y": 23,
+    "kind": "poi",
+    "shelter": true
+  },
+  {
+    "id": "h_tray",
+    "x": 26,
+    "y": 26,
+    "kind": "tray_return",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "seat_1w",
+    "x": 5,
+    "y": 25,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "right"
+  },
+  {
+    "id": "seat_1e",
+    "x": 7,
+    "y": 25,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "seat_1n",
+    "x": 6,
+    "y": 24,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "seat_1s",
+    "x": 6,
+    "y": 26,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "seat_2w",
+    "x": 10,
+    "y": 25,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "right"
+  },
+  {
+    "id": "seat_2e",
+    "x": 12,
+    "y": 25,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "seat_2n",
+    "x": 11,
+    "y": 24,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "seat_2s",
+    "x": 11,
+    "y": 26,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "seat_3w",
+    "x": 18,
+    "y": 25,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "right"
+  },
+  {
+    "id": "seat_3e",
+    "x": 20,
+    "y": 25,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "seat_3n",
+    "x": 19,
+    "y": 24,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "seat_3s",
+    "x": 19,
+    "y": 26,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "seat_4w",
+    "x": 5,
+    "y": 30,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "right"
+  },
+  {
+    "id": "seat_4e",
+    "x": 7,
+    "y": 30,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "seat_4n",
+    "x": 6,
+    "y": 29,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "seat_4s",
+    "x": 6,
+    "y": 31,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "seat_5w",
+    "x": 10,
+    "y": 30,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "right"
+  },
+  {
+    "id": "seat_5e",
+    "x": 12,
+    "y": 30,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "seat_5n",
+    "x": 11,
+    "y": 29,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "seat_5s",
+    "x": 11,
+    "y": 31,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "seat_6w",
+    "x": 18,
+    "y": 30,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "right"
+  },
+  {
+    "id": "seat_6e",
+    "x": 20,
+    "y": 30,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "seat_6n",
+    "x": 19,
+    "y": 29,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "seat_6s",
+    "x": 19,
+    "y": 31,
+    "kind": "seat",
+    "shelter": true,
+    "facing": "up"
+  },
+  {
+    "id": "chess_1",
+    "x": 3,
+    "y": 8,
+    "kind": "bench",
+    "shelter": true,
+    "facing": "right"
+  },
+  {
+    "id": "chess_2",
+    "x": 5,
+    "y": 8,
+    "kind": "bench",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "chess_3",
+    "x": 22,
+    "y": 8,
+    "kind": "bench",
+    "shelter": true,
+    "facing": "right"
+  },
+  {
+    "id": "chess_4",
+    "x": 24,
+    "y": 8,
+    "kind": "bench",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "deck_1",
+    "x": 2,
+    "y": 10,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "deck_2",
+    "x": 7,
+    "y": 10,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "deck_3",
+    "x": 10,
+    "y": 10,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "deck_4",
+    "x": 14,
+    "y": 10,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "deck_5",
+    "x": 18,
+    "y": 10,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "deck_6",
+    "x": 26,
+    "y": 10,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "walk_1",
+    "x": 4,
+    "y": 13,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "walk_2",
+    "x": 8,
+    "y": 13,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "walk_3",
+    "x": 12,
+    "y": 13,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "walk_4",
+    "x": 17,
+    "y": 13,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "walk_5",
+    "x": 21,
+    "y": 13,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "walk_6",
+    "x": 25,
+    "y": 13,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "covered_1",
+    "x": 5,
+    "y": 34,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "covered_2",
+    "x": 11,
+    "y": 34,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "covered_3",
+    "x": 17,
+    "y": 34,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "covered_4",
+    "x": 23,
+    "y": 34,
+    "kind": "shelter",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "taichi_1",
+    "x": 9,
+    "y": 38,
+    "kind": "poi",
+    "facing": "down"
+  },
+  {
+    "id": "taichi_2",
+    "x": 11,
+    "y": 39,
+    "kind": "poi",
+    "facing": "down"
+  },
+  {
+    "id": "play_1",
+    "x": 4,
+    "y": 42,
+    "kind": "poi",
+    "facing": "down"
+  },
+  {
+    "id": "play_2",
+    "x": 7,
+    "y": 40,
+    "kind": "poi",
+    "facing": "down"
+  },
+  {
+    "id": "bench_1",
+    "x": 9,
+    "y": 42,
+    "kind": "bench",
+    "facing": "down"
+  },
+  {
+    "id": "bench_2",
+    "x": 10,
+    "y": 42,
+    "kind": "bench",
+    "facing": "down"
+  },
+  {
+    "id": "shop_counter",
+    "x": 22,
+    "y": 40,
+    "kind": "work",
+    "shelter": true,
+    "facing": "down"
+  },
+  {
+    "id": "shop_front",
+    "x": 24,
+    "y": 41,
+    "kind": "poi",
+    "shelter": true,
+    "facing": "left"
+  },
+  {
+    "id": "sweep_1",
+    "x": 3,
+    "y": 23,
+    "kind": "route",
+    "shelter": true
+  },
+  {
+    "id": "sweep_2",
+    "x": 10,
+    "y": 33,
+    "kind": "route",
+    "shelter": true
+  },
+  {
+    "id": "sweep_3",
+    "x": 27,
+    "y": 32,
+    "kind": "route",
+    "shelter": true
+  },
+  {
+    "id": "sweep_4",
+    "x": 20,
+    "y": 23,
+    "kind": "route",
+    "shelter": true
+  },
+  {
+    "id": "jog_1",
+    "x": 1,
+    "y": 36,
+    "kind": "route"
+  },
+  {
+    "id": "jog_2",
+    "x": 27,
+    "y": 36,
+    "kind": "route"
+  },
+  {
+    "id": "jog_3",
+    "x": 27,
+    "y": 45,
+    "kind": "route"
+  },
+  {
+    "id": "jog_4",
+    "x": 1,
+    "y": 45,
+    "kind": "route"
+  },
+  {
+    "id": "station_post",
+    "x": 18,
+    "y": 44,
+    "kind": "work",
+    "shelter": true,
+    "facing": "left"
   }
 ]

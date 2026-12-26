@@ -13,6 +13,10 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - Vite `base` is `/<repo>/` inside GitHub Actions (from `GITHUB_REPOSITORY`) and `./` elsewhere, so `vite preview` and any static host also work.
 - Schemas allow an empty card list; the "exactly 25 cards" rule is a unit test, so later phases can add cards freely.
 
+- `npm run maps` auto-discovers `tools/maps/<district>.ts`; each default-exports a map builder. The
+  generators themselves are M2 work.
+- The e2e smoke test builds with a relative base so it also works inside GitHub Actions.
+
 ## Simulation
 - Sim tick = 1/20 game minute (integer ticks); 30 ticks per real second at 1× gives the PRD's 16 real minutes per game day.
 - Day 0 is a Friday, so a first session sees weekday commuting and the weekend soon after.
@@ -46,3 +50,60 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - `spots.json` is the sim's source of truth for spots; the map's `spots` object layer mirrors it for Tiled, and validate checks they match.
 - Map layers: `ground`, `overhead` (roofs/canopies drawn above characters), `collision` tile layers; `objects` (decor), `spots`, `lights` object groups. `overhead` and `lights` are extra layers beyond the PRD's four.
 - The Merlion card icon is a water-spout motif, not the Merlion figure, to stay well clear of logo/icon use.
+
+## M2 Teck Lim
+- Night and dusk are a colour multiplied over the world, not a translucent layer: the layer turned the cream floors grey.
+- The player lives in `src/game`, not the sim: nothing in the city reacts to them yet except `talkStart`/`talkEnd`.
+- Talk range is 2.2 tiles so hawkers can be reached across their counters.
+- Lunch meals of residents who are in Teck Lim at midday are bunched around 12:15, so the tables fill.
+- The three commuter destinations got one door spot each; their maps are M4.
+- `ChatProvider` (scripted or AI replies) is left to M5; dialogue runs from `src/dialogue/runner.ts`.
+- Audio, saving, settings, the MRT map, the airport intro and the debug panel are not part of M2.
+- The closing "at home" card waits until all 25 cards exist (M4).
+
+## M3 MRT and Airport
+- The MRT map can be opened anywhere, but a ride only starts at a station, so players can plan from wherever they are.
+- The airport intro is an ordinary district rather than its own scene, so it needs no special code path for maps or residents.
+- The intro can be skipped with a button.
+
+## M4 Five districts
+- Some residents start very early (from 05:40) so no district is empty when the game begins at 06:30.
+- Districts share one street layout helper (`tools/lib/street.ts`); landmarks differ per district.
+
+## M5 Polish
+- The save holds the player's progress only; the city is rebuilt from seed and tick. Meals in progress are not kept.
+- With `?fresh` nothing is read from or written to the save; tests use it.
+- The second line of a chat appears after the first, and an overlapped bubble is removed: two bubbles on top of each other could not be read.
+- "Large" text applies to dialogue, choices, cards, tips and control help. HUD, menu rows and speech bubbles stay 2× so they fit.
+- The optional ambient music loop was left out.
+
+## Phase 1 summary
+
+**Built.** An arrival hall and six districts on a stylised MRT with transfers; 30 residents with routines, commuting, hawker queues, seat choping, tray return, rain shelter and chatter; branching dialogue and 25 culture cards; Culture Book; title, pause and settings, synthesised sound, save and continue, debug panel; optional chat interface, off by default; psychology placeholder behind `decide()`.
+
+**Cut or simplified.**
+- No ambient music loop (optional in the spec).
+- The airport is a district, not a separate scene.
+- A save does not restore the city's exact state, only the player's progress and the time.
+- "Large" text does not enlarge the HUD, menu rows or speech bubbles.
+- Code folders differ slightly from the spec: player movement is `src/game/player.ts`, not `src/game/input/`; there is no `conditions.ts` separate from the dialogue runner.
+
+**Known issues and untested.**
+- Not tried on a real phone, in Safari or on Windows.
+- Sounds are generated and the tests see them requested, but nobody has listened to them.
+- Residents do not react to the player walking into them.
+- Most people are home overnight, so there is little to do for about 6 real minutes of each day.
+- Optional chat has only been tested against a stand-in.
+- All cultural content awaits Singaporean review.
+- `.github/CODEOWNERS` still has a placeholder psychology username.
+- "Chope" is also the name of a Singapore booking company.
+
+**Measured** (26 Dec 2026, headless Chromium, 4 cores, 390×844 viewport at 3×): 59–60 fps in Teck Lim at lunch, at 16× speed and in rain. This is not a measurement of a phone. Production build: 1.8 MB on disk; first load about 446 KB compressed, plus one map of 1–3 KB compressed per district.
+
+**Five most valuable next steps.**
+1. Play it through on a phone and fix what feels slow or confusing.
+2. A Singaporean reviews `docs/CONTENT_REVIEW.md`.
+3. Decide the name, then merge and publish.
+4. Listen to the sounds and tune them; add the ambient loop if wanted.
+5. Start Phase 2 with the psychology team: agree the traits, then fill in `decide()`.
+

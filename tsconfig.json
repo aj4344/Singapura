@@ -17,5 +17,13 @@
     "noEmit": true,
     "allowImportingTsExtensions": false
   },
-  "include": ["src", "tools", "tests", "vite.config.ts", "vitest.config.ts", "playwright.config.ts"]
+  "include": [
+    "src",
+    "tools",
+    "tests",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "playwright.screenshots.config.ts"
+  ]
 }

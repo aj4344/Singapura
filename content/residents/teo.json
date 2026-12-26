@@ -1,0 +1,87 @@
+{
+  "id": "teo",
+  "name": "Uncle Teo",
+  "pronouns": "he/him",
+  "age": 69,
+  "role": "volunteer",
+  "title": "Temple volunteer",
+  "bio": "Sweeps the temple steps each morning and quietly helps visitors who look unsure.",
+  "homeDistrict": "chinatown",
+  "homeSpot": "door_2",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "short",
+    "hairColor": "bone",
+    "top": "kaya",
+    "accent": "night",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "broom",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "teal",
+    "expression": "calm"
+  },
+  "voice": {
+    "pitch": 0.85
+  },
+  "dialogueId": "teo",
+  "psychologyId": "teo",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "chinatown",
+        "spot": "door_2",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:30",
+        "district": "chinatown",
+        "spot": "temple_gate",
+        "activity": "sweep"
+      },
+      {
+        "time": "10:00",
+        "district": "chinatown",
+        "spot": "temple_side",
+        "activity": "stand"
+      },
+      {
+        "time": "21:00",
+        "district": "chinatown",
+        "spot": "door_2",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "chinatown",
+        "spot": "door_2",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:30",
+        "district": "chinatown",
+        "spot": "temple_gate",
+        "activity": "sweep"
+      },
+      {
+        "time": "10:00",
+        "district": "chinatown",
+        "spot": "temple_side",
+        "activity": "stand"
+      },
+      {
+        "time": "21:00",
+        "district": "chinatown",
+        "spot": "door_2",
+        "activity": "home"
+      }
+    ]
+  }
+}

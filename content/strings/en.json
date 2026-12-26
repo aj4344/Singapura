@@ -1,16 +1,120 @@
 {
   "title": {
     "name": "Chope",
-    "tagline": "A cosy explorer in a miniature Singapore"
+    "tagline": "A cosy explorer in a miniature Singapore",
+    "continue": "Continue",
+    "new": "New game",
+    "confirm": "Again to erase save"
   },
   "gallery": {
     "title": "Art gallery (debug)",
     "palette": "Palette",
     "font": "Font",
+    "sample": "Chope! Kopi-O siew dai.",
     "tiles": "Tiles",
     "icons": "Icons",
     "characters": "Characters",
     "portraits": "Portraits",
     "decor": "Decor"
+  },
+  "hud": {
+    "time": "{day} {time}",
+    "cards": "{got}/{total}"
+  },
+  "day": {
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun"
+  },
+  "weather": {
+    "cloudy": "Cloudy",
+    "rain": "Rain"
+  },
+  "hint": {
+    "keys": "Arrows or WASD to walk. E to talk. B book. M map.",
+    "touch": "Tap to walk. Tap a person to talk.",
+    "talk_keys": "Press E to talk.",
+    "talk_touch": "Tap a person to talk.",
+    "book_keys": "Press B to read your Culture Book.",
+    "book_touch": "Tap the red book to read your cards.",
+    "map_keys": "Press M for the MRT map.",
+    "map_touch": "Tap the map button to take the train."
+  },
+  "card": {
+    "new": "New card!",
+    "close": "Tap to close"
+  },
+  "book": {
+    "title": "Culture Book",
+    "locked": "Locked",
+    "tryIt": "Try it:",
+    "back": "Back",
+    "close": "Close",
+    "page": "{district}  {got}/{total}",
+    "total": "{got} of {all} cards",
+    "more": "More"
+  },
+  "button": {
+    "skip": "Skip intro"
+  },
+  "intro": {
+    "toTrain": "Walk down to the train and open the map.",
+    "pick": "Choose {station} on the map."
+  },
+  "mrt": {
+    "title": "MRT map",
+    "note": "Stylised map, not to scale.",
+    "here": "You are here",
+    "pick": "Tap a station to travel.",
+    "walk": "Travel from a station.",
+    "closed": "Interchange. Nothing to explore here yet.",
+    "go": "Go",
+    "close": "Close",
+    "change": "Change at {station}",
+    "direct": "Direct train",
+    "trip": "{station}: {minutes} min"
+  },
+  "transit": {
+    "next": "Next: {station}",
+    "change": "Change at {station}",
+    "arriving": "Arriving at {station}"
+  },
+  "pause": {
+    "title": "Paused",
+    "resume": "Resume",
+    "sound": "Sound: {value}",
+    "volume": "Volume {value}%",
+    "text": "Text: {value}",
+    "motion": "Less motion: {value}",
+    "controls": "Controls",
+    "reset": "Reset progress",
+    "confirm": "Tap again to erase",
+    "on": "On",
+    "off": "Off",
+    "normal": "Normal",
+    "large": "Large",
+    "help_keys": "Walk: arrows or WASD.\nTalk: E, Space or Enter.\nCulture Book: B.\nMRT map: M.\nPause: P or Escape.\nIn a chat, Escape walks away.",
+    "help_touch": "Tap the ground to walk.\nTap a person to talk.\nTap the box to hear more.\nThe buttons below open your book, the MRT map and this menu."
+  },
+  "closing": {
+    "title": "You're starting to feel at home.",
+    "body": "You collected every card. The city is still here, so stay as long as you like."
+  },
+  "chat": {
+    "button": "Say",
+    "placeholder": "Type something, then Enter",
+    "thinking": "..."
+  },
+  "debug": {
+    "fps": "FPS {value}",
+    "residents": "Here {here}/{all}",
+    "speed": "Speed {value}x",
+    "district": "Next district",
+    "rain": "Toggle rain",
+    "cards": "All cards"
   }
 }

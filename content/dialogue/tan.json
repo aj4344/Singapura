@@ -1,0 +1,105 @@
+{
+  "id": "tan",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "rainy",
+      "if": {
+        "weather": ["rain"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Wait, wait. I am thinking. ...Okay. Who are you ah?"],
+      "choices": [
+        {
+          "text": "What is a void deck?",
+          "next": "teach"
+        },
+        {
+          "text": "Who is winning?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "This ground floor, all open. We call it the void deck.",
+        "Chess here, gossip here. Malay weddings, funeral wakes also. Whole block shares."
+      ],
+      "unlock": "void_deck"
+    },
+    "small": {
+      "lines": ["Me, of course. He only thinks he is winning, meh."],
+      "choices": [
+        {
+          "text": "What is a void deck?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": [
+        {
+          "text": "Early bird! Sit, watch how to play.",
+          "if": {
+            "time": ["morning"]
+          }
+        },
+        "You again. Come to lose at chess?"
+      ],
+      "choices": [
+        {
+          "text": "What is a void deck?",
+          "next": "teach"
+        },
+        {
+          "text": "Who is winning?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "rainy": {
+      "lines": ["Good thing we are under cover, hor. Rain cannot disturb chess."],
+      "choices": [
+        {
+          "text": "What is a void deck?",
+          "next": "teach"
+        },
+        {
+          "text": "Who is winning?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Your move lah.", "Check!", "Aiyah, I did not see that."]
+}

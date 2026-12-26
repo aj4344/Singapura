@@ -4,6 +4,7 @@
 // night tint (windows, lamps, lanterns).
 import type { PixelGrid } from '../grid';
 import { draw } from '../grid';
+import { LANDMARKS } from './landmarks';
 import { NAME_TO_KEY } from '../palette';
 import type { ColorName } from '../../shared/ids';
 
@@ -241,6 +242,9 @@ const bush: DecorDef = {
   paint: () =>
     draw(16, 16, (g) => {
       g.ellipse(1, 3, 14, 12, 'l');
+      // shade the lower half so the bush reads as solid on grass of the same green
+      for (let y = 8; y < 16; y++)
+        for (let x = 0; x < 16; x++) if (g.get(x, y) === 'l' && (x + y) % 2 === 0) g.set(x, y, 'n');
       g.set(4, 5, 'm')
         .set(9, 4, 'm')
         .set(11, 8, 'm')
@@ -611,6 +615,7 @@ const HDB_COLOURS: [ColorName, number][] = [
 ];
 
 export const DECOR: Record<string, DecorDef> = {
+  ...LANDMARKS,
   tree_rain: treeRain,
   tree_small: treeSmall,
   palm,

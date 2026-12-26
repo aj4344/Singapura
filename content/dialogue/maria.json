@@ -1,0 +1,97 @@
+{
+  "id": "maria",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "special",
+      "if": {
+        "weekend": true
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Oh, hello. You look a bit lost. I was too, when I first came."],
+      "choices": [
+        {
+          "text": "What about rest days?",
+          "next": "teach0"
+        },
+        {
+          "text": "How do you like it here?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Many of us come from other countries to work. Rest day is often Sunday.",
+        "We meet friends, share food and catch up. A greeting and a little space are good manners."
+      ],
+      "unlock": "rest_days"
+    },
+    "small": {
+      "lines": ["It is home for now. I know all the shortcuts, and where the good bread is."],
+      "choices": [
+        {
+          "text": "What about rest days?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Hello again. Did you eat?"],
+      "choices": [
+        {
+          "text": "What about rest days?",
+          "next": "teach0"
+        },
+        {
+          "text": "How do you like it here?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "special": {
+      "lines": ["Today is for friends. Sit a while if you like."],
+      "choices": [
+        {
+          "text": "What about rest days?",
+          "next": "teach0"
+        },
+        {
+          "text": "How do you like it here?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["See you Sunday.", "I brought snacks.", "Call your mum, okay?"]
+}

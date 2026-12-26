@@ -1,0 +1,74 @@
+{
+  "id": "jasmine",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Hold still... just kidding. I am sketching the whole street."],
+      "choices": [
+        {
+          "text": "What does 'lah' mean?",
+          "next": "teach0"
+        },
+        {
+          "text": "What are you drawing?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Small words at the end show how you feel. Lah makes it firmer. Leh softens a request.",
+        "Lor means that is just how it is. Meh means: really? Are you sure?"
+      ],
+      "unlock": "singlish_particles"
+    },
+    "small": {
+      "lines": ["Lanterns, roof tiles, and one very sleepy cat."],
+      "choices": [
+        {
+          "text": "What does 'lah' mean?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["You again! Want to be in the sketch?"],
+      "choices": [
+        {
+          "text": "What does 'lah' mean?",
+          "next": "teach0"
+        },
+        {
+          "text": "What are you drawing?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Nice one leh.", "Can lah.", "Really meh?"]
+}

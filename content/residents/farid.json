@@ -1,0 +1,75 @@
+{
+  "id": "farid",
+  "name": "Farid",
+  "pronouns": "he/him",
+  "age": 34,
+  "role": "hawker",
+  "title": "Chicken rice hawker",
+  "bio": "Took over the stall last year and is still nervous about the lunch rush.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_3",
+  "spriteVariant": {
+    "skin": 2,
+    "hair": "cap",
+    "hairColor": "ink",
+    "top": "teal",
+    "accent": "kaya",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "bone",
+    "expression": "calm"
+  },
+  "voice": {
+    "pitch": 1.0
+  },
+  "dialogueId": "farid",
+  "psychologyId": "farid",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_3",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "chicken_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_3",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_3",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "chicken_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_3",
+        "activity": "home"
+      }
+    ]
+  }
+}

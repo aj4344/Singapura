@@ -1,0 +1,97 @@
+{
+  "id": "kamala",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "rainy",
+      "if": {
+        "weather": ["rain"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Good morning, young one. Stand straight. Better."],
+      "choices": [
+        {
+          "text": "What happens downstairs?",
+          "next": "teach"
+        },
+        {
+          "text": "Can I join tai chi?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "The void deck belongs to all of us. Exercise, chess, weddings, wakes.",
+        "We share it, so we look after it."
+      ],
+      "unlock": "void_deck"
+    },
+    "small": {
+      "lines": ["Six in the morning at the park. Slow is harder than it looks."],
+      "choices": [
+        {
+          "text": "What happens downstairs?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Have you eaten? Do not tell me no."],
+      "choices": [
+        {
+          "text": "What happens downstairs?",
+          "next": "teach"
+        },
+        {
+          "text": "Can I join tai chi?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "rainy": {
+      "lines": ["We stop for rain. My knees agree."],
+      "choices": [
+        {
+          "text": "What happens downstairs?",
+          "next": "teach"
+        },
+        {
+          "text": "Can I join tai chi?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Breathe out slowly.", "Knees soft, knees soft.", "Join us tomorrow, hor."]
+}

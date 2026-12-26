@@ -1,0 +1,75 @@
+{
+  "id": "letchmi",
+  "name": "Mdm Letchmi",
+  "pronouns": "she/her",
+  "age": 55,
+  "role": "garland_seller",
+  "title": "Garland seller",
+  "bio": "Threads flowers faster than you can count them and can tell the day of the week by the orders.",
+  "homeDistrict": "little_india",
+  "homeSpot": "door_1",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "bun",
+    "hairColor": "ink",
+    "top": "orchid",
+    "accent": "kaya",
+    "bottom": "orchid",
+    "bottomStyle": "dress",
+    "shoes": "ink",
+    "prop": "none",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "kaya",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.05
+  },
+  "dialogueId": "letchmi",
+  "psychologyId": "letchmi",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "little_india",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:00",
+        "district": "little_india",
+        "spot": "garland_1",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "little_india",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "little_india",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:00",
+        "district": "little_india",
+        "spot": "garland_1",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "little_india",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ]
+  }
+}

@@ -1,14 +1,119 @@
 [
   {
     "id": "station",
-    "x": 15,
-    "y": 3,
+    "x": 14,
+    "y": 44,
     "kind": "station"
   },
   {
     "id": "station_exit",
-    "x": 15,
-    "y": 4,
+    "x": 14,
+    "y": 45,
     "kind": "spawn"
+  },
+  {
+    "id": "school",
+    "x": 4,
+    "y": 43,
+    "kind": "door",
+    "shelter": true
+  },
+  {
+    "id": "door_1",
+    "x": 2,
+    "y": 27,
+    "kind": "door",
+    "shelter": true
+  },
+  {
+    "id": "door_2",
+    "x": 26,
+    "y": 27,
+    "kind": "door",
+    "shelter": true
+  },
+  {
+    "id": "mosque_gate",
+    "x": 14,
+    "y": 7,
+    "kind": "poi",
+    "facing": "up"
+  },
+  {
+    "id": "mural_1",
+    "x": 9,
+    "y": 11,
+    "kind": "work",
+    "facing": "up"
+  },
+  {
+    "id": "shop_front",
+    "x": 8,
+    "y": 18,
+    "kind": "stall",
+    "facing": "down"
+  },
+  {
+    "id": "cafe_counter",
+    "x": 20,
+    "y": 25,
+    "kind": "work",
+    "facing": "down"
+  },
+  {
+    "id": "cafe_seat",
+    "x": 10,
+    "y": 26,
+    "kind": "seat",
+    "facing": "right"
+  },
+  {
+    "id": "fw_1",
+    "x": 3,
+    "y": 27,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_2",
+    "x": 7,
+    "y": 27,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_3",
+    "x": 22,
+    "y": 27,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_4",
+    "x": 3,
+    "y": 36,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_5",
+    "x": 7,
+    "y": 36,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_6",
+    "x": 23,
+    "y": 36,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_7",
+    "x": 27,
+    "y": 36,
+    "kind": "shelter",
+    "shelter": true
   }
 ]

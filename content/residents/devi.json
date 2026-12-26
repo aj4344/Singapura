@@ -1,0 +1,75 @@
+{
+  "id": "devi",
+  "name": "Devi",
+  "pronouns": "she/her",
+  "age": 40,
+  "role": "hawker",
+  "title": "Noodle stall hawker",
+  "bio": "Runs her wok fast and her conversations faster.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_4",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "ponytail",
+    "hairColor": "ink",
+    "top": "mint",
+    "accent": "red",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "floor",
+    "expression": "grin"
+  },
+  "voice": {
+    "pitch": 1.15
+  },
+  "dialogueId": "devi",
+  "psychologyId": "devi",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "noodle_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:30",
+        "district": "teck_lim",
+        "spot": "noodle_cook",
+        "activity": "sell"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "home"
+      }
+    ]
+  }
+}

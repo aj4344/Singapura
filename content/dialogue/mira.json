@@ -1,0 +1,70 @@
+{
+  "id": "mira",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Welcome to Singapore! You must be one of the new students.",
+        "Here is your transport card. Tap it at any station.",
+        "The train is just behind you. Teck Lim is on the green line."
+      ],
+      "choices": [
+        {
+          "text": "How do I get around?",
+          "next": "train"
+        },
+        {
+          "text": "Thank you. Bye!",
+          "next": "bye"
+        }
+      ]
+    },
+    "train": {
+      "lines": [
+        "Walk down to the station, then open the MRT map.",
+        "Pick a place, and the map shows you which lines to take."
+      ],
+      "choices": [
+        {
+          "text": "Anything to know on board?",
+          "next": "board"
+        },
+        {
+          "text": "Thank you. Bye!",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Hello again. How are you finding the city?"],
+      "choices": [
+        {
+          "text": "How do I get around?",
+          "next": "train"
+        },
+        {
+          "text": "Thank you. Bye!",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Enjoy your stay."]
+    },
+    "board": {
+      "lines": ["Let people get off before you board, and no eating or drinking on the train."],
+      "unlock": "mrt_etiquette"
+    }
+  },
+  "chatter": ["Welcome to Singapore.", "Mind your luggage, please.", "The train is this way."]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "rosnah",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "rainy",
+      "if": {
+        "weather": ["rain"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Careful, the floor is just swept. You look lost, dear."],
+      "choices": [
+        {
+          "text": "Where do trays go?",
+          "next": "teach"
+        },
+        {
+          "text": "Do you work here daily?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach": {
+      "lines": [
+        "Carry your tray to the return station over on the east side.",
+        "Clear the tissues too. Then the next person can sit straight away."
+      ],
+      "unlock": "tray_return"
+    },
+    "small": {
+      "lines": ["Most days. I start early, before the first kopi is poured."],
+      "choices": [
+        {
+          "text": "Where do trays go?",
+          "next": "teach"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": [
+        "Hello, dear. Eaten already?",
+        {
+          "text": "Lunch time. Busy, busy.",
+          "if": {
+            "time": ["afternoon"]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "text": "Where do trays go?",
+          "next": "teach"
+        },
+        {
+          "text": "Do you work here daily?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "rainy": {
+      "lines": ["Rain again. Mind the wet floor, dear."],
+      "choices": [
+        {
+          "text": "Where do trays go?",
+          "next": "teach"
+        },
+        {
+          "text": "Do you work here daily?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Tables clear now.", "Return your tray, ah.", "This corner got nice breeze."]
+}
