@@ -36,6 +36,10 @@
       ],
       "choices": [
         {
+          "text": "Anything to know on board?",
+          "next": "board"
+        },
+        {
           "text": "Thank you. Bye!",
           "next": "bye"
         }
@@ -56,6 +60,10 @@
     },
     "bye": {
       "lines": ["Enjoy your stay."]
+    },
+    "board": {
+      "lines": ["Let people get off before you board, and no eating or drinking on the train."],
+      "unlock": "mrt_etiquette"
     }
   },
   "chatter": ["Welcome to Singapore.", "Mind your luggage, please.", "The train is this way."]

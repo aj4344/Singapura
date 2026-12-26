@@ -1,0 +1,131 @@
+{
+  "id": "daniel",
+  "name": "Daniel",
+  "pronouns": "he/him",
+  "age": 38,
+  "role": "volunteer",
+  "title": "Garden volunteer",
+  "bio": "Jogs before breakfast, then pulls weeds and names every tree to whoever will listen.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_4",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "short",
+    "hairColor": "ink",
+    "top": "mint",
+    "accent": "night",
+    "bottom": "night",
+    "bottomStyle": "shorts",
+    "shoes": "ink",
+    "prop": "none",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "floor",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 0.95
+  },
+  "dialogueId": "daniel",
+  "psychologyId": "daniel",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "sleep"
+      },
+      {
+        "time": "06:45",
+        "district": "teck_lim",
+        "spot": "walk_2",
+        "activity": "jog",
+        "options": {
+          "route": ["walk_2", "walk_5"]
+        }
+      },
+      {
+        "time": "07:30",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "dessert"
+        }
+      },
+      {
+        "time": "08:10",
+        "district": "marina_bay",
+        "spot": "garden_1",
+        "activity": "sweep"
+      },
+      {
+        "time": "11:00",
+        "district": "marina_bay",
+        "spot": "jog_1",
+        "activity": "jog",
+        "options": {
+          "route": ["jog_1", "jog_2", "jog_3", "jog_4"]
+        }
+      },
+      {
+        "time": "12:00",
+        "district": "marina_bay",
+        "spot": "garden_2",
+        "activity": "stand"
+      },
+      {
+        "time": "18:30",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "sleep"
+      },
+      {
+        "time": "08:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "dessert"
+        }
+      },
+      {
+        "time": "08:45",
+        "district": "marina_bay",
+        "spot": "garden_2",
+        "activity": "sweep"
+      },
+      {
+        "time": "18:00",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_4",
+        "activity": "home"
+      }
+    ]
+  }
+}

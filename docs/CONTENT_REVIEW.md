@@ -90,6 +90,142 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Try it: Decide your order before you reach the front.
 - Hint: A hawker who flips dough.
 
+### The Merlion
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: The Merlion has a lion's head and a fish's body. The head recalls the old story of a prince who saw a lion and named the island Singapura, the lion city. The body recalls its past as a fishing town called Temasek.
+- Try it: Find the statue and see which way it faces the water.
+- Hint: A guide by the statue at Marina Bay loves this story.
+
+### Land from the sea
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Much of the land around Marina Bay was once sea. Singapore has added to its land by reclaiming it, and is now about a quarter bigger than in the 1960s.
+- Try it: Stand at the water and picture where the shore used to be.
+- Hint: A retiree doing morning exercise by the bay remembers.
+
+### City in nature
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Greenery is planned into the city. Trees line the roads, plants climb buildings and park connectors link green spaces. The aim is often called a City in Nature.
+- Try it: Count the different plants on your walk to the station.
+- Hint: Someone tending the garden at Marina Bay knows.
+
+### Evening light shows
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: In the evenings there are free light and music shows by the water and among the tall garden trees. People sit by the bay to watch. Times can change, so check before you go.
+- Try it: Stay at the bay until the lights come on.
+- Hint: Ask a guide at Marina Bay what happens after dark.
+
+### Shophouses
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Old shophouses had a shop downstairs and a home upstairs. The covered walk in front is called the five-foot way. It gives shade and shelter to everyone passing.
+- Try it: Walk the five-foot way, and keep to one side for others.
+- Hint: A shopkeeper in Chinatown's market can explain.
+
+### Chinese New Year
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Chinese New Year follows the lunar calendar and falls in January or February. Families share a reunion dinner, visit relatives, bring mandarin oranges and give red packets.
+- Try it: Bring two mandarin oranges when you visit, and offer them with both hands.
+- Hint: The market shopkeeper in Chinatown knows the decorations.
+
+### Visiting places of worship
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Temples, mosques and churches welcome considerate visitors. Dress modestly, speak softly, ask before taking photos, and remove shoes or hats where asked.
+- Try it: Before going in, look for the sign and watch what others do.
+- Hint: A volunteer at the Chinatown temple helps visitors.
+
+### Lah, leh, lor, meh
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Singlish often ends a sentence with a small word that carries feeling. Lah adds emphasis, leh softens, lor means that's how it is, and meh shows doubt.
+- Try it: Listen for them first. Add 'lah' only when it feels natural.
+- Hint: A sketch artist in Chinatown collects little words.
+
+### Flower garlands
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Fresh garlands of jasmine, marigold and other flowers are strung by hand. They are used in prayers, at temples and weddings, and to honour guests.
+- Try it: Watch a garland being made, and ask before touching.
+- Hint: The flower seller in Little India can tell you.
+
+### Deepavali
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Deepavali, the festival of lights, falls in October or November. Homes have oil lamps and coloured rangoli patterns, people wear new clothes and share sweets.
+- Try it: Wish someone a happy Deepavali when the lights go up.
+- Hint: Ask the garland seller about the lights in Little India.
+
+### Rest days
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Many people from other countries work in Singapore, in homes, construction and more. On rest days, often Sunday, they meet friends to eat, talk and run errands.
+- Try it: Say hello, say thank you, and give people room to enjoy their day.
+- Hint: Someone who looks after a home could tell you about Sundays.
+
+### Hari Raya Puasa
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Hari Raya Puasa marks the end of Ramadan, the fasting month. Families visit one another in new clothes, ask each other's forgiveness and share food such as ketupat.
+- Try it: Greet with 'Selamat Hari Raya' if you are invited to visit.
+- Hint: A textile seller in Kampong Glam is busy before this day.
+
+### Kampong spirit
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: A kampong is a village. Kampong spirit means neighbours looking out for one another. Kampong Glam takes its name from an old village where gelam trees grew.
+- Try it: Hold a lift or a door, or greet a neighbour you pass often.
+- Hint: A painter in the lanes of Kampong Glam asks older neighbours.
+
+### Four official languages
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Singapore has four official languages: Malay, Mandarin, Tamil and English. Malay is the national language, and English is the common working language.
+- Try it: Learn one greeting in a language you do not speak yet.
+- Hint: A cafe owner in Kampong Glam greets people in many ways.
+
+### Sudden storms
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Heavy rain can arrive quickly, often in the afternoon. Covered walkways link many stations, shops and blocks of flats, so you can walk far while staying dry.
+- Try it: Carry a small umbrella, and look for the covered way first.
+- Hint: A delivery rider on Orchard Road plans around the rain.
+
+### Train manners
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Queue beside the train doors and let people out first. Give priority seats to those who need them. Eating and drinking are not allowed in stations or on trains.
+- Try it: Stand to the side of the door and let others out before you board.
+- Hint: A delivery rider on Orchard Road rides the train often.
+
+### Year-end light-up
+
+`content/culture/cards.json`, needs Singaporean review.
+
+- Fact: Towards the end of the year, Orchard Road is decorated with lights and festive displays. People stroll along the street after dark to enjoy them.
+- Try it: Take an evening walk when the lights are up.
+- Hint: Someone strolling on Orchard Road loves the decorations.
+
 ## Residents and what they say
 
 ### Aisyah, Secondary school student
@@ -108,6 +244,61 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Homework later lah.
 - Auntie Siti gave extra jelly!
 - My bus was so full sia.
+
+### Ben, Delivery rider
+
+`content/dialogue/ben.json`, needs Singaporean review.
+
+- Quick hello! I've got a parcel and a cloud to outrun.
+- How do you stay dry?
+- Any train manners?
+- See you around.
+- Big rain comes fast here, often in the afternoon.
+- Covered walkways join stations, shops and flats. Learn them and you barely get wet.
+- Queue beside the doors and let people out first. Give up priority seats to those who need them.
+- And no eating or drinking in stations or on trains.
+- Hey! Still dry?
+- Bye bye.
+- See? Told you. Stay under the roof with me.
+- Parcel coming through!
+- Rain soon, sure.
+- Nearly lunch.
+
+### Mrs Chua, Street market shopkeeper
+
+`content/dialogue/chua.json`, needs Singaporean review.
+
+- Come, come, have a look. No need to buy, look also can.
+- What are these houses?
+- Why so much red?
+- See you around.
+- Shophouses. Shop downstairs, family upstairs.
+- The covered path in front is the five-foot way. Everyone shares it, so keep it clear.
+- For Chinese New Year, in January or February. Red is for good luck.
+- Families eat a reunion dinner, visit relatives, and bring mandarin oranges.
+- Back already? Good good.
+- Bye bye.
+- Quick, stand under the five-foot way. Rain coming down.
+- Lanterns, very nice one.
+- Look also can.
+- Today good crowd.
+
+### Daniel, Garden volunteer
+
+`content/dialogue/daniel.json`, needs Singaporean review.
+
+- Hi there. Careful of the roots. This tree took a long time to get this big.
+- Why so many plants here?
+- Do you jog here?
+- See you around.
+- The plan is a city in nature. Trees line the roads and plants climb the buildings.
+- Green paths called park connectors join one park to the next.
+- Every morning I can. The bay is cool before the sun gets serious.
+- Good to see you. Spot any birds?
+- Bye bye.
+- Water the roots.
+- Nice day for a run.
+- That tree is new.
 
 ### Devi, Noodle stall hawker
 
@@ -159,6 +350,40 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Crispy one coming.
 - Sold out soon liao.
 
+### Grace, Out for a stroll
+
+`content/dialogue/grace.json`, needs Singaporean review.
+
+- Hello. I'm only pretending to window-shop. I'm really looking at the decorations.
+- What are the lights for?
+- Where are your children?
+- See you around.
+- Towards the end of the year the whole street is dressed in lights.
+- People come after dark just to stroll and look.
+- At home, probably eating all the snacks.
+- Oh, it's you again. Lovely street, right?
+- Bye bye.
+- So pretty.
+- One more photo.
+- Should head home.
+
+### Hafiz, Mural painter
+
+`content/dialogue/hafiz.json`, needs Singaporean review.
+
+- Hey. Don't lean on the wall, it's still wet.
+- What is kampong spirit?
+- What is the painting?
+- See you around.
+- A kampong is a village. The spirit is neighbours looking out for one another.
+- Sharing food, watching each other's children, helping before anyone asks.
+- A village by the sea, with the gelam trees this place is named after.
+- You're back. See what changed?
+- Bye bye.
+- Still wet!
+- Pass the blue.
+- Looking good.
+
 ### Mr Hassan, MRT station staff
 
 `content/dialogue/hassan.json`, needs Singaporean review.
@@ -177,6 +402,40 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Please mind the gap.
 - Have a good day.
 
+### Mr Iskandar, Cafe owner
+
+`content/dialogue/iskandar.json`, needs Singaporean review.
+
+- Selamat pagi, good morning, whichever you like. Please sit.
+- How many languages here?
+- How is the cafe?
+- See you around.
+- Four official ones: Malay, Mandarin, Tamil and English.
+- Malay is the national language, and the anthem is sung in it. English is what most people share at work.
+- Warm cups and long chats. I cannot complain.
+- Welcome back, my friend.
+- Bye bye.
+- Selamat pagi.
+- Fresh pot coming.
+- Sit, sit.
+
+### Jasmine, Street sketch artist
+
+`content/dialogue/jasmine.json`, needs Singaporean review.
+
+- Hold still... just kidding. I am sketching the whole street.
+- What does 'lah' mean?
+- What are you drawing?
+- See you around.
+- Small words at the end show how you feel. Lah makes it firmer. Leh softens a request.
+- Lor means that is just how it is. Meh means: really? Are you sure?
+- Lanterns, roof tiles, and one very sleepy cat.
+- You again! Want to be in the sketch?
+- Bye bye.
+- Nice one leh.
+- Can lah.
+- Really meh?
+
 ### Auntie Kamala, Retiree, leads tai chi
 
 `content/dialogue/kamala.json`, needs Singaporean review.
@@ -194,6 +453,77 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Breathe out slowly.
 - Knees soft, knees soft.
 - Join us tomorrow, hor.
+
+### Mr Koh, Retired surveyor
+
+`content/dialogue/koh.json`, needs Singaporean review.
+
+- Morning. You see all this flat land? I remember when it was waves.
+- This was sea before?
+- How was your walk?
+- See you around.
+- Much of the ground here was once sea. Sand and soil were brought in to make new land.
+- Singapore is now about a quarter bigger than it was in the nineteen sixties.
+- Slow and steady. At my age that counts as exercise.
+- Ah, the new face. Still exploring?
+- Bye bye.
+- Sea used to be here.
+- Good breeze today.
+- Slow and steady.
+
+### Kumar, Builder
+
+`content/dialogue/kumar.json`, needs Singaporean review.
+
+- Hello. Watch your step, this bit is still being finished.
+- What about your day off?
+- What are you building?
+- See you around.
+- Sunday I take the train to meet friends from home.
+- We eat together, talk, and run our errands. It is the best day of the week.
+- A covered walkway. When the rain comes, you can thank me.
+- Hello again, friend.
+- Bye bye.
+- Rest day. No helmet, just food and friends.
+- Nearly done.
+- Rain coming, maybe.
+- Sunday soon.
+
+### Mdm Letchmi, Garland seller
+
+`content/dialogue/letchmi.json`, needs Singaporean review.
+
+- Flowers, fresh this morning. Smell first, then decide.
+- What are garlands for?
+- Why all the lights?
+- See you around.
+- Jasmine, marigold and more, strung by hand.
+- We use them for prayers, at temples and weddings, and to honour a guest.
+- Deepavali, the festival of lights, in October or November.
+- Oil lamps, new clothes, sweets, and coloured patterns called rangoli at the door.
+- Hello again, dear. Still exploring?
+- Bye bye.
+- Fresh jasmine!
+- Careful, petals.
+- Lamps are ready.
+
+### Maria, Home helper
+
+`content/dialogue/maria.json`, needs Singaporean review.
+
+- Oh, hello. You look a bit lost. I was too, when I first came.
+- What about rest days?
+- How do you like it here?
+- See you around.
+- Many of us come from other countries to work. Rest day is often Sunday.
+- We meet friends, share food and catch up. A greeting and a little space are good manners.
+- It is home for now. I know all the shortcuts, and where the good bread is.
+- Hello again. Did you eat?
+- Bye bye.
+- Today is for friends. Sit a while if you like.
+- See you Sunday.
+- I brought snacks.
+- Call your mum, okay?
 
 ### Auntie Mei, Nasi lemak hawker
 
@@ -222,8 +552,10 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Thank you. Bye!
 - Walk down to the station, then open the MRT map.
 - Pick a place, and the map shows you which lines to take.
+- Anything to know on board?
 - Hello again. How are you finding the city?
 - Enjoy your stay.
+- Let people get off before you board, and no eating or drinking on the train.
 - Welcome to Singapore.
 - Mind your luggage, please.
 - The train is this way.
@@ -245,6 +577,25 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Early shift tomorrow.
 - My son wants a bicycle.
 - Lift was slow today.
+
+### Priya, Waterfront guide
+
+`content/dialogue/priya.json`, needs Singaporean review.
+
+- Hello! First time at the bay? Look across the water with me.
+- Who is that lion-fish?
+- What happens at night?
+- See you around.
+- That is the Merlion. Lion head, fish body.
+- The head is for Singapura, the lion city. The body is for the old fishing town.
+- When it gets dark there are free light shows, by the water and among the tall garden trees.
+- Come early and find a good spot to sit.
+- Back again? The bay changes every hour.
+- Bye bye.
+- Good timing. The lights look best after dark.
+- Look this way!
+- Tonight the lights come on.
+- Mind the wet paint.
 
 ### Rachel, Office worker
 
@@ -340,6 +691,23 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - Check!
 - Aiyah, I did not see that.
 
+### Uncle Teo, Temple volunteer
+
+`content/dialogue/teo.json`, needs Singaporean review.
+
+- Good day. You are welcome to look. Please keep your voice soft here.
+- How should I visit?
+- How long have you helped?
+- See you around.
+- Dress modestly, speak softly and ask before taking photos.
+- Take off shoes or hats where you are asked. Give people praying their space.
+- Some years now. Sweeping is good for thinking.
+- Welcome back. Peaceful today.
+- Bye bye.
+- Softly, please.
+- Steps are clean.
+- Welcome.
+
 ### Wei Jie, Primary school student
 
 `content/dialogue/weijie.json`, needs Singaporean review.
@@ -372,3 +740,20 @@ Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. T
 - New stock arrived.
 - Rice is on the top shelf.
 - Pay next time, can.
+
+### Mdm Zahra, Textile seller
+
+`content/dialogue/zahra.json`, needs Singaporean review.
+
+- Welcome. Touch the cloth if your hands are clean.
+- Why new clothes?
+- Busy today?
+- See you around.
+- Hari Raya Puasa, when the fasting month of Ramadan ends.
+- Families visit one another in new clothes, ask forgiveness, and share food such as ketupat.
+- Always something. A hem, a sash, a wedding next week.
+- Back again. Found your colour yet?
+- Bye bye.
+- This colour suits you.
+- Orders, orders.
+- Come again.

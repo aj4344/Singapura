@@ -1,0 +1,74 @@
+{
+  "id": "zahra",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Welcome. Touch the cloth if your hands are clean."],
+      "choices": [
+        {
+          "text": "Why new clothes?",
+          "next": "teach0"
+        },
+        {
+          "text": "Busy today?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Hari Raya Puasa, when the fasting month of Ramadan ends.",
+        "Families visit one another in new clothes, ask forgiveness, and share food such as ketupat."
+      ],
+      "unlock": "hari_raya"
+    },
+    "small": {
+      "lines": ["Always something. A hem, a sash, a wedding next week."],
+      "choices": [
+        {
+          "text": "Why new clothes?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Back again. Found your colour yet?"],
+      "choices": [
+        {
+          "text": "Why new clothes?",
+          "next": "teach0"
+        },
+        {
+          "text": "Busy today?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["This colour suits you.", "Orders, orders.", "Come again."]
+}

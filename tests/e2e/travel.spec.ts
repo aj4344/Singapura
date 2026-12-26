@@ -71,3 +71,40 @@ test('the map only offers a ride at a station', async ({ page }) => {
   expect((await state(page)).district).toBe('teck_lim');
   expect(errors).toEqual([]);
 });
+
+test('the train reaches every district, and each has people to meet', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = await start(page);
+  const stops = ['marina_bay', 'chinatown', 'little_india', 'kampong_glam', 'orchard', 'teck_lim'];
+  for (const district of stops) {
+    await page.evaluate(() => {
+      const s = window.__chope!.session!;
+      const d = window.__chopeGame!.scene.getScene('District') as unknown as {
+        player: { x: number; y: number };
+        openMap(): void;
+      };
+      const at = s.sim.world.district(s.district).stationSpot;
+      d.player.x = at.x;
+      d.player.y = at.y;
+      d.openMap();
+    });
+    await expect.poll(async () => (await state(page)).map).toBe(true);
+    const station = await page.evaluate(
+      (to) => window.__chope!.content!.districts[to]!.meta.station,
+      district,
+    );
+    const at = await stationAt(page, station);
+    await tap(page, at.x, at.y);
+    await tap(page, GO.x, GO.y);
+    await expect.poll(async () => (await state(page)).district, { timeout: 15_000 }).toBe(district);
+    await ready(page);
+    const present = await page.evaluate(() => {
+      const s = window.__chope!.session!;
+      return Object.values(s.sim.state.residents).filter(
+        (r) => r.district === s.district && !r.hidden,
+      ).length;
+    });
+    expect(present, district).toBeGreaterThan(0);
+  }
+  expect(errors).toEqual([]);
+});

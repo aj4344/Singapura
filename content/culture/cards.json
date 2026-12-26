@@ -87,6 +87,193 @@
       "tryIt": "Decide your order before you reach the front.",
       "hint": "A hawker who flips dough.",
       "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "merlion_story",
+      "title": "The Merlion",
+      "district": "marina_bay",
+      "icon": "icon_fountain",
+      "taughtBy": "priya",
+      "body": "The Merlion has a lion's head and a fish's body. The head recalls the old story of a prince who saw a lion and named the island Singapura, the lion city. The body recalls its past as a fishing town called Temasek.",
+      "tryIt": "Find the statue and see which way it faces the water.",
+      "hint": "A guide by the statue at Marina Bay loves this story.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "land_reclaimed",
+      "title": "Land from the sea",
+      "district": "marina_bay",
+      "icon": "icon_reclaim",
+      "taughtBy": "koh",
+      "body": "Much of the land around Marina Bay was once sea. Singapore has added to its land by reclaiming it, and is now about a quarter bigger than in the 1960s.",
+      "tryIt": "Stand at the water and picture where the shore used to be.",
+      "hint": "A retiree doing morning exercise by the bay remembers.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "city_in_nature",
+      "title": "City in nature",
+      "district": "marina_bay",
+      "icon": "icon_leaf",
+      "taughtBy": "daniel",
+      "body": "Greenery is planned into the city. Trees line the roads, plants climb buildings and park connectors link green spaces. The aim is often called a City in Nature.",
+      "tryIt": "Count the different plants on your walk to the station.",
+      "hint": "Someone tending the garden at Marina Bay knows.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "light_show",
+      "title": "Evening light shows",
+      "district": "marina_bay",
+      "icon": "icon_lightshow",
+      "taughtBy": "priya",
+      "body": "In the evenings there are free light and music shows by the water and among the tall garden trees. People sit by the bay to watch. Times can change, so check before you go.",
+      "tryIt": "Stay at the bay until the lights come on.",
+      "hint": "Ask a guide at Marina Bay what happens after dark.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "shophouses",
+      "title": "Shophouses",
+      "district": "chinatown",
+      "icon": "icon_shophouse",
+      "taughtBy": "chua",
+      "body": "Old shophouses had a shop downstairs and a home upstairs. The covered walk in front is called the five-foot way. It gives shade and shelter to everyone passing.",
+      "tryIt": "Walk the five-foot way, and keep to one side for others.",
+      "hint": "A shopkeeper in Chinatown's market can explain.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "chinese_new_year",
+      "title": "Chinese New Year",
+      "district": "chinatown",
+      "icon": "icon_lantern",
+      "taughtBy": "chua",
+      "body": "Chinese New Year follows the lunar calendar and falls in January or February. Families share a reunion dinner, visit relatives, bring mandarin oranges and give red packets.",
+      "tryIt": "Bring two mandarin oranges when you visit, and offer them with both hands.",
+      "hint": "The market shopkeeper in Chinatown knows the decorations.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "temple_etiquette",
+      "title": "Visiting places of worship",
+      "district": "chinatown",
+      "icon": "icon_shoes",
+      "taughtBy": "teo",
+      "body": "Temples, mosques and churches welcome considerate visitors. Dress modestly, speak softly, ask before taking photos, and remove shoes or hats where asked.",
+      "tryIt": "Before going in, look for the sign and watch what others do.",
+      "hint": "A volunteer at the Chinatown temple helps visitors.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "singlish_particles",
+      "title": "Lah, leh, lor, meh",
+      "district": "chinatown",
+      "icon": "icon_lah",
+      "taughtBy": "jasmine",
+      "body": "Singlish often ends a sentence with a small word that carries feeling. Lah adds emphasis, leh softens, lor means that's how it is, and meh shows doubt.",
+      "tryIt": "Listen for them first. Add 'lah' only when it feels natural.",
+      "hint": "A sketch artist in Chinatown collects little words.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "flower_garlands",
+      "title": "Flower garlands",
+      "district": "little_india",
+      "icon": "icon_garland",
+      "taughtBy": "letchmi",
+      "body": "Fresh garlands of jasmine, marigold and other flowers are strung by hand. They are used in prayers, at temples and weddings, and to honour guests.",
+      "tryIt": "Watch a garland being made, and ask before touching.",
+      "hint": "The flower seller in Little India can tell you.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "deepavali",
+      "title": "Deepavali",
+      "district": "little_india",
+      "icon": "icon_diya",
+      "taughtBy": "letchmi",
+      "body": "Deepavali, the festival of lights, falls in October or November. Homes have oil lamps and coloured rangoli patterns, people wear new clothes and share sweets.",
+      "tryIt": "Wish someone a happy Deepavali when the lights go up.",
+      "hint": "Ask the garland seller about the lights in Little India.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "rest_days",
+      "title": "Rest days",
+      "district": "little_india",
+      "icon": "icon_friends",
+      "taughtBy": "maria",
+      "body": "Many people from other countries work in Singapore, in homes, construction and more. On rest days, often Sunday, they meet friends to eat, talk and run errands.",
+      "tryIt": "Say hello, say thank you, and give people room to enjoy their day.",
+      "hint": "Someone who looks after a home could tell you about Sundays.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "hari_raya",
+      "title": "Hari Raya Puasa",
+      "district": "kampong_glam",
+      "icon": "icon_ketupat",
+      "taughtBy": "zahra",
+      "body": "Hari Raya Puasa marks the end of Ramadan, the fasting month. Families visit one another in new clothes, ask each other's forgiveness and share food such as ketupat.",
+      "tryIt": "Greet with 'Selamat Hari Raya' if you are invited to visit.",
+      "hint": "A textile seller in Kampong Glam is busy before this day.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "kampong_spirit",
+      "title": "Kampong spirit",
+      "district": "kampong_glam",
+      "icon": "icon_kampong",
+      "taughtBy": "hafiz",
+      "body": "A kampong is a village. Kampong spirit means neighbours looking out for one another. Kampong Glam takes its name from an old village where gelam trees grew.",
+      "tryIt": "Hold a lift or a door, or greet a neighbour you pass often.",
+      "hint": "A painter in the lanes of Kampong Glam asks older neighbours.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "four_languages",
+      "title": "Four official languages",
+      "district": "kampong_glam",
+      "icon": "icon_languages",
+      "taughtBy": "iskandar",
+      "body": "Singapore has four official languages: Malay, Mandarin, Tamil and English. Malay is the national language, and English is the common working language.",
+      "tryIt": "Learn one greeting in a language you do not speak yet.",
+      "hint": "A cafe owner in Kampong Glam greets people in many ways.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "storms_walkways",
+      "title": "Sudden storms",
+      "district": "orchard",
+      "icon": "icon_storm",
+      "taughtBy": "ben",
+      "body": "Heavy rain can arrive quickly, often in the afternoon. Covered walkways link many stations, shops and blocks of flats, so you can walk far while staying dry.",
+      "tryIt": "Carry a small umbrella, and look for the covered way first.",
+      "hint": "A delivery rider on Orchard Road plans around the rain.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "mrt_etiquette",
+      "title": "Train manners",
+      "district": "orchard",
+      "icon": "icon_train",
+      "taughtBy": "ben",
+      "body": "Queue beside the train doors and let people out first. Give priority seats to those who need them. Eating and drinking are not allowed in stations or on trains.",
+      "tryIt": "Stand to the side of the door and let others out before you board.",
+      "hint": "A delivery rider on Orchard Road rides the train often.",
+      "reviewStatus": "needs Singaporean review"
+    },
+    {
+      "id": "yearend_lightup",
+      "title": "Year-end light-up",
+      "district": "orchard",
+      "icon": "icon_star",
+      "taughtBy": "grace",
+      "body": "Towards the end of the year, Orchard Road is decorated with lights and festive displays. People stroll along the street after dark to enjoy them.",
+      "tryIt": "Take an evening walk when the lights are up.",
+      "hint": "Someone strolling on Orchard Road loves the decorations.",
+      "reviewStatus": "needs Singaporean review"
     }
   ]
 }

@@ -1,0 +1,76 @@
+{
+  "id": "grace",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": [
+        "Hello. I'm only pretending to window-shop. I'm really looking at the decorations."
+      ],
+      "choices": [
+        {
+          "text": "What are the lights for?",
+          "next": "teach0"
+        },
+        {
+          "text": "Where are your children?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Towards the end of the year the whole street is dressed in lights.",
+        "People come after dark just to stroll and look."
+      ],
+      "unlock": "yearend_lightup"
+    },
+    "small": {
+      "lines": ["At home, probably eating all the snacks."],
+      "choices": [
+        {
+          "text": "What are the lights for?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Oh, it's you again. Lovely street, right?"],
+      "choices": [
+        {
+          "text": "What are the lights for?",
+          "next": "teach0"
+        },
+        {
+          "text": "Where are your children?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["So pretty.", "One more photo.", "Should head home."]
+}

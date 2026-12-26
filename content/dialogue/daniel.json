@@ -1,0 +1,74 @@
+{
+  "id": "daniel",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Hi there. Careful of the roots. This tree took a long time to get this big."],
+      "choices": [
+        {
+          "text": "Why so many plants here?",
+          "next": "teach0"
+        },
+        {
+          "text": "Do you jog here?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "The plan is a city in nature. Trees line the roads and plants climb the buildings.",
+        "Green paths called park connectors join one park to the next."
+      ],
+      "unlock": "city_in_nature"
+    },
+    "small": {
+      "lines": ["Every morning I can. The bay is cool before the sun gets serious."],
+      "choices": [
+        {
+          "text": "Why so many plants here?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Good to see you. Spot any birds?"],
+      "choices": [
+        {
+          "text": "Why so many plants here?",
+          "next": "teach0"
+        },
+        {
+          "text": "Do you jog here?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Water the roots.", "Nice day for a run.", "That tree is new."]
+}

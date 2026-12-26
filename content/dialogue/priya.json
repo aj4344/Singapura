@@ -1,0 +1,111 @@
+{
+  "id": "priya",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "special",
+      "if": {
+        "time": ["evening", "night"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Hello! First time at the bay? Look across the water with me."],
+      "choices": [
+        {
+          "text": "Who is that lion-fish?",
+          "next": "teach0"
+        },
+        {
+          "text": "What happens at night?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "That is the Merlion. Lion head, fish body.",
+        "The head is for Singapura, the lion city. The body is for the old fishing town."
+      ],
+      "unlock": "merlion_story",
+      "choices": [
+        {
+          "text": "What happens at night?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach1": {
+      "lines": [
+        "When it gets dark there are free light shows, by the water and among the tall garden trees.",
+        "Come early and find a good spot to sit."
+      ],
+      "unlock": "light_show",
+      "choices": [
+        {
+          "text": "Who is that lion-fish?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Back again? The bay changes every hour."],
+      "choices": [
+        {
+          "text": "Who is that lion-fish?",
+          "next": "teach0"
+        },
+        {
+          "text": "What happens at night?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "special": {
+      "lines": ["Good timing. The lights look best after dark."],
+      "choices": [
+        {
+          "text": "Who is that lion-fish?",
+          "next": "teach0"
+        },
+        {
+          "text": "What happens at night?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Look this way!", "Tonight the lights come on.", "Mind the wet paint."]
+}

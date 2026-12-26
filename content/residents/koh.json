@@ -1,0 +1,116 @@
+{
+  "id": "koh",
+  "name": "Mr Koh",
+  "pronouns": "he/him",
+  "age": 72,
+  "role": "retiree",
+  "title": "Retired surveyor",
+  "bio": "Spent a working life measuring coastlines and likes to point at where the sea used to be.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_3",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bald",
+    "hairColor": "bone",
+    "top": "leaf",
+    "accent": "bone",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "none",
+    "build": "regular",
+    "glasses": true
+  },
+  "portrait": {
+    "background": "kaya",
+    "expression": "calm"
+  },
+  "voice": {
+    "pitch": 0.8
+  },
+  "dialogueId": "koh",
+  "psychologyId": "koh",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_3",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:40",
+        "district": "marina_bay",
+        "spot": "tai_chi",
+        "activity": "taichi"
+      },
+      {
+        "time": "10:00",
+        "district": "marina_bay",
+        "spot": "bench_2",
+        "activity": "read"
+      },
+      {
+        "time": "15:00",
+        "district": "marina_bay",
+        "spot": "garden_1",
+        "activity": "stroll",
+        "options": {
+          "route": ["garden_1", "garden_2"]
+        }
+      },
+      {
+        "time": "18:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "nasi"
+        }
+      },
+      {
+        "time": "19:00",
+        "district": "teck_lim",
+        "spot": "door_3",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_3",
+        "activity": "sleep"
+      },
+      {
+        "time": "05:40",
+        "district": "marina_bay",
+        "spot": "tai_chi",
+        "activity": "taichi"
+      },
+      {
+        "time": "10:00",
+        "district": "marina_bay",
+        "spot": "bench_2",
+        "activity": "read"
+      },
+      {
+        "time": "17:00",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "nasi"
+        }
+      },
+      {
+        "time": "18:00",
+        "district": "teck_lim",
+        "spot": "door_3",
+        "activity": "home"
+      }
+    ]
+  }
+}

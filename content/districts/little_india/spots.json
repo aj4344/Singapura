@@ -1,14 +1,119 @@
 [
   {
     "id": "station",
-    "x": 15,
-    "y": 3,
+    "x": 14,
+    "y": 44,
     "kind": "station"
   },
   {
     "id": "station_exit",
-    "x": 15,
-    "y": 4,
+    "x": 14,
+    "y": 45,
     "kind": "spawn"
+  },
+  {
+    "id": "door_1",
+    "x": 2,
+    "y": 12,
+    "kind": "door",
+    "shelter": true
+  },
+  {
+    "id": "temple_gate",
+    "x": 14,
+    "y": 7,
+    "kind": "poi",
+    "facing": "up"
+  },
+  {
+    "id": "garland_1",
+    "x": 10,
+    "y": 16,
+    "kind": "stall",
+    "facing": "down"
+  },
+  {
+    "id": "meet_1",
+    "x": 8,
+    "y": 33,
+    "kind": "work",
+    "facing": "right"
+  },
+  {
+    "id": "meet_2",
+    "x": 20,
+    "y": 33,
+    "kind": "work",
+    "facing": "left"
+  },
+  {
+    "id": "bench_1",
+    "x": 9,
+    "y": 34,
+    "kind": "bench",
+    "facing": "up"
+  },
+  {
+    "id": "bench_2",
+    "x": 19,
+    "y": 34,
+    "kind": "bench",
+    "facing": "up"
+  },
+  {
+    "id": "fw_1",
+    "x": 3,
+    "y": 12,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_2",
+    "x": 7,
+    "y": 12,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_3",
+    "x": 23,
+    "y": 12,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_4",
+    "x": 27,
+    "y": 12,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_5",
+    "x": 3,
+    "y": 22,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_6",
+    "x": 23,
+    "y": 22,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_7",
+    "x": 3,
+    "y": 32,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "fw_8",
+    "x": 23,
+    "y": 32,
+    "kind": "shelter",
+    "shelter": true
   }
 ]

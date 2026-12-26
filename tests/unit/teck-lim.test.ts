@@ -30,8 +30,10 @@ describe('Teck Lim map', () => {
   });
 
   it('has all 8 cards, each reachable through dialogue', () => {
-    expect(content.cards.filter((c) => c.district === 'teck_lim')).toHaveLength(8);
-    expect(reachableCards(content).size).toBe(8);
+    const own = content.cards.filter((c) => c.district === 'teck_lim');
+    expect(own).toHaveLength(8);
+    const reachable = reachableCards(content);
+    expect(own.filter((c) => !reachable.has(c.id))).toEqual([]);
   });
 });
 

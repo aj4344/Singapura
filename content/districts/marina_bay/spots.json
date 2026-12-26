@@ -1,21 +1,122 @@
 [
   {
     "id": "station",
-    "x": 15,
-    "y": 3,
+    "x": 14,
+    "y": 44,
     "kind": "station"
   },
   {
     "id": "station_exit",
-    "x": 15,
-    "y": 4,
+    "x": 14,
+    "y": 45,
     "kind": "spawn"
   },
   {
     "id": "office",
-    "x": 10,
-    "y": 10,
+    "x": 25,
+    "y": 43,
     "kind": "door",
+    "shelter": true
+  },
+  {
+    "id": "guide_spot",
+    "x": 6,
+    "y": 15,
+    "kind": "work",
+    "facing": "down"
+  },
+  {
+    "id": "show_spot",
+    "x": 20,
+    "y": 16,
+    "kind": "poi",
+    "facing": "up"
+  },
+  {
+    "id": "tai_chi",
+    "x": 11,
+    "y": 16,
+    "kind": "work",
+    "facing": "up"
+  },
+  {
+    "id": "bench_1",
+    "x": 8,
+    "y": 18,
+    "kind": "bench",
+    "facing": "down"
+  },
+  {
+    "id": "bench_2",
+    "x": 24,
+    "y": 18,
+    "kind": "bench",
+    "facing": "down"
+  },
+  {
+    "id": "jog_1",
+    "x": 2,
+    "y": 21,
+    "kind": "route"
+  },
+  {
+    "id": "jog_2",
+    "x": 27,
+    "y": 21,
+    "kind": "route"
+  },
+  {
+    "id": "jog_3",
+    "x": 27,
+    "y": 23,
+    "kind": "route"
+  },
+  {
+    "id": "jog_4",
+    "x": 2,
+    "y": 23,
+    "kind": "route"
+  },
+  {
+    "id": "garden_1",
+    "x": 10,
+    "y": 30,
+    "kind": "work",
+    "facing": "up"
+  },
+  {
+    "id": "garden_2",
+    "x": 18,
+    "y": 33,
+    "kind": "work",
+    "facing": "left"
+  },
+  {
+    "id": "sh_1",
+    "x": 5,
+    "y": 37,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_2",
+    "x": 11,
+    "y": 37,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_3",
+    "x": 17,
+    "y": 37,
+    "kind": "shelter",
+    "shelter": true
+  },
+  {
+    "id": "sh_4",
+    "x": 20,
+    "y": 37,
+    "kind": "shelter",
     "shelter": true
   }
 ]

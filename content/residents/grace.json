@@ -1,0 +1,122 @@
+{
+  "id": "grace",
+  "name": "Grace",
+  "pronouns": "she/her",
+  "age": 41,
+  "role": "parent",
+  "title": "Out for a stroll",
+  "bio": "Takes the long way home past the decorations and pretends it is for the children.",
+  "homeDistrict": "teck_lim",
+  "homeSpot": "door_1",
+  "spriteVariant": {
+    "skin": 1,
+    "hair": "bob",
+    "hairColor": "ink",
+    "top": "red",
+    "accent": "bone",
+    "bottom": "night",
+    "bottomStyle": "skirt",
+    "shoes": "ink",
+    "prop": "tote",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "sky",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 1.15
+  },
+  "dialogueId": "grace",
+  "psychologyId": "grace",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:40",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "kopi"
+        }
+      },
+      {
+        "time": "08:25",
+        "district": "orchard",
+        "spot": "window_1",
+        "activity": "sightsee"
+      },
+      {
+        "time": "12:00",
+        "district": "orchard",
+        "spot": "bench_1",
+        "activity": "sit"
+      },
+      {
+        "time": "14:00",
+        "district": "orchard",
+        "spot": "window_1",
+        "activity": "stroll",
+        "options": {
+          "route": ["window_1", "window_2"]
+        }
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "sleep"
+      },
+      {
+        "time": "09:30",
+        "district": "teck_lim",
+        "spot": "h_entry",
+        "activity": "meal",
+        "options": {
+          "chope": false,
+          "stall": "kopi"
+        }
+      },
+      {
+        "time": "10:10",
+        "district": "orchard",
+        "spot": "window_2",
+        "activity": "sightsee"
+      },
+      {
+        "time": "20:30",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "home"
+      },
+      {
+        "time": "21:30",
+        "district": "teck_lim",
+        "spot": "door_1",
+        "activity": "home"
+      }
+    ]
+  }
+}

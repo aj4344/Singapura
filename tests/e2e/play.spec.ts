@@ -41,9 +41,6 @@ test('talk to a resident, earn a card and read it in the book', async ({ page })
   expect((await scene(page)).talking).toBeNull();
   expect((await scene(page)).cards).toEqual(['chope']);
 
-  await page.waitForTimeout(400);
-  await page.keyboard.press('e'); // close the new-card popup if it is still up
-  await page.waitForTimeout(400);
   await page.keyboard.press('b');
   await expect.poll(async () => (await scene(page)).book).toBe(true);
   const paused = (await scene(page)).minute;
@@ -62,9 +59,6 @@ test('every Teck Lim card can be earned by talking', async ({ page }) => {
   for (const who of givers) {
     await talkTo(page, who);
     await finishTalk(page);
-    await page.waitForTimeout(300);
-    await page.keyboard.press('e');
-    await page.waitForTimeout(300);
   }
   expect((await scene(page)).cards).toHaveLength(8);
   expect(errors).toEqual([]);

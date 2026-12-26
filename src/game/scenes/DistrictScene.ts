@@ -279,6 +279,7 @@ export class DistrictScene extends Phaser.Scene {
     }
     this.updateBubbles();
     const { minute, rain } = this.session.sim.state;
-    this.sky.update(minute, rain, dt);
+    const indoor = this.session.content.districts[this.session.district]!.meta.features.indoor;
+    this.sky.update(minute, indoor ? 0 : rain, dt);
   }
 }

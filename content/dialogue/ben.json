@@ -1,0 +1,111 @@
+{
+  "id": "ben",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "special",
+      "if": {
+        "weather": ["rain"]
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Quick hello! I've got a parcel and a cloud to outrun."],
+      "choices": [
+        {
+          "text": "How do you stay dry?",
+          "next": "teach0"
+        },
+        {
+          "text": "Any train manners?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Big rain comes fast here, often in the afternoon.",
+        "Covered walkways join stations, shops and flats. Learn them and you barely get wet."
+      ],
+      "unlock": "storms_walkways",
+      "choices": [
+        {
+          "text": "Any train manners?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach1": {
+      "lines": [
+        "Queue beside the doors and let people out first. Give up priority seats to those who need them.",
+        "And no eating or drinking in stations or on trains."
+      ],
+      "unlock": "mrt_etiquette",
+      "choices": [
+        {
+          "text": "How do you stay dry?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Hey! Still dry?"],
+      "choices": [
+        {
+          "text": "How do you stay dry?",
+          "next": "teach0"
+        },
+        {
+          "text": "Any train manners?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    },
+    "special": {
+      "lines": ["See? Told you. Stay under the roof with me."],
+      "choices": [
+        {
+          "text": "How do you stay dry?",
+          "next": "teach0"
+        },
+        {
+          "text": "Any train manners?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    }
+  },
+  "chatter": ["Parcel coming through!", "Rain soon, sure.", "Nearly lunch."]
+}

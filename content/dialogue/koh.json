@@ -1,0 +1,74 @@
+{
+  "id": "koh",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Morning. You see all this flat land? I remember when it was waves."],
+      "choices": [
+        {
+          "text": "This was sea before?",
+          "next": "teach0"
+        },
+        {
+          "text": "How was your walk?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Much of the ground here was once sea. Sand and soil were brought in to make new land.",
+        "Singapore is now about a quarter bigger than it was in the nineteen sixties."
+      ],
+      "unlock": "land_reclaimed"
+    },
+    "small": {
+      "lines": ["Slow and steady. At my age that counts as exercise."],
+      "choices": [
+        {
+          "text": "This was sea before?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Ah, the new face. Still exploring?"],
+      "choices": [
+        {
+          "text": "This was sea before?",
+          "next": "teach0"
+        },
+        {
+          "text": "How was your walk?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Sea used to be here.", "Good breeze today.", "Slow and steady."]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "iskandar",
+  "name": "Mr Iskandar",
+  "pronouns": "he/him",
+  "age": 51,
+  "role": "cafe_owner",
+  "title": "Cafe owner",
+  "bio": "Greets regulars in whichever language they woke up in.",
+  "homeDistrict": "kampong_glam",
+  "homeSpot": "door_2",
+  "spriteVariant": {
+    "skin": 3,
+    "hair": "short",
+    "hairColor": "ink",
+    "top": "bone",
+    "accent": "leaf",
+    "bottom": "night",
+    "bottomStyle": "pants",
+    "shoes": "ink",
+    "prop": "apron",
+    "build": "regular",
+    "glasses": false
+  },
+  "portrait": {
+    "background": "teal",
+    "expression": "smile"
+  },
+  "voice": {
+    "pitch": 0.9
+  },
+  "dialogueId": "iskandar",
+  "psychologyId": "iskandar",
+  "schedule": {
+    "weekday": [
+      {
+        "time": "00:00",
+        "district": "kampong_glam",
+        "spot": "door_2",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:00",
+        "district": "kampong_glam",
+        "spot": "cafe_counter",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "kampong_glam",
+        "spot": "door_2",
+        "activity": "home"
+      }
+    ],
+    "weekend": [
+      {
+        "time": "00:00",
+        "district": "kampong_glam",
+        "spot": "door_2",
+        "activity": "sleep"
+      },
+      {
+        "time": "07:00",
+        "district": "kampong_glam",
+        "spot": "cafe_counter",
+        "activity": "sell"
+      },
+      {
+        "time": "21:00",
+        "district": "kampong_glam",
+        "spot": "door_2",
+        "activity": "home"
+      }
+    ]
+  }
+}

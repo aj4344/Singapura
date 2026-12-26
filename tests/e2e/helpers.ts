@@ -54,6 +54,19 @@ export async function finishTalk(page: Page): Promise<void> {
     await page.waitForTimeout(150);
   }
   expect((await state(page)).talking).toBeNull();
+  await closeCard(page);
+}
+
+/** Close the new-card popup, if one is up. */
+export async function closeCard(page: Page): Promise<void> {
+  const up = () =>
+    page.evaluate(() => !!(window.__chopeGame!.scene.getScene('UI') as { popup?: unknown }).popup);
+  for (let i = 0; i < 10 && (await up()); i++) {
+    await page.waitForTimeout(300);
+    await page.keyboard.press('e');
+    await page.waitForTimeout(150);
+  }
+  expect(await up()).toBe(false);
 }
 
 /** Where a station is drawn on the MRT map. */

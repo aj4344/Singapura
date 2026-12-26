@@ -1,0 +1,88 @@
+{
+  "id": "letchmi",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Flowers, fresh this morning. Smell first, then decide."],
+      "choices": [
+        {
+          "text": "What are garlands for?",
+          "next": "teach0"
+        },
+        {
+          "text": "Why all the lights?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Jasmine, marigold and more, strung by hand.",
+        "We use them for prayers, at temples and weddings, and to honour a guest."
+      ],
+      "unlock": "flower_garlands",
+      "choices": [
+        {
+          "text": "Why all the lights?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach1": {
+      "lines": [
+        "Deepavali, the festival of lights, in October or November.",
+        "Oil lamps, new clothes, sweets, and coloured patterns called rangoli at the door."
+      ],
+      "unlock": "deepavali",
+      "choices": [
+        {
+          "text": "What are garlands for?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Hello again, dear. Still exploring?"],
+      "choices": [
+        {
+          "text": "What are garlands for?",
+          "next": "teach0"
+        },
+        {
+          "text": "Why all the lights?",
+          "next": "teach1"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Fresh jasmine!", "Careful, petals.", "Lamps are ready."]
+}

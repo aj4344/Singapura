@@ -1,0 +1,74 @@
+{
+  "id": "hafiz",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Hey. Don't lean on the wall, it's still wet."],
+      "choices": [
+        {
+          "text": "What is kampong spirit?",
+          "next": "teach0"
+        },
+        {
+          "text": "What is the painting?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "A kampong is a village. The spirit is neighbours looking out for one another.",
+        "Sharing food, watching each other's children, helping before anyone asks."
+      ],
+      "unlock": "kampong_spirit"
+    },
+    "small": {
+      "lines": ["A village by the sea, with the gelam trees this place is named after."],
+      "choices": [
+        {
+          "text": "What is kampong spirit?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["You're back. See what changed?"],
+      "choices": [
+        {
+          "text": "What is kampong spirit?",
+          "next": "teach0"
+        },
+        {
+          "text": "What is the painting?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Still wet!", "Pass the blue.", "Looking good."]
+}

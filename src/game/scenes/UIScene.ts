@@ -93,7 +93,10 @@ export class UIScene extends Phaser.Scene {
     if (this.inIntro()) this.skipButton();
     this.banner();
     // The arrival hall opens with a conversation, so its hint waits until that is over.
-    if (!this.inIntro()) this.hint(t(this.touch ? 'hint.touch' : 'hint.keys'));
+    if (!this.inIntro() && !this.session.flags.has('hint_controls')) {
+      this.session.flags.add('hint_controls');
+      this.hint(t(this.touch ? 'hint.touch' : 'hint.keys'));
+    }
 
     onKeyDown(this, (e) => this.key(e.code, e.repeat));
   }

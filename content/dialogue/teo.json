@@ -1,0 +1,74 @@
+{
+  "id": "teo",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Good day. You are welcome to look. Please keep your voice soft here."],
+      "choices": [
+        {
+          "text": "How should I visit?",
+          "next": "teach0"
+        },
+        {
+          "text": "How long have you helped?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Dress modestly, speak softly and ask before taking photos.",
+        "Take off shoes or hats where you are asked. Give people praying their space."
+      ],
+      "unlock": "temple_etiquette"
+    },
+    "small": {
+      "lines": ["Some years now. Sweeping is good for thinking."],
+      "choices": [
+        {
+          "text": "How should I visit?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Welcome back. Peaceful today."],
+      "choices": [
+        {
+          "text": "How should I visit?",
+          "next": "teach0"
+        },
+        {
+          "text": "How long have you helped?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Softly, please.", "Steps are clean.", "Welcome."]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "iskandar",
+  "start": [
+    {
+      "node": "intro",
+      "if": {
+        "met": false
+      }
+    },
+    {
+      "node": "again"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "lines": ["Selamat pagi, good morning, whichever you like. Please sit."],
+      "choices": [
+        {
+          "text": "How many languages here?",
+          "next": "teach0"
+        },
+        {
+          "text": "How is the cafe?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "teach0": {
+      "lines": [
+        "Four official ones: Malay, Mandarin, Tamil and English.",
+        "Malay is the national language, and the anthem is sung in it. English is what most people share at work."
+      ],
+      "unlock": "four_languages"
+    },
+    "small": {
+      "lines": ["Warm cups and long chats. I cannot complain."],
+      "choices": [
+        {
+          "text": "How many languages here?",
+          "next": "teach0"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "again": {
+      "lines": ["Welcome back, my friend."],
+      "choices": [
+        {
+          "text": "How many languages here?",
+          "next": "teach0"
+        },
+        {
+          "text": "How is the cafe?",
+          "next": "small"
+        },
+        {
+          "text": "See you around.",
+          "next": "bye"
+        }
+      ]
+    },
+    "bye": {
+      "lines": ["Bye bye."]
+    }
+  },
+  "chatter": ["Selamat pagi.", "Fresh pot coming.", "Sit, sit."]
+}
