@@ -21,7 +21,8 @@ Teck Lim is fictional. Districts are stylised. Characters are invented and are n
 - A hawker centre with queues, tissue-packet seat reservations and tray return.
 - Day and night, and afternoon thunderstorms that send people under cover.
 - 25 culture cards, learned by talking to people.
-- Saving, settings (sound, volume, large text, less motion) and synthesised sound.
+- A small card over anyone with something to teach, and the Culture Book says where to find them.
+- Saving, settings (sound, volume, music, large text, less motion) and synthesised sound and music.
 
 ## Run it
 
@@ -45,10 +46,11 @@ Open http://localhost:5173 in your browser (it does not open by itself).
 | MRT map | M (ride from a station) | Tap the map button, or the station |
 | Pause and settings | P or Escape | Tap the pause button |
 | Walk away from a chat | Escape | |
+| Sleep to 6:30 (from 20:00) | Pause, then Sleep | Pause, then Sleep |
 
 The game saves by itself in your browser. A new game replaces the save.
 
-People keep hours: most go home in the evening and are back in the morning. A game day lasts 16 minutes.
+People keep hours: most go home in the evening and are back in the morning, so you can sleep through the night. A game day lasts 16 minutes. On a phone, play with it upright.
 
 Extra address options: `?debug=1` (developer panel), `?debug=art` (art gallery), `?seed=42` (the same city every time).
 

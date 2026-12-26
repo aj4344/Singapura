@@ -14,6 +14,16 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - [x] **M5 Polish**: title screen, settings, accessibility, audio, save/continue + migration, tweens/effects, letterbox, onboarding hints, debug mode
 - [x] **M6 Quality and shipping**: full tests, Playwright screenshots (reviewed), perf check, README, ARCHITECTURE, CONTENT_REVIEW, PSYCHOLOGY_PLACEHOLDER, deploy workflow, final report
 
+## After Phase 1 (on `aj4344-claude/keen-ritchie-o8s2f9`, not merged)
+
+- [ ] Train "Go" cannot board twice
+- [ ] Card markers over people, and where to find a card's teacher in the Culture Book
+- [ ] Sleep to 6:30
+- [ ] Large text on the top bar, pause menu, popups and speech bubbles
+- [ ] Background music and a turn-your-phone note
+- [ ] `sim:research` batch runs
+- [ ] Browser tests in CI (runs for the first time on the next pull request)
+
 ## Current state
 
 - Repo: https://github.com/aj4344/Singapura (public as of 2026-12-26)
@@ -40,3 +50,5 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - 2026-12-26: M2 (Teck Lim) built.
 - 2026-12-26: M3 to M6 built (MRT, five districts, saving and settings, docs).
 - 2026-12-26: owner asked to merge pull request #3.
+- 2026-12-26: closed pull request #4; built the "After Phase 1" list. Plan:
+  `docs/superpowers/plans/2026-12-26-playability.md`.
