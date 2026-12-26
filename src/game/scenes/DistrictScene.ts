@@ -3,6 +3,7 @@
 import Phaser from 'phaser';
 import { col } from '../../art/palette';
 import { frameOf, PLAYER_ID } from '../../art/textures';
+import { teachable } from '../../dialogue/runner';
 import { pixelText } from '../../ui/text';
 import { GAME_W, TILE } from '../constants';
 import { approachTile, Player } from '../player';
@@ -20,6 +21,8 @@ export const TALK_RANGE = 2.2;
 const BUBBLE_MS = 2200;
 const STEP_EVERY_S = 0.28;
 const SAVE_EVERY_S = 10;
+/** How often to work out who has something new to teach. */
+const MARK_EVERY_MS = 500;
 
 interface Bubble {
   who: string;
@@ -41,6 +44,9 @@ export class DistrictScene extends Phaser.Scene {
   private effects!: Effects;
   private sinceStep = 0;
   private sinceSave = 0;
+  private readonly marks = new Map<string, Phaser.GameObjects.Image>();
+  private learners: string[] = [];
+  private markAt = 0;
   private unsubscribe: (() => void) | null = null;
 
   constructor() {
@@ -67,6 +73,9 @@ export class DistrictScene extends Phaser.Scene {
     this.player = new Player(at.x, at.y);
     this.player.facing = at.facing;
     this.bubbles = [];
+    this.marks.clear(); // the old images went with the last district
+    this.learners = [];
+    this.markAt = 0;
     this.pendingTalk = null;
     this.pendingMap = false;
     this.avatar = new ActorSprite(this, PLAYER_ID);
@@ -179,6 +188,51 @@ export class DistrictScene extends Phaser.Scene {
   talkNearby(): void {
     const id = this.nearby();
     if (id) this.talkTo(id);
+  }
+
+  /** Residents with a marker over them: they can still teach a card. */
+  get marked(): string[] {
+    return [...this.marks].filter(([, m]) => m.visible).map(([id]) => id);
+  }
+
+  private findLearners(): string[] {
+    const { content, met, cards, district, sim } = this.session;
+    const { now } = this.session.guide();
+    return content.residents
+      .filter(
+        (r) =>
+          sim.state.residents[r.id]?.district === district &&
+          teachable(content.dialogues[r.dialogueId]!, {
+            ...now,
+            district,
+            cards,
+            met: met.has(r.id),
+          }).length > 0,
+      )
+      .map((r) => r.id);
+  }
+
+  /** A card icon over anyone with something new, out of the way of prompts and speech. */
+  private updateMarks(near: string | null): void {
+    if (this.time.now >= this.markAt) {
+      this.markAt = this.time.now + MARK_EVERY_MS;
+      this.learners = this.findLearners();
+    }
+    const show = new Set(
+      this.learners.filter(
+        (id) => id !== near && this.views.position(id) && !this.bubbles.some((b) => b.who === id),
+      ),
+    );
+    const icon = frameOf('icon/ui_card');
+    for (const id of show)
+      if (!this.marks.has(id))
+        this.marks.set(id, this.add.image(0, 0, icon.key, icon.frame).setDepth(DEPTH.bubbles - 1));
+    for (const [id, mark] of this.marks) {
+      mark.setVisible(show.has(id));
+      if (!mark.visible) continue;
+      const s = this.views.sprite(id);
+      mark.setPosition(s.x, s.y - 30);
+    }
   }
 
   /** A tap or click on the world: talk to whoever was tapped, or walk there. */
@@ -327,6 +381,7 @@ export class DistrictScene extends Phaser.Scene {
       this.prompt.setPosition(s.x, s.y - 30 + Math.round(Math.sin(this.time.now / 200)));
     }
     this.updateBubbles();
+    this.updateMarks(near);
     const { minute, rain } = this.session.sim.state;
     const indoor = this.session.content.districts[this.session.district]!.meta.features.indoor;
     const outside = indoor ? 0 : rain;

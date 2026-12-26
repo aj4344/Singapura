@@ -73,3 +73,21 @@ export class Conversation {
     if (this.node && this.options.length === 0) this.go(this.node.next);
   }
 }
+
+/** Cards the player does not hold that this conversation could still unlock right now. */
+export function teachable(dialogue: Dialogue, ctx: TalkContext): string[] {
+  const start = dialogue.start.find((s) => passes(s.if, ctx));
+  const queue = start ? [start.node] : [];
+  const seen = new Set<string>();
+  const found = new Set<string>();
+  for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
+    const node = dialogue.nodes[id];
+    if (!node || seen.has(id)) continue;
+    seen.add(id);
+    if (node.unlock && !ctx.cards.has(node.unlock)) found.add(node.unlock);
+    const open = (node.choices ?? []).filter((c) => passes(c.if, ctx));
+    const next = open.length ? open.map((c) => c.next) : [node.next];
+    for (const n of next) if (n && n !== 'end') queue.push(n);
+  }
+  return [...found];
+}

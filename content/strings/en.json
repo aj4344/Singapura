@@ -56,7 +56,13 @@
     "close": "Close",
     "page": "{district}  {got}/{total}",
     "total": "{got} of {all} cards",
-    "more": "More"
+    "more": "More",
+    "ask": "Ask {name}, {title}.",
+    "also": "{name}, {title}, knows too.",
+    "lead_here": "They're here in {district}.",
+    "lead_elsewhere": "They're in {district} now.",
+    "lead_away": "They're away just now. Try later.",
+    "lead_later": "Try another time, or in other weather."
   },
   "button": {
     "skip": "Skip intro"

@@ -3,6 +3,7 @@
 import type { ContentBundle, TiledMap } from '../shared/types';
 import { toSimContent } from '../shared/types';
 import type { Facing } from '../shared/ids';
+import type { LeadOptions } from './guide';
 import {
   createSim,
   findRoute,
@@ -13,6 +14,7 @@ import {
   type Route,
   type Sim,
 } from '../sim';
+import { isWeekend, timeOfDay } from '../sim/clock';
 import { loadMap } from './content';
 
 const STEP = 1 / TICKS_PER_REAL_SECOND;
@@ -74,6 +76,19 @@ export class Session {
     sim.commands.attachGrid(opts.district, grid);
     sim.commands.setActiveDistrict(opts.district);
     return new Session(content, sim, opts.seed, opts.district, map, grid, opts);
+  }
+
+  /** What is true right now and where everyone is, for pointing the player at cards. */
+  guide(): LeadOptions {
+    const { day, minute, weather, residents } = this.sim.state;
+    return {
+      content: this.content,
+      cards: this.cards,
+      met: this.met,
+      playerDistrict: this.district,
+      now: { time: timeOfDay(minute), weather, weekend: isWeekend(day) },
+      where: (id) => residents[id] ?? { district: null, hidden: true },
+    };
   }
 
   /** The MRT route from the district on screen to another, or null if there is none. */

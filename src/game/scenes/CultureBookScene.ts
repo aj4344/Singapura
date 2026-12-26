@@ -9,6 +9,7 @@ import { onKeyDown } from '../../ui/keys';
 import { lineHeight, pixelText } from '../../ui/text';
 import { hitArea, panel } from '../../ui/widgets';
 import { bookPages, paginate, type BookPage } from '../book';
+import { findLead } from '../guide';
 import { GAME_H, GAME_W } from '../constants';
 import { runtime } from '../runtime';
 import { textScale } from '../settings';
@@ -125,6 +126,7 @@ export class CultureBookScene extends Phaser.Scene {
     if (!has) {
       this.centred(90, t('book.locked'), 'kaya');
       this.centred(130, card.hint);
+      this.drawLead(card, 130 + wrapText(card.hint, GAME_W - 32, 2).length * lineHeight(2) + 20);
     } else {
       this.centred(78, card.title, 'kaya');
       // Body and tip as one column of rows, split over pages when the text is large.
@@ -146,6 +148,20 @@ export class CultureBookScene extends Phaser.Scene {
     }
     const more = this.textPage < this.textPages - 1;
     this.button(72, GAME_W - 144, t(more ? 'book.more' : 'book.back'), () => this.forward());
+  }
+
+  /** Who to go and find for a locked card, and where they are right now. */
+  private drawLead(card: Card, y: number): void {
+    const { content } = this.session;
+    const lead = findLead(card, this.session.guide());
+    const who = content.residents.find((r) => r.id === lead.resident)!;
+    // The hint describes the card's own teacher; anyone else is named as another who knows.
+    const key = who.id === card.taughtBy ? 'book.ask' : 'book.also';
+    const ask = t(key, { name: who.name, title: who.title });
+    const district = lead.district ? content.districts[lead.district]!.meta.name : '';
+    this.centred(y, ask, 'teal');
+    const rows = wrapText(ask, GAME_W - 32, 2).length;
+    this.centred(y + rows * lineHeight(2) + 8, t(`book.lead_${lead.state}`, { district }));
   }
 
   private turn(d: number): void {
