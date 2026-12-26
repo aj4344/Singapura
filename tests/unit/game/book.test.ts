@@ -25,3 +25,13 @@ describe('Culture Book pages', () => {
     expect(paginate([], 3)).toEqual([[]]);
   });
 });
+
+describe('Culture Book pages with less room', () => {
+  it('splits a district into several pages, keeping card order', () => {
+    const pages = bookPages(content.cards, 4);
+    const teckLim = pages.filter((p) => p.district === 'teck_lim');
+    expect(teckLim.map((p) => p.cards.length)).toEqual([4, 4]);
+    expect(teckLim.flatMap((p) => p.cards)).toEqual(bookPages(content.cards)[0]!.cards);
+    expect(pages.every((p) => p.cards.length <= 4)).toBe(true);
+  });
+});

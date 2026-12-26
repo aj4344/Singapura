@@ -15,11 +15,20 @@ import { runtime } from '../runtime';
 import { textScale } from '../settings';
 import type { Session } from '../session';
 
+// Two cards across at the normal size; one across, four to a screen, when text is large.
 const COLS = 2;
 const CARD_W = 136;
 const CARD_H = 86;
-const BODY_TOP = 112;
+const ROW_W = GAME_W - 12;
+const ROW_H = 80;
+const ROWS_PER_PAGE = 4;
+const TITLE_Y = 78;
 const BODY_BOTTOM = GAME_H - 64;
+
+interface Row {
+  text: string;
+  color: 'bone' | 'teal';
+}
 
 export class CultureBookScene extends Phaser.Scene {
   private session!: Session;
@@ -36,7 +45,7 @@ export class CultureBookScene extends Phaser.Scene {
 
   create(): void {
     this.session = runtime.session!;
-    this.pages = bookPages(this.session.content.cards);
+    this.pages = bookPages(this.session.content.cards, this.large ? ROWS_PER_PAGE : Infinity);
     // Open at the district the player is standing in.
     this.page = Math.max(
       0,
@@ -46,6 +55,14 @@ export class CultureBookScene extends Phaser.Scene {
     this.open = null;
     this.draw();
     onKeyDown(this, (e) => this.key(e.code, e.repeat));
+  }
+
+  private get large(): boolean {
+    return textScale() === 3;
+  }
+
+  private get cols(): number {
+    return this.large ? 1 : COLS;
   }
 
   private get cards(): Card[] {
@@ -59,7 +76,6 @@ export class CultureBookScene extends Phaser.Scene {
 
   private centred(y: number, text: string, color: 'bone' | 'kaya' | 'teal' = 'bone'): void {
     pixelText(this, GAME_W / 2, y, text, {
-      scale: 2,
       color,
       align: 'center',
       origin: [0.5, 0],
@@ -69,8 +85,7 @@ export class CultureBookScene extends Phaser.Scene {
 
   private button(x: number, w: number, label: string, onTap: () => void): void {
     panel(this, x, GAME_H - 44, w, 36);
-    pixelText(this, x + w / 2, GAME_H - 26, label, {
-      scale: 2,
+    pixelText(this, x + w / 2, GAME_H - (this.large ? 23 : 26), label, {
       color: 'kaya',
       align: 'center',
       origin: [0.5, 0.5],
@@ -88,80 +103,109 @@ export class CultureBookScene extends Phaser.Scene {
   private drawGrid(): void {
     const { content, cards } = this.session;
     const page = this.pages[this.page]!;
-    const got = page.cards.filter((c) => cards.has(c.id)).length;
+    const all = content.cards.filter((c) => c.district === page.district);
+    const got = all.filter((c) => cards.has(c.id)).length;
     const name = content.districts[page.district]!.meta.name;
     this.centred(10, t('book.title'), 'kaya');
-    this.centred(36, t('book.page', { district: name, got, total: page.cards.length }), 'teal');
     this.centred(
-      GAME_H - 70,
-      t('book.total', { got: cards.size, all: content.cards.length }),
-      'bone',
+      14 + lineHeight(),
+      t('book.page', { district: name, got, total: all.length }),
+      'teal',
     );
-    page.cards.forEach((card, i) => {
-      const x = 6 + (i % COLS) * (CARD_W + 4);
-      const y = 62 + Math.floor(i / COLS) * (CARD_H + 4);
-      const has = cards.has(card.id);
-      const on = i === this.selected;
-      panel(this, x, y, CARD_W, CARD_H, has ? 'night' : 'ink', on ? 'kaya' : 'teal');
-      this.icon(x + CARD_W / 2, y + 22, has ? `icon/${card.icon}` : 'icon/ui_lock', 2);
-      pixelText(this, x + CARD_W / 2, y + 42, has ? card.title : t('book.locked'), {
-        scale: 2,
-        color: has ? 'bone' : 'sky',
-        align: 'center',
-        origin: [0.5, 0],
-        maxWidth: CARD_W - 8,
-      });
-      hitArea(this, x, y, CARD_W, CARD_H, () => this.show(i));
-    });
+    this.centred(
+      GAME_H - 48 - lineHeight(),
+      t('book.total', { got: cards.size, all: content.cards.length }),
+    );
+    page.cards.forEach((card, i) => this.drawEntry(card, i));
     this.button(4, 62, '<', () => this.turn(-1));
     this.button(72, GAME_W - 144, t('book.close'), () => this.close());
     this.button(GAME_W - 66, 62, '>', () => this.turn(1));
+  }
+
+  /** One card in the list: a tile two across, or a full-width row when text is large. */
+  private drawEntry(card: Card, i: number): void {
+    const has = this.session.cards.has(card.id);
+    const icon = has ? `icon/${card.icon}` : 'icon/ui_lock';
+    const label = has ? card.title : t('book.locked');
+    const color = has ? 'bone' : 'sky';
+    const [w, h] = this.large ? [ROW_W, ROW_H] : [CARD_W, CARD_H];
+    const x = 6 + (i % this.cols) * (CARD_W + 4);
+    const y = this.large ? 88 + i * (ROW_H + 4) : 62 + Math.floor(i / COLS) * (CARD_H + 4);
+    panel(this, x, y, w, h, has ? 'night' : 'ink', i === this.selected ? 'kaya' : 'teal');
+    if (this.large) {
+      this.icon(x + 26, y + h / 2, icon, 2);
+      pixelText(this, x + 52, y + h / 2 + 3, label, { color, origin: [0, 0.5], maxWidth: w - 56 });
+    } else {
+      this.icon(x + w / 2, y + 22, icon, 2);
+      pixelText(this, x + w / 2, y + 42, label, {
+        color,
+        align: 'center',
+        origin: [0.5, 0],
+        maxWidth: w - 8,
+      });
+    }
+    hitArea(this, x, y, w, h, () => this.show(i));
   }
 
   private drawCard(card: Card): void {
     const has = this.session.cards.has(card.id);
     panel(this, 4, 4, GAME_W - 8, GAME_H - 56, 'night', 'kaya');
     this.icon(GAME_W / 2, 46, has ? `icon/${card.icon}` : 'icon/ui_lock', 3);
-    this.textPages = 1;
-    if (!has) {
-      this.centred(90, t('book.locked'), 'kaya');
-      this.centred(130, card.hint);
-      this.drawLead(card, 130 + wrapText(card.hint, GAME_W - 32, 2).length * lineHeight(2) + 20);
-    } else {
-      this.centred(78, card.title, 'kaya');
-      // Body and tip as one column of rows, split over pages when the text is large.
-      const scale = textScale();
-      const rows = [
-        ...wrapText(card.body, GAME_W - 28, scale).map((text) => ({ text, tip: false })),
-        { text: '', tip: false },
-        { text: t('book.tryIt'), tip: true },
-        ...wrapText(card.tryIt, GAME_W - 28, scale).map((text) => ({ text, tip: false })),
-      ];
-      const pages = paginate(rows, Math.floor((BODY_BOTTOM - BODY_TOP) / lineHeight(scale)));
-      this.textPages = pages.length;
-      pages[this.textPage]!.forEach((row, i) =>
-        pixelText(this, 14, BODY_TOP + i * lineHeight(scale), row.text, {
-          scale,
-          color: row.tip ? 'teal' : 'bone',
-        }),
-      );
-    }
+    if (has) this.drawCollected(card);
+    else this.drawLocked(card);
     const more = this.textPage < this.textPages - 1;
     this.button(72, GAME_W - 144, t(more ? 'book.more' : 'book.back'), () => this.forward());
   }
 
-  /** Who to go and find for a locked card, and where they are right now. */
-  private drawLead(card: Card, y: number): void {
+  private wrap(text: string, width: number, color: Row['color'] = 'bone'): Row[] {
+    return wrapText(text, width, textScale()).map((line) => ({ text: line, color }));
+  }
+
+  /** Body text from `top` down, split over pages if it does not fit. */
+  private drawRows(top: number, rows: Row[], centred: boolean): void {
+    const pages = paginate(rows, Math.floor((BODY_BOTTOM - top) / lineHeight()));
+    this.textPages = pages.length;
+    pages[this.textPage]!.forEach((row, i) => {
+      const y = top + i * lineHeight();
+      if (centred) this.centred(y, row.text, row.color);
+      else pixelText(this, 14, y, row.text, { color: row.color });
+    });
+  }
+
+  private drawCollected(card: Card): void {
+    this.centred(TITLE_Y, card.title, 'kaya');
+    const title = wrapText(card.title, GAME_W - 32, textScale()).length * lineHeight();
+    this.drawRows(
+      TITLE_Y + title + 12,
+      [
+        ...this.wrap(card.body, GAME_W - 28),
+        { text: '', color: 'bone' },
+        { text: t('book.tryIt'), color: 'teal' },
+        ...this.wrap(card.tryIt, GAME_W - 28),
+      ],
+      false,
+    );
+  }
+
+  /** The hint, then who to go and find and where they are right now. */
+  private drawLocked(card: Card): void {
     const { content } = this.session;
     const lead = findLead(card, this.session.guide());
     const who = content.residents.find((r) => r.id === lead.resident)!;
     // The hint describes the card's own teacher; anyone else is named as another who knows.
     const key = who.id === card.taughtBy ? 'book.ask' : 'book.also';
-    const ask = t(key, { name: who.name, title: who.title });
     const district = lead.district ? content.districts[lead.district]!.meta.name : '';
-    this.centred(y, ask, 'teal');
-    const rows = wrapText(ask, GAME_W - 32, 2).length;
-    this.centred(y + rows * lineHeight(2) + 8, t(`book.lead_${lead.state}`, { district }));
+    this.centred(90, t('book.locked'), 'kaya');
+    this.drawRows(
+      90 + lineHeight() + 18,
+      [
+        ...this.wrap(card.hint, GAME_W - 32),
+        { text: '', color: 'bone' },
+        ...this.wrap(t(key, { name: who.name, title: who.title }), GAME_W - 32, 'teal'),
+        ...this.wrap(t(`book.lead_${lead.state}`, { district }), GAME_W - 32),
+      ],
+      true,
+    );
   }
 
   private turn(d: number): void {
@@ -206,12 +250,12 @@ export class CultureBookScene extends Phaser.Scene {
     const step: Record<string, number> = {
       ArrowLeft: -1,
       ArrowRight: 1,
-      ArrowUp: -COLS,
-      ArrowDown: COLS,
+      ArrowUp: -this.cols,
+      ArrowDown: this.cols,
       KeyA: -1,
       KeyD: 1,
-      KeyW: -COLS,
-      KeyS: COLS,
+      KeyW: -this.cols,
+      KeyS: this.cols,
     };
     const d = step[code];
     if (d === undefined) return;
