@@ -1,7 +1,7 @@
 // Finding the people who can still teach a card.
 import { describe, expect, it } from 'vitest';
 import { Conversation, teachable, type TalkContext } from '../../../src/dialogue/runner';
-import { findLead, type LeadOptions } from '../../../src/game/guide';
+import { cardsLeft, findLead, type LeadOptions } from '../../../src/game/guide';
 import { parseContent } from '../../../src/shared/content';
 import type { Dialogue } from '../../../src/shared/types';
 import { loadRawContent } from '../../../tools/lib/load-content';
@@ -130,5 +130,14 @@ describe('findLead', () => {
       );
       expect(found, c.id).toBe(true);
     }
+  });
+});
+
+describe('cardsLeft', () => {
+  it('counts the cards still to find in each district, leaving out finished ones', () => {
+    expect(cardsLeft(content.cards, new Set())).toMatchObject({ teck_lim: 8, orchard: 3 });
+    const teckLim = content.cards.filter((c) => c.district === 'teck_lim').map((c) => c.id);
+    expect(cardsLeft(content.cards, new Set(teckLim))).not.toHaveProperty('teck_lim');
+    expect(cardsLeft(content.cards, new Set(teckLim.slice(1)))).toMatchObject({ teck_lim: 1 });
   });
 });

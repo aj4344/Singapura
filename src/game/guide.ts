@@ -47,3 +47,13 @@ export function findLead(card: Card, opts: LeadOptions): Lead {
   if (teachers[0]) return { resident: teachers[0].r.id, district: null, state: 'away' };
   return { resident: card.taughtBy, district: null, state: 'later' };
 }
+
+/** How many cards are still to be found in each district that has any left. */
+export function cardsLeft(
+  cards: readonly Card[],
+  held: ReadonlySet<string>,
+): Record<string, number> {
+  const left: Record<string, number> = {};
+  for (const c of cards) if (!held.has(c.id)) left[c.district] = (left[c.district] ?? 0) + 1;
+  return left;
+}
