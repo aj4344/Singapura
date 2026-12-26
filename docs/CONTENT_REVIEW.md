@@ -14,9 +14,29 @@ Every cultural fact and Singlish line in the game, for a Singaporean to check. T
 | MRT network | Stylised, not to scale; Teck Lim station is fictional | `content/transit/mrt.json` | needs Singaporean review |
 | District names and subtitles | For example "Little India: Garlands and colour" | `content/districts/*/district.json` | needs Singaporean review |
 
-## Real places that inspired the districts
+## Real places that inspired each landmark
 
-Changi Airport, Marina Bay, Chinatown, Little India, Kampong Glam and Orchard. Teck Lim is a fictional heartland estate.
+All art is drawn in code and simplified. Teck Lim is a fictional heartland estate.
+
+| District | What is drawn | Inspired by | Code |
+|---|---|---|---|
+| Changi Airport | Arrival hall with windows, information counter, baggage belt, indoor garden | Changi Airport's arrival halls | `tools/maps/changi_airport.ts` |
+| Marina Bay | A Merlion statue spouting water (only here, never as a logo or icon), bumboats, a plain skyline, tall garden "supertrees" | Merlion Park, Gardens by the Bay, the Marina Bay waterfront | `tools/maps/marina_bay.ts` |
+| Chinatown | Shophouses, lanterns, street stalls, a temple | Chinatown's conservation shophouses and temples | `tools/maps/chinatown.ts` |
+| Little India | A simplified Hindu temple tower with no figures, garland stalls, Deepavali light arches | Serangoon Road | `tools/maps/little_india.ts` |
+| Kampong Glam | A mosque with a golden dome, textile shops, painted walls, cafe tables | Sultan Mosque, Arab Street, Haji Lane | `tools/maps/kampong_glam.ts` |
+| Orchard | Shopping malls with invented fronts, rain trees, year-end light arches and trees | Orchard Road | `tools/maps/orchard.ts` |
+| Teck Lim | HDB blocks with void decks, a hawker centre, a playground, a provision shop | A typical public housing estate | `tools/maps/teck_lim.ts` |
+
+## MRT network (stylised, not to scale)
+
+| Line | Stations in order |
+|---|---|
+| East-West (green) | Changi Airport, Teck Lim (fictional), Bugis (for Kampong Glam), City Hall |
+| North-South (red) | Orchard, Dhoby Ghaut, City Hall, Marina Bay |
+| North-East (purple) | Chinatown, Dhoby Ghaut, Little India |
+
+Simplifications: the real airport branch, the other stations in between and all other lines are left out, and journey times are invented. Source: `content/transit/mrt.json`.
 
 ## Open question
 

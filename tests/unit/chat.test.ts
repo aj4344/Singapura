@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { RemoteLLMProvider, ScriptedProvider, chatProvider } from '../../../src/dialogue/chat';
+import { RemoteLLMProvider, ScriptedProvider, chatProvider } from '../../src/dialogue/providers';
 
 const request = {
   resident: { id: 'raju', name: 'Uncle Raju', title: 'Kopi stall hawker', bio: 'Pours kopi.' },

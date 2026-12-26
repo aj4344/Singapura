@@ -60,3 +60,50 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - `ChatProvider` (scripted or AI replies) is left to M5; dialogue runs from `src/dialogue/runner.ts`.
 - Audio, saving, settings, the MRT map, the airport intro and the debug panel are not part of M2.
 - The closing "at home" card waits until all 25 cards exist (M4).
+
+## M3 MRT and Airport
+- The MRT map can be opened anywhere, but a ride only starts at a station, so players can plan from wherever they are.
+- The airport intro is an ordinary district rather than its own scene, so it needs no special code path for maps or residents.
+- The intro can be skipped with a button.
+
+## M4 Five districts
+- Some residents start very early (from 05:40) so no district is empty when the game begins at 06:30.
+- Districts share one street layout helper (`tools/lib/street.ts`); landmarks differ per district.
+
+## M5 Polish
+- The save holds the player's progress only; the city is rebuilt from seed and tick. Meals in progress are not kept.
+- With `?fresh` nothing is read from or written to the save; tests use it.
+- The second line of a chat appears after the first, and an overlapped bubble is removed: two bubbles on top of each other could not be read.
+- "Large" text applies to dialogue, choices, cards, tips and control help. HUD, menu rows and speech bubbles stay 2× so they fit.
+- The optional ambient music loop was left out.
+
+## Phase 1 summary
+
+**Built.** An arrival hall and six districts on a stylised MRT with transfers; 30 residents with routines, commuting, hawker queues, seat choping, tray return, rain shelter and chatter; branching dialogue and 25 culture cards; Culture Book; title, pause and settings, synthesised sound, save and continue, debug panel; optional chat interface, off by default; psychology placeholder behind `decide()`.
+
+**Cut or simplified.**
+- No ambient music loop (optional in the spec).
+- The airport is a district, not a separate scene.
+- A save does not restore the city's exact state, only the player's progress and the time.
+- "Large" text does not enlarge the HUD, menu rows or speech bubbles.
+- Code folders differ slightly from the spec: player movement is `src/game/player.ts`, not `src/game/input/`; there is no `conditions.ts` separate from the dialogue runner.
+
+**Known issues and untested.**
+- Not tried on a real phone, in Safari or on Windows.
+- Sounds are generated and the tests see them requested, but nobody has listened to them.
+- Residents do not react to the player walking into them.
+- Most people are home overnight, so there is little to do for about 6 real minutes of each day.
+- Optional chat has only been tested against a stand-in.
+- All cultural content awaits Singaporean review.
+- `.github/CODEOWNERS` still has a placeholder psychology username.
+- "Chope" is also the name of a Singapore booking company.
+
+**Measured** (26 Dec 2026, headless Chromium, 4 cores, 390×844 viewport at 3×): 59–60 fps in Teck Lim at lunch, at 16× speed and in rain. This is not a measurement of a phone. Production build: 1.8 MB on disk; first load about 446 KB compressed, plus one map of 1–3 KB compressed per district.
+
+**Five most valuable next steps.**
+1. Play it through on a phone and fix what feels slow or confusing.
+2. A Singaporean reviews `docs/CONTENT_REVIEW.md`.
+3. Decide the name, then merge and publish.
+4. Listen to the sounds and tune them; add the ambient loop if wanted.
+5. Start Phase 2 with the psychology team: agree the traits, then fill in `decide()`.
+

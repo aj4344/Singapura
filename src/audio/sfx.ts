@@ -1,6 +1,6 @@
 // All sound is synthesised with WebAudio: no files. Browsers only allow audio after a user
 // gesture, so nothing is created until the first tap or key press.
-import { onSettingsChange, settings } from './settings';
+import { onSettingsChange, settings } from '../game/settings';
 
 export type Sfx = 'step' | 'blip' | 'unlock' | 'chime' | 'thunder';
 export type Loop = 'rain' | 'hum';

@@ -7,7 +7,7 @@ const KEEP = '?e2e&seed=42';
 
 async function newGame(page: Page): Promise<string[]> {
   const errors = await start(page, KEEP);
-  await tap(page, 214, 55); // Skip intro
+  await tap(page, 214, 77); // Skip intro
   await page.waitForFunction(() => window.__chope!.session!.district === 'teck_lim');
   await ready(page);
   return errors;
@@ -111,7 +111,7 @@ test('walking, cards and the train make sounds', async ({ page }) => {
 test('the closing card appears once, when every card is collected', async ({ page }) => {
   const errors = await start(page, '?e2e&seed=42&fresh&debug=1');
   expect(await scene(page, 'Debug')).toBe(true);
-  await tap(page, 40, 174); // All cards
+  await tap(page, 40, 196); // All cards
   await expect.poll(async () => (await state(page)).flags).toContain('closing_shown');
   await page.screenshot({ path: 'test-results/closing.png' });
   await closeCard(page);
@@ -159,6 +159,13 @@ test('typing is offered only when a chat service is set', async ({ page }) => {
   await page.keyboard.press('Enter');
   await ready(page);
   await talkToSomeone(page);
+  // Without a keyboard, tapping outside the field is the way out of it.
+  await page.keyboard.press('t');
+  await expect(page.locator('#chat')).toHaveCount(1);
+  await tap(page, 144, 90);
+  await expect(page.locator('#chat')).toHaveCount(0);
+  expect((await state(page)).talking).not.toBeNull();
+
   await page.keyboard.press('t');
   await page.locator('#chat').fill('Hello there, how are you?');
   await page.keyboard.press('Enter');
@@ -182,4 +189,52 @@ test('the book has a page for each district, and large text still fits', async (
   await tap(page, 74, 100);
   await page.screenshot({ path: 'test-results/book-card.png' });
   expect(errors).toEqual([]);
+});
+
+test('speech bubbles never sit on top of each other', async ({ page }) => {
+  await start(page);
+  // Two chats between the same neighbours: the worst case for overlap.
+  const count = () =>
+    page.evaluate(() => {
+      const d = window.__chopeGame!.scene.getScene('District') as unknown as {
+        bubbles: unknown[];
+      };
+      return d.bubbles.length;
+    });
+  await page.evaluate(() => {
+    const s = window.__chope!.session!;
+    const [a, b] = Object.values(s.sim.state.residents).filter(
+      (r) => r.district === s.district && !r.hidden,
+    );
+    const d = window.__chopeGame!.scene.getScene('District') as unknown as {
+      chat: (a: string, lineA: number, b: string, lineB: number) => void;
+    };
+    d.chat(a!.id, 0, a!.id, 1);
+    d.chat(b!.id, 0, a!.id, 0);
+  });
+  const seen: number[] = [];
+  for (let i = 0; i < 12; i++) {
+    const overlapping = await page.evaluate(() => {
+      const d = window.__chopeGame!.scene.getScene('District') as unknown as {
+        bubbles: {
+          box: { getBounds: () => { x: number; y: number; width: number; height: number } };
+        }[];
+      };
+      const r = d.bubbles.map((x) => x.box.getBounds());
+      return r.some((p, i) =>
+        r.some(
+          (q, j) =>
+            i < j &&
+            p.x < q.x + q.width &&
+            q.x < p.x + p.width &&
+            p.y < q.y + q.height &&
+            q.y < p.y + p.height,
+        ),
+      );
+    });
+    expect(overlapping).toBe(false);
+    seen.push(await count());
+    await page.waitForTimeout(250);
+  }
+  expect(Math.max(...seen)).toBeGreaterThan(0); // and they do appear
 });

@@ -12,7 +12,7 @@ import { dayTint, lightLevel } from '../daylight';
 import { FLAGS } from '../flags';
 import { loadSave } from '../persist';
 import { runtime } from '../runtime';
-import type { SaveData } from '../save';
+import type { SaveData } from '../../save/save';
 import { reduceMotion } from '../settings';
 import { Session } from '../session';
 

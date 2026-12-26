@@ -3,14 +3,14 @@
 import Phaser from 'phaser';
 import { wrapText } from '../../art/font';
 import { frameOf } from '../../art/textures';
-import type { ChatTurn } from '../../dialogue/chat';
+import type { ChatTurn } from '../../dialogue/providers';
 import { Conversation } from '../../dialogue/runner';
 import { t } from '../../i18n';
 import type { Card, Dialogue, Resident } from '../../shared/types';
 import { dayName, formatTime, isWeekend, timeOfDay } from '../../sim/clock';
 import { hitArea, panel } from '../../ui/widgets';
 import { onKeyDown } from '../../ui/keys';
-import { lineHeight, pixelText, setPixelText } from '../../ui/text';
+import { lineHeight, pixelText, setPixelText, textWidth } from '../../ui/text';
 import { paginate } from '../book';
 import { GAME_H, GAME_W } from '../constants';
 import { FLAGS } from '../flags';
@@ -94,6 +94,9 @@ export class UIScene extends Phaser.Scene {
     this.weatherLabel = pixelText(this, 140, 10, '', { scale: 2, color: 'sky' });
     this.icon(220, 19, 'icon/ui_card');
     this.count = pixelText(this, 234, 10, '', { scale: 2, color: 'kaya' });
+    const place = this.session.content.districts[this.session.district]!.meta.name;
+    panel(this, 2, 37, textWidth(place, 2) + 14, 21);
+    pixelText(this, 9, 40, place, { scale: 2, color: 'sky' });
 
     panel(this, GAME_W - 48, GAME_H - 46, 44, 42);
     this.icon(GAME_W - 26, GAME_H - 25, 'icon/ui_book').setScale(2);
@@ -130,14 +133,14 @@ export class UIScene extends Phaser.Scene {
   private banner(): void {
     const meta = this.session.content.districts[this.session.district]!.meta;
     const box = this.add.container(0, 0, [
-      panel(this, 44, 56, GAME_W - 88, 56, 'night', 'kaya'),
-      pixelText(this, GAME_W / 2, 74, meta.name, {
+      panel(this, 44, 98, GAME_W - 88, 56, 'night', 'kaya'),
+      pixelText(this, GAME_W / 2, 116, meta.name, {
         scale: 2,
         color: 'kaya',
         align: 'center',
         origin: [0.5, 0.5],
       }),
-      pixelText(this, GAME_W / 2, 96, meta.subtitle, {
+      pixelText(this, GAME_W / 2, 138, meta.subtitle, {
         scale: 2,
         align: 'center',
         origin: [0.5, 0.5],
@@ -169,13 +172,13 @@ export class UIScene extends Phaser.Scene {
   private skipButton(): void {
     const w = 140;
     const x = GAME_W - w - 4;
-    panel(this, x, 40, w, 30, 'night', 'kaya');
-    pixelText(this, x + w / 2, 55, t('button.skip'), {
+    panel(this, x, 62, w, 30, 'night', 'kaya');
+    pixelText(this, x + w / 2, 77, t('button.skip'), {
       scale: 2,
       align: 'center',
       origin: [0.5, 0.5],
     });
-    hitArea(this, x, 40, w, 30, () => this.skipIntro());
+    hitArea(this, x, 62, w, 30, () => this.skipIntro());
   }
 
   private skipIntro(): void {
@@ -404,7 +407,8 @@ export class UIScene extends Phaser.Scene {
 
   advance(): void {
     const talk = this.talk;
-    if (!talk || this.popup || this.typing || this.time.now - this.openedAt < 120) return;
+    if (this.typing) return this.stopTyping(); // a tap outside the field closes it
+    if (!talk || this.popup || this.time.now - this.openedAt < 120) return;
     if (!this.typedOut()) {
       talk.typed = talk.pages[talk.page]!.length;
       return;

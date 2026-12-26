@@ -21,4 +21,4 @@ npm run validate && npm run lint && npm test && npm run build — all must pass.
 - Maps are generated: edit tools/maps/<district>.ts, run `npm run maps`, commit the JSON.
 - src/shared is imported by the sim, so the same rules apply there (no Phaser, no Math.random).
 - `npm run sim:headless -- --seed 42 --days 2` runs the city with no graphics.
-- `?debug=art` opens the art gallery. `?debug=1` is reserved for the debug panel, which is not built yet (M5).
+- `?debug=art` opens the art gallery. `?debug=1` opens the developer panel.

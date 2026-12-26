@@ -224,7 +224,7 @@ export class DistrictScene extends Phaser.Scene {
 
   private chat(a: string, lineA: number, b: string, lineB: number): void {
     this.bubble(a, lineA);
-    this.time.delayedCall(BUBBLE_MS * 0.6, () => this.bubble(b, lineB));
+    this.time.delayedCall(BUBBLE_MS, () => this.bubble(b, lineB)); // the answer comes after
   }
 
   private bubble(who: string, line: number): void {
@@ -263,6 +263,16 @@ export class DistrictScene extends Phaser.Scene {
       b.box.setPosition(Math.round(x), Math.round(at.y - 26));
       return true;
     });
+    // Neighbours talk over each other: the newest bubble wins the space.
+    const kept: Phaser.Geom.Rectangle[] = [];
+    for (let i = this.bubbles.length - 1; i >= 0; i--) {
+      // The bounds are the text's; the box around it is a little bigger.
+      const r = Phaser.Geom.Rectangle.Inflate(this.bubbles[i]!.box.getBounds(), 6, 5);
+      if (kept.some((k) => Phaser.Geom.Intersects.RectangleToRectangle(k, r))) {
+        this.bubbles[i]!.box.destroy();
+        this.bubbles.splice(i, 1);
+      } else kept.push(r);
+    }
   }
 
   override update(_time: number, delta: number): void {

@@ -19,10 +19,10 @@ export class DebugScene extends Phaser.Scene {
 
   create(): void {
     const session = runtime.session!;
-    panel(this, 2, 40, W, 2 * ROW + 4 * ROW + 8, 'ink', 'pink');
-    this.stats = pixelText(this, 8, 46, '', { scale: 2, color: 'mint' });
+    panel(this, 2, 62, W, 2 * ROW + 4 * ROW + 8, 'ink', 'pink');
+    this.stats = pixelText(this, 8, 68, '', { scale: 2, color: 'mint' });
     const row = (i: number, label: string, run: () => void) => {
-      const y = 46 + (i + 2) * ROW;
+      const y = 68 + (i + 2) * ROW;
       const text = pixelText(this, 8, y, label, { scale: 2 });
       hitArea(this, 2, y - 3, W, ROW, run);
       return text;

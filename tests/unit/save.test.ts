@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clearSave, migrate, readSave, SAVE_VERSION, writeSave } from '../../../src/game/save';
+import { clearSave, migrate, readSave, SAVE_VERSION, writeSave } from '../../src/save/save';
 
 const settings = { sound: true, volume: 0.7, textSize: 'normal', reduceMotion: false } as const;
 const save = {

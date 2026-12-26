@@ -24,15 +24,15 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - M1 done: deterministic sim in src/sim (clock, rng, weather, schedules, LOD movement + A*, MRT routing,
   hawker machine with chope/queues/trays, rain shelter, chatter, decide() hook), `npm run sim:headless`.
   57 unit tests (tests/unit/sim uses a hand-built fixture world: tests/unit/fixtures/sim-fixture.ts).
-- M2 built on branch `aj4344-claude/keen-ritchie-o8s2f9`, **not merged yet**: Teck Lim map, walking
-  by keys or tap, residents from the sim, day/night, rain, hawker scene, dialogue, 8 cards, Culture
-  Book, HUD. `npm run e2e` plays through it; it is not in CI.
-- Not done: saving, audio, settings, MRT travel, airport intro, `?debug=1` panel. Not tested on a
-  real phone.
-- Docs that exist early (M6 items, to be kept current): README, ARCHITECTURE, CONTENT_REVIEW,
-  PSYCHOLOGY_PLACEHOLDER.
+- M2 to M6 are built on branch `aj4344-claude/keen-ritchie-o8s2f9`
+  ([pull request #3](https://github.com/aj4344/Singapura/pull/3)), **not merged yet**, so their
+  boxes stay unticked.
+- Content: 7 districts with maps, 30 residents, 30 dialogues, 25 cards, 3 MRT lines.
+- `npm run e2e` plays through the built game; it is not in CI.
+- Known issues and what was cut: "Phase 1 summary" at the end of `docs/DECISIONS.md`.
 - Deploy fails until the owner sets Settings → Pages → Source: GitHub Actions.
-- Next step: owner plays Teck Lim and the content gets a Singaporean review; then M3 (MRT and Airport).
+- Next step: owner plays it (ideally on a phone), content gets a Singaporean review, decide the
+  name, merge.
 
 ## Session log
 
@@ -41,3 +41,4 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - 2026-10-05: M1 simulation core merged.
 - 2026-12-26: fixed broken `maps` and `e2e` scripts, added missing docs, patched dependencies.
 - 2026-12-26: M2 (Teck Lim) built.
+- 2026-12-26: M3 to M6 built (MRT, five districts, saving and settings, docs).

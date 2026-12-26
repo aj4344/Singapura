@@ -1,10 +1,27 @@
 # Chope
 
-A cosy pixel-art explorer game set in a stylised miniature Singapore.
-
-**Status: one district is playable.** You can walk around Teck Lim, talk to its 15 residents and collect 8 culture cards. There is no MRT travel, audio or saving yet, so progress is lost on reload. See [docs/PROGRESS.md](docs/PROGRESS.md).
+A cosy pixel-art explorer game set in a stylised miniature Singapore. You land at the airport, take the train to your new neighbourhood, get to know the people, and collect 25 culture cards.
 
 Teck Lim is fictional. Districts are stylised. Characters are invented and are not claims about real people.
+
+**Play link:** not published yet (see [Deploy](#deploy)).
+
+| Title | Teck Lim | Hawker lunch | Rain |
+|---|---|---|---|
+| ![Title screen](docs/screenshots/01-title.png) | ![Teck Lim by day](docs/screenshots/02-teck-lim-day.png) | ![Hawker centre at lunch](docs/screenshots/03-hawker-lunch.png) | ![Teck Lim in the rain](docs/screenshots/04-teck-lim-rain.png) |
+| **Marina Bay** | **Chinatown** | **Little India** | **Kampong Glam** |
+| ![Marina Bay at night](docs/screenshots/05-marina-bay-night.png) | ![Chinatown](docs/screenshots/06-chinatown.png) | ![Little India](docs/screenshots/07-little-india.png) | ![Kampong Glam](docs/screenshots/08-kampong-glam.png) |
+| **Orchard** | **Talking** | **Culture Book** | **MRT map** |
+| ![Orchard](docs/screenshots/09-orchard.png) | ![A conversation](docs/screenshots/10-dialogue.png) | ![Culture Book](docs/screenshots/11-culture-book.png) | ![MRT map](docs/screenshots/12-mrt-map.png) |
+
+## What is in it
+
+- An arrival hall and six districts, joined by a stylised MRT with transfers.
+- 30 residents with weekday and weekend routines. Many commute.
+- A hawker centre with queues, tissue-packet seat reservations and tray return.
+- Day and night, and afternoon thunderstorms that send people under cover.
+- 25 culture cards, learned by talking to people.
+- Saving, settings (sound, volume, large text, less motion) and synthesised sound.
 
 ## Run it
 
@@ -15,17 +32,25 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Add `?debug=art` for the art gallery.
+Open http://localhost:5173 in your browser (it does not open by itself).
 
-## Controls
+## How to play
 
 | Action | Keyboard | Touch or mouse |
 |---|---|---|
 | Walk | Arrows or WASD | Tap the ground |
 | Talk | E, Space or Enter near a person | Tap the person |
 | Choose a reply | Up and Down, or 1 to 3 | Tap the reply |
-| Culture Book | B | Tap the book button |
-| Close | Escape | Tap the button |
+| Culture Book | B | Tap the red book |
+| MRT map | M (ride from a station) | Tap the map button, or the station |
+| Pause and settings | P or Escape | Tap the pause button |
+| Walk away from a chat | Escape | |
+
+The game saves by itself in your browser. A new game replaces the save.
+
+People keep hours: most go home in the evening and are back in the morning. A game day lasts 16 minutes.
+
+Extra address options: `?debug=1` (developer panel), `?debug=art` (art gallery), `?seed=42` (the same city every time).
 
 ## Scripts
 
@@ -38,34 +63,60 @@ Open http://localhost:5173. Add `?debug=art` for the art gallery.
 | `npm run lint` / `npm run format` | ESLint and Prettier |
 | `npm test` | Unit tests |
 | `npm run e2e -- --trace off` | Browser tests (needs a Playwright Chromium: `npx playwright install chromium`) |
-| `npm run sim:headless -- --seed 42 --days 2` | Run the city with no graphics, log to `out/`. |
+| `npm run screenshots` | Retake the pictures in `docs/screenshots/` |
+| `npm run sim:headless -- --seed 42 --days 2` | Run the city with no graphics, log to `out/` |
 | `npm run maps` | Generate district maps from `tools/maps/` |
 | `npm run content:review` | Refresh the lines listed in `docs/CONTENT_REVIEW.md` |
 
 ## Deploy
 
-Pushes to `main` build and deploy to GitHub Pages. The owner must set **Settings → Pages → Source: GitHub Actions** once, or the deploy job fails. There is no play link yet.
+Pushes to `main` build and deploy to GitHub Pages. The owner must first set **Settings → Pages → Source: GitHub Actions** once, or the deploy job fails. Deploying publishes the game to the public web.
 
-## Layout
+## Project layout
 
 | Folder | Contents |
 |---|---|
-| `src/sim/` | The simulation: plain TypeScript, deterministic |
-| `src/game/` | Phaser scenes, player movement, daylight |
-| `src/dialogue/`, `src/ui/` | Dialogue logic and on-screen text and panels |
-| `src/art/` | Art generated in code |
+| `src/sim/` | The city simulation: plain TypeScript, deterministic |
+| `src/game/` | Phaser scenes, player movement, daylight, settings |
+| `src/dialogue/`, `src/ui/` | Dialogue logic, chat providers, on-screen text and panels |
+| `src/art/`, `src/audio/` | Art and sound generated in code |
+| `src/save/` | The save format and its upgrades |
 | `src/shared/` | Schemas, ids and types |
-| `content/` | Data only: districts, transit, strings, cards |
+| `content/` | Data only: districts, residents, dialogue, cards, transit, strings |
 | `tools/` | Validator, headless runner, map generators |
-| `docs/` | Spec, plan, progress, decisions, [architecture](docs/ARCHITECTURE.md) |
+| `docs/` | Spec, plan, progress, decisions, [architecture](docs/ARCHITECTURE.md), [content review](docs/CONTENT_REVIEW.md) |
 
-## Editing content
+## Editing content without coding
 
-One district is one folder in `content/districts/<id>/` (`district.json`, `spots.json`). The MRT network is `content/transit/mrt.json`, UI text is `content/strings/en.json`, residents are `content/residents/`, their lines are `content/dialogue/` and cards are `content/culture/cards.json`. Run `npm run validate` after any change.
+Everything you read in the game is in `content/`. Run `npm run validate` after any change; it names the file and the mistake.
+
+| To change | Edit |
+|---|---|
+| A person's name, role or daily routine | `content/residents/<id>.json` |
+| What they say, and which cards they teach | `content/dialogue/<id>.json` |
+| A culture card | `content/culture/cards.json` |
+| A district's name, stalls or places | `content/districts/<id>/district.json` |
+| Where people stand | `content/districts/<id>/spots.json`, then the matching map |
+| Menus and messages | `content/strings/en.json` |
+| The train network | `content/transit/mrt.json` |
+
+After editing cards or dialogue, run `npm run content:review`.
+
+## Optional AI chat
+
+Off by default: the game is complete with its written dialogue. To let players also type to residents, build with the address of a service you run:
+
+```bash
+VITE_CHAT_ENDPOINT=https://your-proxy.example/chat npm run build
+```
+
+A "Say" button then appears in conversations (or press T). The game sends `POST` with `{ "resident": { "id", "name", "title", "bio" }, "history": [{ "from", "text" }], "message" }` and expects `{ "reply": "..." }`. If the call fails, the resident answers with a scripted line.
+
+**Never put an API key in the game.** Anything built into it is public. A small proxy of your own should hold the key, add the instructions for the model, limit how often it can be called, and allow your site's origin (CORS). No proxy is included, and this has only been tested against a stand-in, not a real service.
 
 ## Roadmap
 
-1. **Explore** (in progress): districts, MRT, residents, dialogue, Culture Book
+1. **Explore** (built, awaiting review): districts, MRT, residents, dialogue, Culture Book
 2. **Minds**: psychology model and a headless research mode
 3. **Voices**: AI conversations and memory
 4. **Life**: economy and story mode

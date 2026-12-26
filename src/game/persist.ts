@@ -1,7 +1,7 @@
 // Saving the running session to the browser.
 import { FLAGS } from './flags';
 import { runtime } from './runtime';
-import { clearSave, readSave, SAVE_VERSION, writeSave, type SaveData } from './save';
+import { clearSave, readSave, SAVE_VERSION, writeSave, type SaveData } from '../save/save';
 import { settings, updateSettings } from './settings';
 
 function storage(): Storage | null {

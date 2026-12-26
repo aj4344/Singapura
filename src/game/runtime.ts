@@ -1,7 +1,7 @@
 // The things scenes share: loaded content, the running session and the services around them.
 import type { ContentBundle } from '../shared/types';
-import { chatProvider, type ChatProvider } from '../dialogue/chat';
-import { sound } from './audio';
+import { chatProvider, type ChatProvider } from '../dialogue/providers';
+import { sound } from '../audio/sfx';
 import type { Session } from './session';
 
 export const runtime: {

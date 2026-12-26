@@ -39,7 +39,7 @@ test('the intro can be skipped', async ({ page }) => {
   const errors = await start(page, '?e2e&seed=42');
   await expect.poll(async () => (await state(page)).talking?.resident).toBe('mira');
   await finishTalk(page);
-  await tap(page, 214, 55); // Skip intro
+  await tap(page, 214, 77); // Skip intro
   await expect.poll(async () => (await state(page)).district).toBe('teck_lim');
   await ready(page);
   await page.waitForTimeout(1500);
