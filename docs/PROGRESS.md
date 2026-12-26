@@ -16,7 +16,7 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 
 ## Current state
 
-- Repo created (private): https://github.com/aj4344/Singapura
+- Repo: https://github.com/aj4344/Singapura (public as of 2026-12-26)
 - M0 done: scaffold, lint bans, zod schemas + cross-reference validator, i18n, palette, pixel font,
   grid DSL, procedural characters/portraits/icons/tiles/decor, texture pipeline, art gallery (`?debug=art`).
 - Content so far: MRT network, 7 district skeletons (no maps yet), strings. No residents/cards yet.
@@ -24,6 +24,10 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - M1 done: deterministic sim in src/sim (clock, rng, weather, schedules, LOD movement + A*, MRT routing,
   hawker machine with chope/queues/trays, rain shelter, chatter, decide() hook), `npm run sim:headless`.
   57 unit tests (tests/unit/sim uses a hand-built fixture world: tests/unit/fixtures/sim-fixture.ts).
+- Docs that exist early (M6 items, to be kept current): README, ARCHITECTURE, CONTENT_REVIEW,
+  PSYCHOLOGY_PLACEHOLDER. `npm run e2e` runs a two-test browser smoke test; it is not in CI.
+- Not playable yet: no maps, residents, dialogue or cards; no `?debug=1` panel.
+- Deploy fails until the owner sets Settings → Pages → Source: GitHub Actions.
 - Next step: M2 (Teck Lim golden district) on branch `m2-teck-lim`.
 
 ## Session log
@@ -31,3 +35,4 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - 2026-10-05: repo created; PRD copied; implementation plan written.
 - 2026-10-05: M0 foundations merged.
 - 2026-10-05: M1 simulation core merged.
+- 2026-12-26: fixed broken `maps` and `e2e` scripts, added missing docs, patched dependencies.

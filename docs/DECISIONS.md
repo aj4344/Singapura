@@ -13,6 +13,10 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - Vite `base` is `/<repo>/` inside GitHub Actions (from `GITHUB_REPOSITORY`) and `./` elsewhere, so `vite preview` and any static host also work.
 - Schemas allow an empty card list; the "exactly 25 cards" rule is a unit test, so later phases can add cards freely.
 
+- `npm run maps` auto-discovers `tools/maps/<district>.ts`; each default-exports a map builder. The
+  generators themselves are M2 work.
+- The e2e smoke test builds with a relative base so it also works inside GitHub Actions.
+
 ## Simulation
 - Sim tick = 1/20 game minute (integer ticks); 30 ticks per real second at 1× gives the PRD's 16 real minutes per game day.
 - Day 0 is a Friday, so a first session sees weekday commuting and the weekend soon after.
