@@ -4,6 +4,7 @@
 // night tint (windows, lamps, lanterns).
 import type { PixelGrid } from '../grid';
 import { draw } from '../grid';
+import { LANDMARKS } from './landmarks';
 import { NAME_TO_KEY } from '../palette';
 import type { ColorName } from '../../shared/ids';
 
@@ -614,6 +615,7 @@ const HDB_COLOURS: [ColorName, number][] = [
 ];
 
 export const DECOR: Record<string, DecorDef> = {
+  ...LANDMARKS,
   tree_rain: treeRain,
   tree_small: treeSmall,
   palm,
