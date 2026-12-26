@@ -36,7 +36,7 @@ export class TransitScene extends Phaser.Scene {
     if (!route) {
       // Nowhere to ride (already there): go back to the street.
       session.paused = false;
-      this.scene.start('District');
+      this.scene.start('District', {});
       return;
     }
     const name = (id: string) => content.mrt.stations.find((s) => s.id === id)!.name;

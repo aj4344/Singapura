@@ -9,7 +9,7 @@ import { GAME_H, GAME_W } from '../constants';
 import { canSleep } from '../night';
 import { eraseSave, saveNow } from '../persist';
 import { runtime } from '../runtime';
-import { settings, updateSettings } from '../settings';
+import { settings, textScale, updateSettings } from '../settings';
 
 type RowId = 'resume' | 'sleep' | 'sound' | 'volume' | 'text' | 'motion' | 'controls' | 'reset';
 const ROWS: RowId[] = ['resume', 'sleep', 'sound', 'volume', 'text', 'motion', 'controls', 'reset'];
@@ -20,6 +20,7 @@ export class PauseScene extends Phaser.Scene {
   private selected = 0;
   private confirming = false;
   private help = false;
+  private openedScale = 2;
 
   constructor() {
     super('Pause');
@@ -29,6 +30,7 @@ export class PauseScene extends Phaser.Scene {
     this.selected = 0;
     this.confirming = false;
     this.help = false;
+    this.openedScale = textScale();
     saveNow();
     this.draw();
     onKeyDown(this, (e) => this.key(e.code, e.repeat));
@@ -54,7 +56,6 @@ export class PauseScene extends Phaser.Scene {
 
   private text(x: number, y: number, body: string, color: 'bone' | 'kaya' | 'ink' = 'bone') {
     return pixelText(this, x, y, body, {
-      scale: 2,
       color,
       align: 'center',
       origin: [0.5, 0.5],
@@ -146,11 +147,17 @@ export class PauseScene extends Phaser.Scene {
     this.scene.stop('Debug');
     this.scene.stop('UI');
     this.scene.stop('District');
-    this.scene.start(to);
+    this.scene.start(to, {}); // not a train arrival, whatever the last start was
   }
 
   private close(): void {
     runtime.session!.paused = false;
+    // The top bar is drawn once, so redraw it if the text size changed.
+    if (textScale() !== this.openedScale) {
+      this.scene.stop('Debug');
+      this.scene.stop('UI');
+      this.scene.launch('UI', { quiet: true });
+    }
     this.scene.stop();
   }
 

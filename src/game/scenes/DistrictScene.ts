@@ -8,6 +8,7 @@ import { pixelText } from '../../ui/text';
 import { GAME_W, TILE } from '../constants';
 import { approachTile, Player } from '../player';
 import { saveNow } from '../persist';
+import { textScale } from '../settings';
 import { Effects } from '../render/effects';
 import { ActorSprite, feet, ResidentViews } from '../render/residents';
 import { Sky } from '../render/sky';
@@ -107,7 +108,8 @@ export class DistrictScene extends Phaser.Scene {
       this,
       !!this.session.content.districts[district]!.meta.features.parallaxSky,
     );
-    this.scene.launch('UI');
+    // Always pass the data: Phaser keeps a scene's last start data until it is replaced.
+    this.scene.launch('UI', { quiet: false });
     if (data.arrived) runtime.sound.play('chime');
     this.events.once('shutdown', () => runtime.sound.loop('rain', 0));
     this.welcome();
@@ -288,10 +290,9 @@ export class DistrictScene extends Phaser.Scene {
     if (!text || !this.views.position(who)) return;
     const label = pixelText(this, 0, 0, text, {
       color: 'ink',
-      maxWidth: 150,
+      maxWidth: textScale() === 3 ? 220 : 150,
       align: 'center',
       origin: [0.5, 1],
-      scale: 2,
     });
     const w = Math.ceil(label.width) + 10;
     const h = Math.ceil(label.height) + 8;
@@ -311,7 +312,7 @@ export class DistrictScene extends Phaser.Scene {
         return false;
       }
       const at = feet(p.x, p.y);
-      const half = 82;
+      const half = b.box.getBounds().width / 2 + 2;
       const view = this.cameras.main.worldView;
       const x = Phaser.Math.Clamp(at.x, view.x + half, view.x + GAME_W - half);
       b.box.setPosition(Math.round(x), Math.round(at.y - 26));

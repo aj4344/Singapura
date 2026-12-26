@@ -106,8 +106,8 @@
     "off": "Off",
     "normal": "Normal",
     "large": "Large",
-    "help_keys": "Walk: arrows or WASD.\nTalk: E, Space or Enter.\nCulture Book: B.\nMRT map: M.\nPause: P or Escape.\nIn a chat, Escape walks away.",
-    "help_touch": "Tap the ground to walk.\nTap a person to talk.\nTap the box to hear more.\nThe buttons below open your book, the MRT map and this menu."
+    "help_keys": "Walk: arrows or WASD.\nTalk: E or Space.\nBook: B. Map: M.\nPause: P or Esc.\nEsc leaves a chat.",
+    "help_touch": "Tap the ground to walk.\nTap a person to talk.\nTap the box for more.\nButtons: book, map, menu."
   },
   "closing": {
     "title": "You're starting to feel at home.",

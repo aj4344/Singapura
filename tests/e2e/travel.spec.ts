@@ -138,3 +138,34 @@ test('pressing Go twice makes one trip', async ({ page }) => {
   expect(passed).toBeLessThan(520);
   expect(errors).toEqual([]);
 });
+
+test('a new game after a train ride does not chime as if arriving', async ({ page }) => {
+  const errors = await start(page);
+  const chimes = () =>
+    page.evaluate(() => window.__chope!.sound.played.filter((s) => s === 'chime').length);
+  await page.evaluate(() => {
+    const g = window.__chopeGame!;
+    g.scene.stop('UI');
+    g.scene.getScene('District').scene.start('Transit', { district: 'marina_bay' });
+  });
+  await expect.poll(async () => (await state(page)).district).toBe('marina_bay');
+  await ready(page);
+  await page.waitForTimeout(500);
+  const before = await chimes();
+  expect(before).toBeGreaterThan(0);
+
+  await page.keyboard.press('p');
+  await expect
+    .poll(() => page.evaluate(() => window.__chopeGame!.scene.isActive('Pause')))
+    .toBe(true);
+  await page.keyboard.press('ArrowUp'); // the last row: reset progress
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__chopeGame!.scene.isActive('Title'));
+  await page.keyboard.press('Enter');
+  await ready(page);
+  await page.waitForTimeout(500);
+  expect(await chimes()).toBe(before);
+  expect(errors).toEqual([]);
+});

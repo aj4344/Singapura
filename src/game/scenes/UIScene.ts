@@ -15,6 +15,7 @@ import { paginate } from '../book';
 import { canSleep } from '../night';
 import { GAME_H, GAME_W } from '../constants';
 import { FLAGS } from '../flags';
+import { hudLayout } from '../hud-layout';
 import { saveNow } from '../persist';
 import { runtime } from '../runtime';
 import { reduceMotion, textScale } from '../settings';
@@ -51,6 +52,7 @@ export class UIScene extends Phaser.Scene {
   private weather!: Phaser.GameObjects.Image;
   private weatherLabel!: Phaser.GameObjects.BitmapText;
   private openedAt = 0;
+  private quiet = false;
   private typing: HTMLInputElement | null = null;
   private hintBox: Phaser.GameObjects.Container | null = null;
 
@@ -77,7 +79,9 @@ export class UIScene extends Phaser.Scene {
     };
   }
 
-  create(): void {
+  /** `quiet`: the HUD is only being redrawn, so no arrival banner. */
+  create(data: { quiet?: boolean } = {}): void {
+    this.quiet = !!data.quiet;
     this.session = runtime.session!;
     this.talk = null;
     this.popup = null;
@@ -88,16 +92,7 @@ export class UIScene extends Phaser.Scene {
     this.typing = null;
     this.events.once('shutdown', () => this.stopTyping());
 
-    panel(this, 2, 2, GAME_W - 4, 34);
-    hitArea(this, 0, 0, GAME_W, 38, () => {}); // taps on the bar are not walks
-    this.clock = pixelText(this, 10, 10, '', { scale: 2 });
-    this.weather = this.icon(128, 19, 'icon/ui_sun');
-    this.weatherLabel = pixelText(this, 140, 10, '', { scale: 2, color: 'sky' });
-    this.icon(220, 19, 'icon/ui_card');
-    this.count = pixelText(this, 234, 10, '', { scale: 2, color: 'kaya' });
-    const place = this.session.content.districts[this.session.district]!.meta.name;
-    panel(this, 2, 37, textWidth(place, 2) + 14, 21);
-    pixelText(this, 9, 40, place, { scale: 2, color: 'sky' });
+    this.drawTopBar();
 
     panel(this, GAME_W - 48, GAME_H - 46, 44, 42);
     this.icon(GAME_W - 26, GAME_H - 25, 'icon/ui_book').setScale(2);
@@ -116,7 +111,7 @@ export class UIScene extends Phaser.Scene {
       this.scene.bringToTop('Debug');
     }
     if (this.session.inIntro) this.skipButton();
-    this.banner();
+    if (!this.quiet) this.banner();
     // The arrival hall opens with a conversation, so its hint waits until that is over.
     if (!this.session.inIntro && !this.session.flags.has('hint_controls')) {
       this.session.flags.add('hint_controls');
@@ -126,6 +121,30 @@ export class UIScene extends Phaser.Scene {
     onKeyDown(this, (e) => this.key(e.code, e.repeat));
   }
 
+  /** Clock, weather and card count, with the district's name under them. */
+  private drawTopBar(): void {
+    const hud = hudLayout();
+    panel(this, 2, 2, GAME_W - 4, hud.barHeight);
+    // taps on the bar are not walks
+    hitArea(this, 0, 0, GAME_W, hud.barHeight + 4, () => {});
+    if (hud.large) {
+      this.clock = pixelText(this, 10, 6, '');
+      this.icon(20, 54, 'icon/ui_card').setScale(2);
+      this.count = pixelText(this, 34, 38, '', { color: 'kaya' });
+      this.weather = this.icon(152, 54, 'icon/ui_sun').setScale(2);
+      this.weatherLabel = pixelText(this, 168, 38, '', { color: 'sky' });
+    } else {
+      this.clock = pixelText(this, 10, 10, '');
+      this.weather = this.icon(128, 19, 'icon/ui_sun');
+      this.weatherLabel = pixelText(this, 140, 10, '', { color: 'sky' });
+      this.icon(220, 19, 'icon/ui_card');
+      this.count = pixelText(this, 234, 10, '', { color: 'kaya' });
+    }
+    const place = this.session.content.districts[this.session.district]!.meta.name;
+    panel(this, 2, hud.stripY, textWidth(place) + 14, hud.stripHeight);
+    pixelText(this, 9, hud.stripY + 3, place, { color: 'sky' });
+  }
+
   private icon(x: number, y: number, name: string): Phaser.GameObjects.Image {
     const f = frameOf(name);
     return this.add.image(x, y, f.key, f.frame);
@@ -133,20 +152,28 @@ export class UIScene extends Phaser.Scene {
 
   private banner(): void {
     const meta = this.session.content.districts[this.session.district]!.meta;
-    const box = this.add.container(0, 0, [
-      panel(this, 44, 98, GAME_W - 88, 56, 'night', 'kaya'),
-      pixelText(this, GAME_W / 2, 116, meta.name, {
-        scale: 2,
-        color: 'kaya',
+    const hud = hudLayout();
+    const w = GAME_W - (hud.large ? 16 : 88);
+    const y = hud.large ? hud.below + (this.session.inIntro ? 40 : 4) : 98;
+    const centred = (text: string, color: 'kaya' | 'bone') =>
+      pixelText(this, GAME_W / 2, 0, text, {
+        color,
         align: 'center',
-        origin: [0.5, 0.5],
-      }),
-      pixelText(this, GAME_W / 2, 138, meta.subtitle, {
-        scale: 2,
-        align: 'center',
-        origin: [0.5, 0.5],
-      }),
-    ]);
+        origin: [0.5, 0],
+        maxWidth: w - 16,
+      });
+    const name = centred(meta.name, 'kaya').setY(y + 9);
+    const sub = centred(meta.subtitle, 'bone').setY(y + 13 + name.height);
+    const back = panel(
+      this,
+      (GAME_W - w) / 2,
+      y,
+      w,
+      name.height + sub.height + 22,
+      'night',
+      'kaya',
+    );
+    const box = this.add.container(0, 0, [back, name, sub]);
     this.tweens.add({
       targets: box,
       alpha: 0,
@@ -165,15 +192,16 @@ export class UIScene extends Phaser.Scene {
   }
 
   private skipButton(): void {
-    const w = 140;
+    const w = textWidth(t('button.skip')) + 22;
     const x = GAME_W - w - 4;
-    panel(this, x, 62, w, 30, 'night', 'kaya');
-    pixelText(this, x + w / 2, 77, t('button.skip'), {
-      scale: 2,
+    const { large, below } = hudLayout();
+    const h = large ? 40 : 30;
+    panel(this, x, below, w, h, 'night', 'kaya');
+    pixelText(this, x + w / 2, below + h / 2, t('button.skip'), {
       align: 'center',
       origin: [0.5, 0.5],
     });
-    hitArea(this, x, 62, w, 30, () => this.skipIntro());
+    hitArea(this, x, below, w, h, () => this.skipIntro());
   }
 
   private skipIntro(): void {
@@ -466,28 +494,17 @@ export class UIScene extends Phaser.Scene {
   private showCard(card: Card): void {
     runtime.sound.play('unlock');
     saveNow();
-    const icon = this.icon(GAME_W / 2, 208, `icon/${card.icon}`).setScale(4);
+    const centred = this.centredText(GAME_W - 64);
+    const heading = centred(146, t('card.new'), 'kaya');
+    const icon = this.icon(GAME_W / 2, 214, `icon/${card.icon}`).setScale(4);
+    const title = centred(254, card.title, 'bone');
+    const close = centred(title.y + title.height + 16, t('card.close'), 'teal');
     this.popup = this.add.container(0, 0, [
-      panel(this, 24, 130, GAME_W - 48, 190, 'night', 'kaya'),
-      pixelText(this, GAME_W / 2, 154, t('card.new'), {
-        scale: 2,
-        color: 'kaya',
-        align: 'center',
-        origin: [0.5, 0.5],
-      }),
+      panel(this, 24, 130, GAME_W - 48, close.y + close.height + 14 - 130, 'night', 'kaya'),
+      heading,
       icon,
-      pixelText(this, GAME_W / 2, 266, card.title, {
-        scale: 2,
-        align: 'center',
-        origin: [0.5, 0.5],
-        maxWidth: GAME_W - 72,
-      }),
-      pixelText(this, GAME_W / 2, 300, t('card.close'), {
-        scale: 2,
-        color: 'teal',
-        align: 'center',
-        origin: [0.5, 0.5],
-      }),
+      title,
+      close,
       hitArea(this, 0, 0, GAME_W, GAME_H, () => this.closeCard()),
     ]);
     this.openedAt = this.time.now;
@@ -497,6 +514,17 @@ export class UIScene extends Phaser.Scene {
         scale: { from: 1, to: 4 },
         duration: 350,
         ease: 'Back.out',
+      });
+  }
+
+  /** Centred, wrapped popup text at the player's text size, placed by its top edge. */
+  private centredText(maxWidth: number) {
+    return (y: number, text: string, color: 'kaya' | 'bone' | 'teal') =>
+      pixelText(this, GAME_W / 2, y, text, {
+        color,
+        align: 'center',
+        origin: [0.5, 0],
+        maxWidth,
       });
   }
 
@@ -514,19 +542,15 @@ export class UIScene extends Phaser.Scene {
     flags.add('closing_shown');
     saveNow();
     runtime.sound.play('unlock');
-    const centred = (y: number, text: string, color: 'kaya' | 'bone' | 'teal') =>
-      pixelText(this, GAME_W / 2, y, text, {
-        scale: 2,
-        color,
-        align: 'center',
-        origin: [0.5, 0],
-        maxWidth: GAME_W - 56,
-      });
+    const centred = this.centredText(GAME_W - 56);
+    const title = centred(100, t('closing.title'), 'kaya');
+    const body = centred(title.y + title.height + 18, t('closing.body'), 'bone');
+    const close = centred(body.y + body.height + 18, t('card.close'), 'teal');
     this.popup = this.add.container(0, 0, [
-      panel(this, 14, 110, GAME_W - 28, 250, 'night', 'kaya'),
-      centred(134, t('closing.title'), 'kaya'),
-      centred(196, t('closing.body'), 'bone'),
-      centred(326, t('card.close'), 'teal'),
+      panel(this, 14, 80, GAME_W - 28, close.y + close.height + 16 - 80, 'night', 'kaya'),
+      title,
+      body,
+      close,
       hitArea(this, 0, 0, GAME_W, GAME_H, () => this.closeCard()),
     ]);
     this.openedAt = this.time.now;
