@@ -75,13 +75,15 @@ test('settings are kept, and reset erases the save after a second tap', async ({
   await page.waitForTimeout(1200);
   expect((await state(page)).minute).toBe(minute); // the city is stopped
 
-  await tap(page, 144, 162); // sound off
-  await tap(page, 36, 208); // quieter
-  await tap(page, 144, 254); // large text
-  await tap(page, 144, 300); // less motion
+  // Rows are 40 apart from y 96: resume, sound, volume, music, text, motion, controls, reset.
+  await tap(page, 144, 153); // sound off
+  await tap(page, 36, 193); // quieter
+  await tap(page, 144, 233); // music off
+  await tap(page, 144, 273); // large text
+  await tap(page, 144, 313); // less motion
   await reload(page);
   expect(await saved(page)).toMatchObject({
-    settings: { sound: false, volume: 0.6, textSize: 'large', reduceMotion: true },
+    settings: { sound: false, music: false, volume: 0.6, textSize: 'large', reduceMotion: true },
   });
 
   await page.keyboard.press('Enter');
@@ -92,9 +94,9 @@ test('settings are kept, and reset erases the save after a second tap', async ({
   await expect.poll(() => scene(page, 'Pause')).toBe(false);
 
   await tap(page, 26, 487);
-  await tap(page, 144, 392); // reset
+  await tap(page, 144, 393); // reset
   expect(await saved(page)).not.toBeNull();
-  await tap(page, 144, 392);
+  await tap(page, 144, 393);
   await expect.poll(() => scene(page, 'Title')).toBe(true);
   expect(await saved(page)).toBeNull();
   expect(errors).toEqual([]);
