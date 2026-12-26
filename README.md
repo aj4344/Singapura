@@ -21,7 +21,7 @@ Teck Lim is fictional. Districts are stylised. Characters are invented and are n
 - A hawker centre with queues, tissue-packet seat reservations and tray return.
 - Day and night, and afternoon thunderstorms that send people under cover.
 - 25 culture cards, learned by talking to people.
-- A small card over anyone with something to teach, and the Culture Book says where to find them.
+- A small card over anyone with something to teach, the Culture Book says where to find them, and the MRT map counts the cards left at each station.
 - Saving, settings (sound, volume, music, large text, less motion) and synthesised sound and music.
 
 ## Run it

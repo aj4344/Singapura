@@ -28,7 +28,7 @@ content/ (JSON) → src/shared (zod schemas) → src/sim (city)     → event lo
 
 Only the current district's sprites exist. Its map is loaded on demand, and leaving destroys its objects.
 
-Small rules with their own files, all without Phaser: who can teach a card (`src/game/guide.ts`), when you may sleep (`night.ts`), top-bar sizes (`hud-layout.ts`) and the background tune (`src/audio/music.ts`).
+Small rules with their own files, all without Phaser: who can teach a card and how many are left (`src/game/guide.ts`), when you may sleep (`night.ts`), top-bar sizes (`hud-layout.ts`) and the background tune (`src/audio/music.ts`).
 
 The player is not part of the sim. Movement (`src/game/player.ts`), dialogue (`src/dialogue/runner.ts`), daylight (`src/game/daylight.ts`), Culture Book paging (`src/game/book.ts`) and saves (`src/save/save.ts`) have no Phaser and are unit-tested.
 

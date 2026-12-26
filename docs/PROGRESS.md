@@ -19,7 +19,8 @@ Plan: `docs/IMPLEMENTATION_PLAN.md` · Spec: `docs/PHASE1_PRD.md` · Judgement c
 - [ ] Train "Go" cannot board twice
 - [ ] Card markers over people, and where to find a card's teacher in the Culture Book
 - [ ] Sleep to 6:30
-- [ ] Large text on the top bar, pause menu, popups and speech bubbles
+- [ ] Large text on the top bar, pause menu, popups, speech bubbles and the Culture Book
+- [ ] Cards still to find, shown on the MRT map
 - [ ] Background music and a turn-your-phone note
 - [ ] `sim:research` batch runs
 - [ ] Browser tests in CI (runs for the first time on the next pull request)
