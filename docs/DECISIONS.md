@@ -107,3 +107,18 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 4. Listen to the sounds and tune them; add the ambient loop if wanted.
 5. Start Phase 2 with the psychology team: agree the traits, then fill in `decide()`.
 
+## After Phase 1 (26 Dec 2026)
+- Card markers and the book's "ask ... they are here" line come from the same rule as dialogue (`teachable`), so they cannot promise a card a conversation will not give. A marker hides while you stand beside that person or while they are speaking.
+- "Sleep to 6:30" (20:00 to 06:30) runs the real city forward instead of jumping the clock. It gives no reward and skips no content.
+- Large text adds a second row to the top bar instead of shrinking it. Switching size redraws the bar when the menu closes.
+- At Large, the Culture Book lists one card per row, four to a screen, and splits long cards into pages. MRT station names and trip details keep the normal size: larger names collide on the map.
+- The MRT map puts the number of cards left beside each station, not in the trip details, which have no room for a fifth line on a two-change trip.
+- Music is a short pentatonic pattern composed in code, sparser at night, with its own switch. Turning Sound off still mutes everything. Old saves load with music on.
+- A sideways touch phone gets a note to turn it upright; the game is not rotated or blocked.
+- `sim:research` counts `decide()` calls from outside the psychology module, so no model or trait was added.
+- Browser tests run in CI with one browser and one retry, because shared runners are slow.
+- Pull request #4, an older separate build of Teck Lim and the MRT, was closed unmerged. Its branch is kept.
+- The owner published the game before the Singaporean content review and before deciding on the name "Chope". Both remain open.
+
+**What this changes in the Phase 1 summary.** Music, large text on the bar, menus and bubbles, and the long wait overnight are now addressed. The rest of its known issues still stand.
+

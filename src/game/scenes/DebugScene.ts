@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 import { t } from '../../i18n';
 import { pixelText, setPixelText } from '../../ui/text';
 import { hitArea, panel } from '../../ui/widgets';
+import { hudLayout } from '../hud-layout';
 import { runtime } from '../runtime';
 import type { UIScene } from './UIScene';
 
@@ -19,10 +20,11 @@ export class DebugScene extends Phaser.Scene {
 
   create(): void {
     const session = runtime.session!;
-    panel(this, 2, 62, W, 2 * ROW + 4 * ROW + 8, 'ink', 'pink');
-    this.stats = pixelText(this, 8, 68, '', { scale: 2, color: 'mint' });
+    const top = hudLayout().below;
+    panel(this, 2, top, W, 2 * ROW + 4 * ROW + 8, 'ink', 'pink');
+    this.stats = pixelText(this, 8, top + 6, '', { scale: 2, color: 'mint' });
     const row = (i: number, label: string, run: () => void) => {
-      const y = 68 + (i + 2) * ROW;
+      const y = top + 6 + (i + 2) * ROW;
       const text = pixelText(this, 8, y, label, { scale: 2 });
       hitArea(this, 2, y - 3, W, ROW, run);
       return text;

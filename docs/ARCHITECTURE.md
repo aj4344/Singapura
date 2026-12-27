@@ -28,6 +28,8 @@ content/ (JSON) → src/shared (zod schemas) → src/sim (city)     → event lo
 
 Only the current district's sprites exist. Its map is loaded on demand, and leaving destroys its objects.
 
+Small rules with their own files, all without Phaser: who can teach a card and how many are left (`src/game/guide.ts`), when you may sleep (`night.ts`), top-bar sizes (`hud-layout.ts`) and the background tune (`src/audio/music.ts`).
+
 The player is not part of the sim. Movement (`src/game/player.ts`), dialogue (`src/dialogue/runner.ts`), daylight (`src/game/daylight.ts`), Culture Book paging (`src/game/book.ts`) and saves (`src/save/save.ts`) have no Phaser and are unit-tested.
 
 ## Saves
@@ -66,7 +68,7 @@ Maps: a generator at `tools/maps/<id>.ts` default-exports a function returning a
 
 Every personality-relevant choice calls `decide()` in `src/sim/psychology.ts`; a model plugs in there, fed by `content/psychology/residents.json`. See [PSYCHOLOGY_PLACEHOLDER.md](PSYCHOLOGY_PLACEHOLDER.md).
 
-`tools/sim-headless.ts` runs the city without graphics: `npm run sim:headless -- --seed 42 --days 2 --decisions` writes every event and decision to `out/`. Because runs repeat exactly, two models can be compared on the same days.
+`tools/sim-headless.ts` runs the city without graphics: `npm run sim:headless -- --seed 42 --days 2 --decisions` writes every event and decision to `out/`. Because runs repeat exactly, two models can be compared on the same days. `tools/sim-research.ts` does that over many seeds and writes one CSV row per run.
 
 ## Tests
 

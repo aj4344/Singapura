@@ -4,7 +4,7 @@ A cosy pixel-art explorer game set in a stylised miniature Singapore. You land a
 
 Teck Lim is fictional. Districts are stylised. Characters are invented and are not claims about real people.
 
-**Play link:** not published yet (see [Deploy](#deploy)).
+**Play it:** https://aj4344.github.io/Singapura/ (see [Deploy](#deploy)).
 
 | Title | Teck Lim | Hawker lunch | Rain |
 |---|---|---|---|
@@ -21,7 +21,8 @@ Teck Lim is fictional. Districts are stylised. Characters are invented and are n
 - A hawker centre with queues, tissue-packet seat reservations and tray return.
 - Day and night, and afternoon thunderstorms that send people under cover.
 - 25 culture cards, learned by talking to people.
-- Saving, settings (sound, volume, large text, less motion) and synthesised sound.
+- A small card over anyone with something to teach, the Culture Book says where to find them, and the MRT map counts the cards left at each station.
+- Saving, settings (sound, volume, music, large text, less motion) and synthesised sound and music.
 
 ## Run it
 
@@ -45,10 +46,11 @@ Open http://localhost:5173 in your browser (it does not open by itself).
 | MRT map | M (ride from a station) | Tap the map button, or the station |
 | Pause and settings | P or Escape | Tap the pause button |
 | Walk away from a chat | Escape | |
+| Sleep to 6:30 (from 20:00) | Pause, then Sleep | Pause, then Sleep |
 
 The game saves by itself in your browser. A new game replaces the save.
 
-People keep hours: most go home in the evening and are back in the morning. A game day lasts 16 minutes.
+People keep hours: most go home in the evening and are back in the morning, so you can sleep through the night. A game day lasts 16 minutes. On a phone, play with it upright.
 
 Extra address options: `?debug=1` (developer panel), `?debug=art` (art gallery), `?seed=42` (the same city every time).
 
@@ -65,12 +67,13 @@ Extra address options: `?debug=1` (developer panel), `?debug=art` (art gallery),
 | `npm run e2e -- --trace off` | Browser tests (needs a Playwright Chromium: `npx playwright install chromium`) |
 | `npm run screenshots` | Retake the pictures in `docs/screenshots/` |
 | `npm run sim:headless -- --seed 42 --days 2` | Run the city with no graphics, log to `out/` |
+| `npm run sim:research -- --seeds 20 --days 7` | Many headless runs, one CSV row each |
 | `npm run maps` | Generate district maps from `tools/maps/` |
 | `npm run content:review` | Refresh the lines listed in `docs/CONTENT_REVIEW.md` |
 
 ## Deploy
 
-Pushes to `main` build and deploy to GitHub Pages. The owner must first set **Settings → Pages → Source: GitHub Actions** once, or the deploy job fails. Deploying publishes the game to the public web.
+Pushes to `main` build and deploy to GitHub Pages, so every merge is public. The repository setting **Settings → Pages → Source** must stay on **GitHub Actions**.
 
 ## Project layout
 

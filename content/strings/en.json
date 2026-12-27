@@ -6,6 +6,9 @@
     "new": "New game",
     "confirm": "Again to erase save"
   },
+  "rotate": {
+    "hint": "Turn your phone upright for a bigger view."
+  },
   "gallery": {
     "title": "Art gallery (debug)",
     "palette": "Palette",
@@ -42,7 +45,9 @@
     "book_keys": "Press B to read your Culture Book.",
     "book_touch": "Tap the red book to read your cards.",
     "map_keys": "Press M for the MRT map.",
-    "map_touch": "Tap the map button to take the train."
+    "map_touch": "Tap the map button to take the train.",
+    "sleep_keys": "It's late. Press P if you want to sleep until morning.",
+    "sleep_touch": "It's late. Tap pause if you want to sleep until morning."
   },
   "card": {
     "new": "New card!",
@@ -56,7 +61,13 @@
     "close": "Close",
     "page": "{district}  {got}/{total}",
     "total": "{got} of {all} cards",
-    "more": "More"
+    "more": "More",
+    "ask": "Ask {name}, {title}.",
+    "also": "{name}, {title}, knows too.",
+    "lead_here": "They're here in {district}.",
+    "lead_elsewhere": "They're in {district} now.",
+    "lead_away": "They're away just now. Try later.",
+    "lead_later": "Try another time, or in other weather."
   },
   "button": {
     "skip": "Skip intro"
@@ -86,8 +97,10 @@
   "pause": {
     "title": "Paused",
     "resume": "Resume",
+    "sleep": "Sleep to 6:30",
     "sound": "Sound: {value}",
     "volume": "Volume {value}%",
+    "music": "Music: {value}",
     "text": "Text: {value}",
     "motion": "Less motion: {value}",
     "controls": "Controls",
@@ -97,8 +110,8 @@
     "off": "Off",
     "normal": "Normal",
     "large": "Large",
-    "help_keys": "Walk: arrows or WASD.\nTalk: E, Space or Enter.\nCulture Book: B.\nMRT map: M.\nPause: P or Escape.\nIn a chat, Escape walks away.",
-    "help_touch": "Tap the ground to walk.\nTap a person to talk.\nTap the box to hear more.\nThe buttons below open your book, the MRT map and this menu."
+    "help_keys": "Walk: arrows or WASD.\nTalk: E or Space.\nBook: B. Map: M.\nPause: P or Esc.\nEsc leaves a chat.",
+    "help_touch": "Tap the ground to walk.\nTap a person to talk.\nTap the box for more.\nButtons: book, map, menu."
   },
   "closing": {
     "title": "You're starting to feel at home.",

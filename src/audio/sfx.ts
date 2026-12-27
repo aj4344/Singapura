@@ -1,6 +1,8 @@
 // All sound is synthesised with WebAudio: no files. Browsers only allow audio after a user
 // gesture, so nothing is created until the first tap or key press.
 import { onSettingsChange, settings } from '../game/settings';
+import type { TimeOfDay } from '../shared/ids';
+import { BAR_SECONDS, phrase } from './music';
 
 export type Sfx = 'step' | 'blip' | 'unlock' | 'chime' | 'thunder';
 export type Loop = 'rain' | 'hum';
@@ -13,6 +15,11 @@ export class Sound {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private noise: AudioBuffer | null = null;
+  /** Music has its own gain, so switching it off silences bars already scheduled. */
+  private tune: GainNode | null = null;
+  private tuneAt = 0;
+  private bar = 0;
+  private tuneStarted = false;
   private readonly loops = new Map<Loop, Running>();
   /** The last few sounds asked for, so tests can tell that they happen. */
   readonly played: string[] = [];
@@ -28,6 +35,8 @@ export class Sound {
       this.ctx = new AudioContext();
       this.master = this.ctx.createGain();
       this.master.connect(this.ctx.destination);
+      this.tune = this.ctx.createGain();
+      this.tune.connect(this.master);
       this.noise = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate);
       const data = this.noise.getChannelData(0);
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
@@ -39,6 +48,7 @@ export class Sound {
   private applyVolume(): void {
     const s = settings();
     if (this.master) this.master.gain.value = s.sound ? s.volume * 0.6 : 0;
+    if (this.tune) this.tune.gain.value = s.music ? 1 : 0;
   }
 
   private note(value: string): void {
@@ -52,6 +62,7 @@ export class Sound {
     length: number,
     level: number,
     type: OscillatorType = 'square',
+    out: GainNode = this.master!,
   ): void {
     const ctx = this.ctx!;
     const osc = ctx.createOscillator();
@@ -61,7 +72,7 @@ export class Sound {
     osc.frequency.value = freq;
     gain.gain.setValueAtTime(level, start);
     gain.gain.exponentialRampToValueAtTime(0.001, start + length);
-    osc.connect(gain).connect(this.master!);
+    osc.connect(gain).connect(out);
     osc.start(start);
     osc.stop(start + length);
   }
@@ -96,6 +107,22 @@ export class Sound {
       this.tone(880, 0, 0.35, 0.14, 'triangle');
       this.tone(698, 0.22, 0.5, 0.14, 'triangle');
     } else this.hiss('lowpass', 160, 0.7, 1.8);
+  }
+
+  /** Call every frame the tune should play: the next bar is scheduled just before it is due. */
+  music(time: TimeOfDay): void {
+    if (!settings().music) return;
+    if (!this.tuneStarted) {
+      this.tuneStarted = true;
+      this.note('music');
+    }
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    if (this.tuneAt - now > 0.2) return;
+    const start = Math.max(this.tuneAt, now + 0.05);
+    for (const n of phrase(this.bar++, time))
+      this.tone(n.freq, start - now + n.at, n.length, 0.05, 'triangle', this.tune!);
+    this.tuneAt = start + BAR_SECONDS;
   }
 
   /** Start, adjust or stop (level 0) a continuous sound. */

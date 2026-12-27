@@ -1,22 +1,35 @@
 // The MRT map: a schematic drawn from content/transit/mrt.json. Travel is only offered when the
-// player is at a station; otherwise it is a map to look at.
+// player is at a station; otherwise it is a map to look at. A card and a number beside a station
+// say how many cards are still to find there.
 import Phaser from 'phaser';
 import { col, hexToInt } from '../../art/palette';
 import { t } from '../../i18n';
+import { frameOf } from '../../art/textures';
 import { onKeyDown } from '../../ui/keys';
 import { pixelText, setPixelText } from '../../ui/text';
 import { hitArea, panel } from '../../ui/widgets';
 import { GAME_H, GAME_W } from '../constants';
+import { cardsLeft } from '../guide';
 import { runtime } from '../runtime';
 import type { Session } from '../session';
 
 const LINE_W = 6;
-const INFO_TOP = 386;
+// High enough for four lines above the buttons (the longest trip), low enough to clear the
+// southernmost name.
+const INFO_TOP = 376;
+/** The drawn part of the card icon, and the gap before its count. */
+const MARK_W = 10;
+const MARK_H = 14;
+const MARK_GAP = 2;
 
 export class MrtMapScene extends Phaser.Scene {
   private session!: Session;
   private canTravel = false;
   private selected: string | null = null;
+  private boarded = false;
+  private left: Record<string, number> = {};
+  /** Where the cards-to-find marks are drawn. */
+  cardMarks: { station: string; count: number; x: number; y: number; w: number; h: number }[] = [];
   private ring!: Phaser.GameObjects.Graphics;
   private info!: Phaser.GameObjects.BitmapText;
   private go!: Phaser.GameObjects.Container;
@@ -29,6 +42,9 @@ export class MrtMapScene extends Phaser.Scene {
     this.session = runtime.session!;
     this.canTravel = data.canTravel;
     this.selected = null;
+    this.boarded = false;
+    this.left = cardsLeft(this.session.content.cards, this.session.cards);
+    this.cardMarks = [];
     const { mrt } = this.session.content;
     const here = this.session.content.districts[this.session.district]!.meta.station;
 
@@ -75,6 +91,8 @@ export class MrtMapScene extends Phaser.Scene {
         .fillStyle(col(s.id === here ? 'kaya' : 'bone'))
         .fillRect(x - size / 2, y - size / 2, size, size);
       this.label(s.name, x, y, s.label, s.id === here ? 'kaya' : 'bone');
+      const count = s.district ? this.left[s.district] : undefined;
+      if (count) this.mark(s.id, count, x, y, s.label);
       hitArea(this, x - 16, y - 16, 32, 32, () => this.select(s.id));
     }
 
@@ -102,6 +120,23 @@ export class MrtMapScene extends Phaser.Scene {
     const top = { above: y - 14 - h, below: y + 14, left: y - 4, right: y - h / 2 };
     const py = top[side];
     text.setPosition(Math.round(Phaser.Math.Clamp(px, 8, GAME_W - 8 - w)), Math.round(py));
+  }
+
+  /** A card and a count beside the dot, on the side its name does not use. */
+  private mark(station: string, count: number, x: number, y: number, label: string): void {
+    const number = pixelText(this, 0, 0, String(count), {
+      scale: 2,
+      color: 'kaya',
+      shadow: true,
+      origin: [0, 0.5],
+    });
+    const w = MARK_W + MARK_GAP + number.width;
+    const left = label === 'right' ? x - 10 - w : x + 10;
+    const f = frameOf('icon/ui_card');
+    this.add.image(left + MARK_W / 2, y, f.key, f.frame);
+    number.setPosition(left + MARK_W + MARK_GAP, y);
+    const h = Math.max(MARK_H, number.height);
+    this.cardMarks.push({ station, count, x: left, y: y - h / 2, w, h });
   }
 
   private button(
@@ -154,8 +189,11 @@ export class MrtMapScene extends Phaser.Scene {
   }
 
   private travel(): void {
+    // Scene changes wait for the next frame, so a second press could board twice.
+    if (this.boarded) return;
     const station = this.session.content.mrt.stations.find((s) => s.id === this.selected);
     if (!this.canTravel || !station?.district || !this.session.routeTo(station.district)) return;
+    this.boarded = true;
     this.scene.stop('UI');
     this.scene.stop('District');
     this.scene.start('Transit', { district: station.district });

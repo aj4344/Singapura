@@ -32,7 +32,13 @@ export class TransitScene extends Phaser.Scene {
   create(data: { district: string }): void {
     const session = runtime.session!;
     const { content } = session;
-    const route = session.routeTo(data.district)!;
+    const route = session.routeTo(data.district);
+    if (!route) {
+      // Nowhere to ride (already there): go back to the street.
+      session.paused = false;
+      this.scene.start('District', {});
+      return;
+    }
     const name = (id: string) => content.mrt.stations.find((s) => s.id === id)!.name;
     const count = route.legs.reduce((n, l) => n + l.stops.length - 1, 0);
     this.duration = reduceMotion() ? 1200 : Phaser.Math.Clamp(1800 + count * 300, 2000, 4000);

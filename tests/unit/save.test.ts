@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { clearSave, migrate, readSave, SAVE_VERSION, writeSave } from '../../src/save/save';
 
-const settings = { sound: true, volume: 0.7, textSize: 'normal', reduceMotion: false } as const;
+const settings = {
+  sound: true,
+  music: false,
+  volume: 0.7,
+  textSize: 'normal',
+  reduceMotion: false,
+} as const;
 const save = {
   saveVersion: SAVE_VERSION,
   seed: '42',
@@ -49,6 +55,14 @@ describe('save and continue', () => {
       met: [],
       flags: [],
       settings: { sound: true, textSize: 'normal' },
+    });
+  });
+
+  it('turns music on for a save made before there was any, keeping the rest', () => {
+    const { music: _, ...before } = settings;
+    expect(migrate({ ...save, settings: before })).toMatchObject({
+      cards: ['chope'],
+      settings: { music: true, sound: true, volume: 0.7 },
     });
   });
 

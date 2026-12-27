@@ -150,7 +150,7 @@ export class TitleScene extends Phaser.Scene {
       !fresh && this.save
         ? await resume(content, this.save)
         : await newGame(content, FLAGS.seed ?? String(Date.now()));
-    this.scene.start('District');
+    this.scene.start('District', {}); // replaces the last start data
   }
 
   override update(time: number): void {

@@ -8,6 +8,7 @@ const KEY = 'chope.save';
 
 const SettingsSchema = z.object({
   sound: z.boolean().default(true),
+  music: z.boolean().default(true),
   volume: z.number().min(0).max(1).default(0.7),
   textSize: z.enum(['normal', 'large']).default('normal'),
   reduceMotion: z.boolean().default(false),
