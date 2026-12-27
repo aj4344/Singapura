@@ -118,6 +118,7 @@ One line per judgement call: what was chosen and why. Newest at the bottom of ea
 - `sim:research` counts `decide()` calls from outside the psychology module, so no model or trait was added.
 - Browser tests run in CI with one browser and one retry, because shared runners are slow.
 - Pull request #4, an older separate build of Teck Lim and the MRT, was closed unmerged. Its branch is kept.
+- The owner published the game before the Singaporean content review and before deciding on the name "Chope". Both remain open.
 
 **What this changes in the Phase 1 summary.** Music, large text on the bar, menus and bubbles, and the long wait overnight are now addressed. The rest of its known issues still stand.
 

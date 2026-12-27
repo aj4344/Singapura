@@ -4,7 +4,7 @@ A cosy pixel-art explorer game set in a stylised miniature Singapore. You land a
 
 Teck Lim is fictional. Districts are stylised. Characters are invented and are not claims about real people.
 
-**Play link:** not published yet (see [Deploy](#deploy)).
+**Play it:** https://aj4344.github.io/Singapura/ (see [Deploy](#deploy)).
 
 | Title | Teck Lim | Hawker lunch | Rain |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Extra address options: `?debug=1` (developer panel), `?debug=art` (art gallery),
 
 ## Deploy
 
-Pushes to `main` build and deploy to GitHub Pages. The owner must first set **Settings → Pages → Source: GitHub Actions** once, or the deploy job fails. Deploying publishes the game to the public web.
+Pushes to `main` build and deploy to GitHub Pages, so every merge is public. The repository setting **Settings → Pages → Source** must stay on **GitHub Actions**.
 
 ## Project layout
 
